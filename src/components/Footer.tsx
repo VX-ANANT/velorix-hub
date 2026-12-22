@@ -20,6 +20,7 @@ const Footer = () => {
     { name: "Status", href: "/status" },
     { name: "Changelog", href: "/changelog" },
     { name: "Blog", href: "/blog" },
+    { name: "Free Fire Tournament Guide", href: "/blog/free-fire-tournament-registration-guide" },
     { name: "Terms of Service", href: "/terms" },
     { name: "Privacy Policy", href: "/privacy" },
     { name: "Cookie Policy", href: "/cookies" },

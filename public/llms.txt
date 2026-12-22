@@ -108,6 +108,8 @@ Send `Accept: text/markdown` (or append `?format=md`) to `/`, `/about`, `/contac
 
 ## Editorial content (original guides)
 
+- [How to Join Free Fire Tournaments](https://velorix-esports.tech/blog/free-fire-tournament-registration-guide): VeloRix registration steps, custom room ID and password, entry fees, match rules and support.
+
 - [Free Fire Sensitivity Settings: A Complete Guide for Tournament Players](https://velorix-esports.tech/blog/free-fire-sensitivity-settings-guide): Method for tuning Free Fire sensitivity per device and playstyle.
 - [BGMI Tournament Strategy: How Good Squads Think About Rotations](https://velorix-esports.tech/blog/bgmi-tournament-strategy-rotations): Zone reading, rotation timing and squad positioning.
 - [How Anti-Cheat Works in VeloRix Tournaments](https://velorix-esports.tech/blog/how-anti-cheat-works-in-velorix): Detection signals, review process and bans.

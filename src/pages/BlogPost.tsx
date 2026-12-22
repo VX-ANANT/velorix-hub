@@ -146,7 +146,7 @@ const BlogPost = () => {
         </Link>
 
         <motion.header
-          initial={{ opacity: 0, y: 24 }}
+          initial={post.slug === "free-fire-tournament-registration-guide" ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease }}
           className="mb-10 border-b border-border pb-8"
@@ -173,11 +173,19 @@ const BlogPost = () => {
         </motion.header>
 
         <motion.article
-          initial={{ opacity: 0 }}
+          initial={post.slug === "free-fire-tournament-registration-guide" ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
           {post.body.map(renderBlock)}
+          {post.slug === "free-fire-tournament-registration-guide" && (
+            <nav aria-label="Free Fire tournament next steps" className="mt-8 flex flex-wrap gap-5 text-sm font-semibold text-primary">
+              <Link to="/download" className="underline underline-offset-4">Download the VeloRix Android app</Link>
+              <Link to="/help" className="underline underline-offset-4">Tournament Help Center</Link>
+              <Link to="/refunds" className="underline underline-offset-4">Entry-fee refund policy</Link>
+              <Link to="/contact" className="underline underline-offset-4">Contact VeloRix support</Link>
+            </nav>
+          )}
         </motion.article>
 
         <section className="mt-16 border-t border-border pt-10">

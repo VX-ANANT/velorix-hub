@@ -14,9 +14,9 @@ const faqJsonLd = {
 };
 
 const TITLE =
-  "Free Fire & BGMI Tournament App India: Daily Scrims, UPI Prizes | VeloRix";
+  "Free Fire & BGMI Tournament App India | VeloRix";
 const DESCRIPTION =
-  "Play daily Free Fire and BGMI tournaments, custom room scrims and esports matches in India. Get room ID and password in the app, win skill-based cash prizes paid to UPI. Free Android download.";
+  "Download VeloRix for Free Fire and BGMI tournaments in India. Register in the Android app, get custom room details and check match rules before joining.";
 
 const appJsonLd = {
   "@context": "https://schema.org",

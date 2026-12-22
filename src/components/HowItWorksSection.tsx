@@ -1,5 +1,6 @@
 import { Download, Smartphone, UserPlus, Gamepad2 } from "@/lib/icons";
 import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 
 const steps = [
   {
@@ -40,7 +41,7 @@ const HowItWorksSection = () => {
               How it works
             </h2>
             <p className="mt-6 max-w-md text-lg text-muted-foreground">
-              Four steps from download to your first match. Most players are in a room within five minutes.
+              Download the Android app, create an account and register for a Free Fire or BGMI tournament. Room details arrive in the app before match time.
             </p>
             <a
               href="/download"
@@ -49,6 +50,9 @@ const HowItWorksSection = () => {
               <Download className="h-5 w-5" />
               Download VeloRix
             </a>
+            <p className="mt-5 text-sm text-muted-foreground">
+              New to custom rooms? <Link to="/blog/$slug" params={{ slug: "free-fire-tournament-registration-guide" }} className="font-semibold text-primary underline underline-offset-4">Read the Free Fire tournament registration guide</Link>.
+            </p>
           </div>
 
           <ol className="relative">
