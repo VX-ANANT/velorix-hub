@@ -1,0 +1,1 @@
+import{t as e}from"./Offline-B-o3NpTt.js";var t=e;export{t as component};

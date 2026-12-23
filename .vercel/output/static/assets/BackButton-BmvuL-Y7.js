@@ -1,0 +1,1 @@
+import{Qt as e,r as t,s as n}from"./router-compat-4_BP_AHX.js";import{t as r}from"./button-r5r_nMZF.js";var i=e(),a=()=>{let e=t();return(0,i.jsxs)(r,{variant:`ghost`,size:`sm`,onClick:()=>e(-1),className:`mb-6 text-muted-foreground hover:text-foreground`,children:[(0,i.jsx)(n,{className:`w-4 h-4 mr-2`}),`Back`]})};export{a as t};

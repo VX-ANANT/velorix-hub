@@ -160,6 +160,30 @@ function isDocumentPath(pathname) {
 	if (pathname.startsWith("/assets/")) return false;
 	return true;
 }
+var velorix_release_apk_asset_default = {
+	version: 1,
+	asset_id: "a671a170-c10f-4dc7-a995-75c22b261c12",
+	project_id: "5db472fc-ec74-49c0-a264-63e2c6811059",
+	url: "/__l5e/assets-v1/a671a170-c10f-4dc7-a995-75c22b261c12/velorix-release.apk",
+	r2_key: "a/v1/5db472fc-ec74-49c0-a264-63e2c6811059/a671a170-c10f-4dc7-a995-75c22b261c12/velorix-release.apk",
+	original_filename: "velorix-release.apk",
+	size: 30161083,
+	content_type: "application/vnd.android.package-archive",
+	created_at: "2026-10-30T04:35:43Z"
+};
+var publicRelease = {
+	version: "V1-0.0-Dev build",
+	date: "October 30, 2026",
+	title: "First public release",
+	visibility: "Public",
+	tag: "release",
+	sizeBytes: velorix_release_apk_asset_default.size,
+	sizeLabel: `${(velorix_release_apk_asset_default.size / 1e6).toFixed(2)} MB`,
+	url: velorix_release_apk_asset_default.url,
+	filename: "velorix-release.apk",
+	sha256: "35dc0a88d5f9828d367dd57f44551af6cbcef2ace321e6e3f3952bec7c37f4b9",
+	items: ["First publicly available Android development build after private beta testing.", "Free APK download from the official VeloRix website."]
+};
 function renderErrorPage() {
 	return `<!doctype html>
 <html lang="en">
@@ -694,9 +718,67 @@ function formatMcpResponse(payload, origin, sessionId, wantsSse) {
 		}
 	});
 }
+function handleStandaloneApiRequest(request, url, path) {
+	if (request.method !== "GET" && request.method !== "HEAD" && request.method !== "OPTIONS") return null;
+	const corsHeaders = {
+		"content-type": "application/json; charset=utf-8",
+		"access-control-allow-origin": "*",
+		"access-control-allow-methods": "GET, HEAD, OPTIONS",
+		"cache-control": "public, max-age=60, s-maxage=300",
+		...buildAgentHeaders(url.origin)
+	};
+	if (path === "/api/v1" || path === "/api/v1/status" || path === "/api/v1/apk/active" || path === "/api/v1/pages") {
+		if (request.method === "OPTIONS") return new Response(null, {
+			status: 204,
+			headers: corsHeaders
+		});
+		let payload;
+		if (path === "/api/v1") payload = {
+			name: "VeloRix Public API",
+			version: "v1",
+			mode: "standalone",
+			endpoints: {
+				status: `${url.origin}/api/v1/status`,
+				activeApk: `${url.origin}/api/v1/apk/active`,
+				pages: `${url.origin}/api/v1/pages`,
+				openapi: `${url.origin}/openapi.json`,
+				mcp: `${url.origin}/mcp`
+			}
+		};
+		else if (path === "/api/v1/status") payload = {
+			ok: true,
+			status: "operational",
+			mode: "standalone",
+			maintenance: false,
+			checked_at: (/* @__PURE__ */ new Date()).toISOString()
+		};
+		else if (path === "/api/v1/apk/active") payload = {
+			version: publicRelease.version,
+			file_path: publicRelease.filename,
+			file_size: publicRelease.sizeBytes,
+			size_label: publicRelease.sizeLabel,
+			download_url: `${url.origin}${publicRelease.url}`,
+			download_page: `${url.origin}/download`,
+			sha256: publicRelease.sha256,
+			released_at: publicRelease.date,
+			changelog: publicRelease.items.join(" "),
+			source: "release-metadata"
+		};
+		else payload = {
+			pages: [],
+			total: 0,
+			mode: "standalone"
+		};
+		return new Response(request.method === "HEAD" ? null : JSON.stringify(payload), {
+			status: 200,
+			headers: corsHeaders
+		});
+	}
+	return null;
+}
 var serverEntryPromise;
 async function getServerEntry() {
-	if (!serverEntryPromise) serverEntryPromise = import("./server-D4l4llyx.mjs").then((m) => m.default ?? m);
+	if (!serverEntryPromise) serverEntryPromise = import("./server-CotJqOMf.mjs").then((m) => m.default ?? m);
 	return serverEntryPromise;
 }
 async function normalizeCatastrophicSsrResponse(response) {
@@ -742,6 +824,8 @@ var server_default = { async fetch(request, env, ctx) {
 	const url = new URL(request.url);
 	const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
 	if (path === "/mcp" || path === "/.well-known/mcp" && (request.method === "POST" || request.method === "DELETE" || request.method === "OPTIONS")) return handleMcpRequest(request);
+	const standaloneApi = handleStandaloneApiRequest(request, url, path);
+	if (standaloneApi) return standaloneApi;
 	try {
 		let response = await (await getServerEntry()).fetch(request, env, ctx);
 		response = await normalizeAgentNotFound(request, response);
@@ -765,4 +849,4 @@ var server_default = { async fetch(request, env, ctx) {
 	}
 } };
 //#endregion
-export { server_default as default, renderErrorPage as t };
+export { server_default as default, publicRelease as n, renderErrorPage as t };

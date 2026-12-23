@@ -1,0 +1,1 @@
+import{G as e,Qt as t}from"./router-compat-4_BP_AHX.js";import{t as n}from"./ErrorTemplate-DfrZcHRA.js";var r=t(),i=()=>(0,r.jsx)(n,{code:`403`,badge:`Forbidden`,Icon:e,title:`Access denied, soldier`,description:`You don't have clearance to enter this zone. Contact support if you think this is a mistake.`,errorTag:`ERROR_CODE: FORBIDDEN`});export{i as component};
