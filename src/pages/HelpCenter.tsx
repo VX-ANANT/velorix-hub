@@ -1,9 +1,9 @@
+import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackButton from "@/components/BackButton";
 import useScrollToTop from "@/hooks/useScrollToTop";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const HelpCenter = () => {
   useScrollToTop();
@@ -79,24 +79,21 @@ const HelpCenter = () => {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
+            className="space-y-4"
           >
-            <Accordion type="single" collapsible className="space-y-4">
-              {helpTopics.map((topic, index) => (
-                <motion.div key={index} variants={itemVariants}>
-                  <AccordionItem 
-                    value={`item-${index}`}
-                    className="glass-card px-6 overflow-hidden"
-                  >
-                    <AccordionTrigger className="text-foreground hover:text-primary py-5 transition-colors">
-                      {topic.question}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-5">
-                      {topic.answer}
-                    </AccordionContent>
-                  </AccordionItem>
-                </motion.div>
-              ))}
-            </Accordion>
+            {helpTopics.map((topic) => (
+              <motion.div key={topic.question} variants={itemVariants}>
+                <details className="group glass-card px-6 overflow-hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-medium text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+                    <h2 className="m-0 text-base font-medium text-inherit">{topic.question}</h2>
+                    <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <p className="pb-5 text-sm text-muted-foreground">
+                    {topic.answer}
+                  </p>
+                </details>
+              </motion.div>
+            ))}
           </motion.div>
 
           <motion.div 

@@ -190,6 +190,36 @@ export const FREE_FIRE_REGIONAL_AND_HINGLISH_KEYWORDS = [
   "फ्री फायर ईस्पोर्ट्स",
 ] as const;
 
+export const FREE_FIRE_ESPORTS_TOURNAMENT_KEYWORDS = [
+  "Free Fire esports tournament",
+  "Free Fire esports tournaments",
+  "Free Fire esports tournaments India",
+  "Free Fire esports league India",
+  "Free Fire esports cup India",
+  "Free Fire esports scrims",
+  "Free Fire esports scrims India",
+  "Free Fire esports registration",
+  "Free Fire esports app",
+  "Free Fire esports mobile tournament",
+  "Free Fire esports live India",
+  "Free Fire India esports tournament",
+  "Free Fire India esports tournaments",
+  "Free Fire India esports cup",
+  "Free Fire India esports scrims",
+  "Free Fire India esports league",
+  "Free Fire tournament platform",
+  "Free Fire competitive tournaments",
+  "Free Fire online esports tournament",
+  "Free Fire pro scrims India",
+  "Free Fire open qualifier tournament",
+  "Free Fire invitational tournament India",
+  "Garena Free Fire esports India",
+  "FF esports tournament",
+  "FF esports India tournament",
+  "FF tournament India",
+  "FF MAX esports tournament",
+] as const;
+
 export const FREE_FIRE_DEVICE_KEYWORDS = [
   "Free Fire tournament app for 2GB RAM phone",
   "Free Fire tournament app for low end Android",
@@ -202,6 +232,7 @@ export const FREE_FIRE_DEVICE_KEYWORDS = [
 export const ALL_SEO_KEYWORDS: readonly string[] = Array.from(
   new Set([
     ...FREE_FIRE_CORE_KEYWORDS,
+    ...FREE_FIRE_ESPORTS_TOURNAMENT_KEYWORDS,
     ...FREE_FIRE_FORMAT_KEYWORDS,
     ...FREE_FIRE_MAP_AND_MODE_KEYWORDS,
     ...FREE_FIRE_APP_KEYWORDS,
@@ -220,6 +251,7 @@ const dedupeJoin = (items: readonly string[]) => Array.from(new Set(items)).join
 export const ROUTE_KEYWORDS = {
   home: dedupeJoin([
     ...FREE_FIRE_CORE_KEYWORDS,
+    ...FREE_FIRE_ESPORTS_TOURNAMENT_KEYWORDS.slice(0, 16),
     ...FREE_FIRE_FORMAT_KEYWORDS.slice(0, 18),
     ...FREE_FIRE_APP_KEYWORDS.slice(0, 16),
     ...FREE_FIRE_PAYOUT_AND_TRUST_KEYWORDS.slice(0, 8),

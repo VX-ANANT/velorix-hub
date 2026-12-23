@@ -19,8 +19,10 @@ const FrameParallax = () => {
   const trackRef = useRef<HTMLElement>(null);
   const [idx, setIdx] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    setHydrated(true);
     frames.forEach((src) => {
       const img = new Image();
       img.src = src;
@@ -55,7 +57,7 @@ const FrameParallax = () => {
   return (
     <section ref={trackRef} aria-labelledby="frames-heading" className="relative h-[200svh] md:h-[300vh]">
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-background">
-        {frames.map((src, i) => (
+        {(hydrated ? frames : frames.slice(0, 1)).map((src, i) => (
           <img
             key={src}
             src={src}

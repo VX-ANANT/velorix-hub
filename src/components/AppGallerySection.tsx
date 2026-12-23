@@ -4,7 +4,6 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import IPhoneMockup from "@/components/IPhoneMockup";
 import { appScreens } from "@/data/appScreens";
 import { ChevronLeft, ChevronRight } from "@/lib/icons";
-import { Button } from "@/components/ui/button";
 import { playSound } from "@/hooks/useSoundEffect";
 import GradualBlur from "@/components/reactbits/GradualBlur";
 
@@ -122,26 +121,22 @@ const AppGallerySection = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <div className="relative h-[60vh] max-h-[600px]">
-          <Button
+          <button
             type="button"
-            variant="ghost"
-            size="icon"
             onClick={() => navigate(-1)}
-            className="glass group absolute left-4 top-1/2 z-20 h-12 w-12 -translate-y-1/2 rounded-full hover:border-primary/50 hover:bg-primary/10"
+            className="glass group absolute left-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full transition-colors hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Show previous app screen"
           >
             <ChevronLeft className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
-          </Button>
-          <Button
+          </button>
+          <button
             type="button"
-            variant="ghost"
-            size="icon"
             onClick={() => navigate(1)}
-            className="glass group absolute right-4 top-1/2 z-20 h-12 w-12 -translate-y-1/2 rounded-full hover:border-primary/50 hover:bg-primary/10"
+            className="glass group absolute right-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full transition-colors hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Show next app screen"
           >
             <ChevronRight className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
-          </Button>
+          </button>
 
           <div className="relative flex h-full items-center justify-center overflow-hidden rounded-2xl">
             <div className="absolute inset-0 bg-gradient-to-t from-primary/10 via-transparent to-transparent" />
@@ -195,20 +190,19 @@ const AppGallerySection = () => {
 
           <div className="mt-12 flex flex-wrap justify-center gap-x-1 gap-y-0">
             {galleryImages.map((_, index) => (
-              <Button
+              <button
                 type="button"
-                variant="ghost"
                 key={index}
                 onClick={() => {
                   playSound("/sounds/external-link.mp3", 0.15);
                   setDirection(index > currentSlide ? 1 : -1);
                   setCurrentSlide(index);
                 }}
-                className="min-h-11 min-w-11 rounded-full p-0"
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-full p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={`Go to slide ${index + 1}`}
               >
-                 <span className={`block h-2 rounded-full transition-all duration-300 ${currentSlide === index ? "w-8 bg-primary shadow-neon" : "w-2 bg-muted-foreground/30"}`} />
-              </Button>
+                <span className={`block h-2 rounded-full transition-all duration-300 ${currentSlide === index ? "w-8 bg-primary shadow-neon" : "w-2 bg-muted-foreground/30"}`} />
+              </button>
             ))}
           </div>
         </motion.div>

@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 import googleLogo from "@/assets/logos/google.png";
 import eslLogo from "@/assets/logos/esl.png";
 import riotLogo from "@/assets/logos/riot.png";
@@ -26,8 +25,14 @@ const partners = [
 ];
 
 const PartnersRow = () => {
-  const doubled = [...partners, ...partners];
+  const [hydrated, setHydrated] = useState(false);
   const [activePartner, setActivePartner] = useState<string | null>(null);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
+
+  const visiblePartners = hydrated ? [...partners, ...partners] : partners;
 
   return (
     <motion.section
@@ -53,15 +58,14 @@ const PartnersRow = () => {
         <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-background to-transparent z-10" />
         <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-background to-transparent z-10" />
         <div className="marquee-track">
-          {doubled.map((p, i) => (
-            <Button
+          {visiblePartners.map((p, i) => (
+            <button
               key={`${p.name}-${i}`}
               type="button"
-              variant="ghost"
               aria-label={`Highlight ${p.name}`}
               aria-pressed={activePartner === p.name}
               onClick={() => setActivePartner((current) => current === p.name ? null : p.name)}
-              className="group h-14 shrink-0 border-0 bg-transparent px-4 shadow-none transition-none hover:bg-transparent focus-visible:bg-transparent data-[state=open]:bg-transparent"
+              className="group inline-flex h-14 shrink-0 items-center justify-center px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <img
                 src={p.logo}
@@ -73,7 +77,7 @@ const PartnersRow = () => {
                 } ${p.invert ? "invert brightness-200" : ""}`}
                 loading="lazy"
               />
-            </Button>
+            </button>
           ))}
         </div>
       </div>

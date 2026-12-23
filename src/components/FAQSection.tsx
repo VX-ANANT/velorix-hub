@@ -1,9 +1,4 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { ChevronDown } from "lucide-react";
 import { playSound } from "@/hooks/useSoundEffect";
 import { faqs } from "@/data/faqs";
 
@@ -31,18 +26,23 @@ const FAQSection = () => {
             </a>
           </div>
 
-          <Accordion type="single" collapsible onValueChange={handleToggle} className="divide-y divide-border/60">
-            {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="border-0">
-                <AccordionTrigger className="py-6 text-left text-lg font-semibold text-foreground hover:text-primary hover:no-underline md:text-xl">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="pb-6 text-base leading-relaxed text-muted-foreground">
+          <div className="divide-y divide-border/60">
+            {faqs.map((faq) => (
+              <details
+                key={faq.question}
+                onToggle={handleToggle}
+                className="group"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-left text-lg font-semibold text-foreground transition-colors hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
+                  <h3 className="m-0 font-semibold text-inherit">{faq.question}</h3>
+                  <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p className="pb-6 text-base leading-relaxed text-muted-foreground">
                   {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
+                </p>
+              </details>
             ))}
-          </Accordion>
+          </div>
         </div>
       </div>
     </section>

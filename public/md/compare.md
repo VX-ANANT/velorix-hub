@@ -1,17 +1,17 @@
 # How VeloRix Compares — Positioning
 
-An honest description of where VeloRix sits among Indian mobile esports tournament platforms. Last reviewed: 2026-08-23. This page describes VeloRix's own choices; it makes no claims about any competitor's current pricing or policies.
+An honest description of where VeloRix sits among Indian Free Fire esports and mobile esports tournament platforms. Last reviewed: 2026-12-23. This page describes VeloRix's own choices; it makes no claims about any competitor's current pricing or policies.
 
 ## Category
 
-VeloRix is a skill-based mobile esports tournament platform focused on India: Free Fire and BGMI first, with Call of Duty Mobile, Clash Squad and Valorant Mobile alongside. It competes in the same category as general Indian tournament apps and community-run custom-room organisers.
+VeloRix is a skill-based mobile esports tournament platform focused on India: Free Fire, Free Fire India, Free Fire MAX, Free Fire esports and BGMI first, with Call of Duty Mobile and Clash Squad 4v4 alongside. It competes in the same category as general Indian Free Fire tournament apps and community-run custom-room organisers.
 
 ## Where VeloRix deliberately differs
 
-- Free-entry tournaments run every day, so a new player never has to pay to evaluate the platform.
-- Rules, scoring and prize distribution are published before registration opens, in writing, per tournament.
+- Free-entry Free Fire and BGMI tournaments run every day, so a new player never has to pay to evaluate the platform.
+- Rules, scoring and UPI prize distribution are published before registration opens, in writing, per tournament.
 - Anti-cheat is a product priority, not an afterthought: automated flags plus mandatory human review of flagged matches before prizes release.
-- Built and tested for budget Android phones rather than flagships; roughly 25 MB and Android 7.0+.
+- Built and tested for budget Android phones rather than flagships; 30.16 MB APK (V1-0.0-Dev build) and Android 7.0+.
 - Public transparency surfaces most tournament apps do not publish: a live status page, a public changelog, a read-only JSON API, and an MCP server for agents.
 - No betting, wagering, fantasy staking or account trading of any kind.
 

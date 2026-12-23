@@ -1,6 +1,6 @@
 # Contact VeloRix Tournaments
 
-VeloRix Tournaments support is handled by a small team based in India. Email is the primary and fastest channel; we do not run a phone support line. Please include your in-game name, the tournament name and the match time when reporting a match, payout or ban issue, because that is what lets us pull the correct lobby record.
+VeloRix Tournaments support for Free Fire, Free Fire India esports, Free Fire MAX and BGMI tournaments is handled by a small team based in India. Email is the primary and fastest channel; we do not run a phone support line. Please include your in-game name, the tournament name and the match time when reporting a match, payout or ban issue, because that is what lets us pull the correct lobby record.
 
 ## Support channels
 
@@ -11,11 +11,11 @@ VeloRix Tournaments support is handled by a small team based in India. Email is 
 
 ## What to email us about
 
-- Tournament registration problems or missing room ID / password
+- Free Fire or BGMI tournament registration problems or missing custom room ID / password
 - Disputed match results or scoring questions
-- Cash prize payout status after a win
+- Cash prize UPI payout status after a tournament win
 - Anti-cheat flags, bans and appeals
-- Partnership, sponsorship and press enquiries
+- Free Fire India esports partnerships, college tournaments, sponsorships and press enquiries
 - Privacy requests (data access or deletion) — see [/privacy](/privacy)
 
 ## Response expectations

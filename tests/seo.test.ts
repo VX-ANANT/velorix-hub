@@ -129,8 +129,20 @@ describe("SEO, GEO, AEO & Free Fire keyword coverage", () => {
     expect(manifest.name).toContain("Free Fire");
 
     expect(read("public/llms.txt").toLowerCase()).toContain("free fire india");
+    expect(read("public/llms-full.txt").toLowerCase()).toContain("free fire india esports");
+    expect(read("public/ai.txt").toLowerCase()).toContain("free fire india esports");
+    expect(read("public/.well-known/mcp").toLowerCase()).toContain("free fire india esports");
     expect(read("public/md/download.md")).toContain("30.16 MB");
     expect(read("public/md/index.md")).toContain("30.16 MB");
     expect(read("public/md/about.md")).toContain("30.16 MB");
+    expect(read("public/md/features.md")).toContain("30.16 MB");
+    expect(read("public/md/pricing.md")).toContain("30.16 MB");
+    expect(read("public/md/compare.md")).toContain("30.16 MB");
+    expect(read("public/md/features.md")).not.toContain("25 MB");
+    expect(read("public/md/pricing.md")).not.toContain("25 MB");
+    expect(read("public/md/compare.md")).not.toContain("25 MB");
+    expect(SITE_KEYWORDS_META.toLowerCase()).toContain("free fire esports tournament");
+    expect(SITE_KEYWORDS_META.toLowerCase()).toContain("free fire india esports tournament");
+    expect(SITE_KEYWORDS_META.toLowerCase()).toContain("free fire pro scrims india");
   });
 });

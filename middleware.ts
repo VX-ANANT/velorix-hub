@@ -1,4 +1,5 @@
 import { next } from "@vercel/edge";
+import { handleMcpRequest } from "./src/lib/mcp/streamable-http";
 
 export const config = {
   // Only the paths the framework cannot handle itself: the markdown mirrors
@@ -12,12 +13,13 @@ export const config = {
     "/terms",
     "/download",
     "/developers",
+    "/mcp",
     "/.well-known/mcp",
   ],
 };
 
-/** Live MCP endpoint behind the /mcp rewrite. */
-const MCP_UPSTREAM = "https://pvzoeafqfkwfgiiflaol.supabase.co/functions/v1/mcp";
+/** Legacy upstream MCP endpoint (Supabase OAuth function) kept for reference. */
+export const MCP_UPSTREAM = "https://pvzoeafqfkwfgiiflaol.supabase.co/functions/v1/mcp";
 
 /** Route -> markdown mirror served via Accept negotiation (acceptmarkdown.com). */
 const MARKDOWN_MIRRORS: Record<string, string> = {
@@ -44,7 +46,7 @@ const AGENT_HEADERS: Record<string, string> = {
   "x-ratelimit-reset": "60",
   "x-api-version": "v1",
   "access-control-expose-headers":
-    "RateLimit, RateLimit-Policy, Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-API-Version, Link",
+    "RateLimit, RateLimit-Policy, Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-API-Version, Link, Mcp-Session-Id, Mcp-Protocol-Version",
 };
 
 function agentHeaders(origin: string, extra: Record<string, string> = {}): Record<string, string> {
@@ -92,42 +94,23 @@ export default async function middleware(request: Request) {
   const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
   const mirror = MARKDOWN_MIRRORS[path || "/"];
 
-  // Live MCP handshake: JSON-RPC (POST) and session teardown (DELETE) at the
-  // well-known URL are proxied to the Streamable HTTP MCP server; GET keeps
-  // returning the static manifest document.
+  // Live MCP endpoint: Streamable HTTP JSON-RPC handled directly with zero auth
+  // so public read-only tools match /.well-known/mcp (authentication.type: "none").
+  if (path === "/mcp") {
+    const mcpHeaders = {
+      accept: mcpAccept(request.headers.get("accept")),
+    };
+    return handleMcpRequest(request, {
+      acceptHeader: mcpHeaders.accept,
+    });
+  }
+
+  // Live MCP handshake at the well-known URL: POST/DELETE/OPTIONS are handled
+  // directly over Streamable HTTP; GET keeps returning the static manifest.
   if (path === "/.well-known/mcp") {
-    if (request.method === "POST" || request.method === "DELETE") {
-      const upstream = await fetch(MCP_UPSTREAM, {
-        method: request.method,
-        headers: {
-          "content-type": request.headers.get("content-type") ?? "application/json",
-          // The MCP Streamable HTTP transport requires BOTH media types; plain
-          // agents send `*/*` (or nothing), which upstream rejects with 406.
-          accept: mcpAccept(request.headers.get("accept")),
-          ...(request.headers.get("mcp-session-id")
-            ? { "mcp-session-id": request.headers.get("mcp-session-id") as string }
-            : {}),
-          ...(request.headers.get("mcp-protocol-version")
-            ? { "mcp-protocol-version": request.headers.get("mcp-protocol-version") as string }
-            : {}),
-        },
-        body: request.method === "POST" ? await request.text() : undefined,
-      });
-      const headers = new Headers(upstream.headers);
-      headers.set("access-control-allow-origin", "*");
-      for (const [key, value] of Object.entries(agentHeaders(url.origin, { link: `<${url.origin}/mcp>; rel="mcp-server"` }))) {
-        headers.set(key, value);
-      }
-      return new Response(upstream.body, { status: upstream.status, headers });
-    }
-    if (request.method === "OPTIONS") {
-      return new Response(null, {
-        status: 204,
-        headers: {
-          "access-control-allow-origin": "*",
-          "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
-          "access-control-allow-headers": "content-type, accept, mcp-session-id, mcp-protocol-version",
-        },
+    if (request.method === "POST" || request.method === "DELETE" || request.method === "OPTIONS") {
+      return handleMcpRequest(request, {
+        acceptHeader: mcpAccept(request.headers.get("accept")),
       });
     }
     return next({ headers: agentHeaders(url.origin, { link: `<${url.origin}/mcp>; rel="mcp-server"`, vary: VARY }) });

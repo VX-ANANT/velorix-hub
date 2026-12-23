@@ -49,9 +49,13 @@ Send `Accept: text/markdown` to `/`, `/about`, `/contact`, `/privacy`, `/terms`,
 
 Additional markdown-only fact sheets (no HTML equivalent): [/md/pricing.md](/md/pricing.md), [/md/features.md](/md/features.md), [/md/compare.md](/md/compare.md).
 
+## Command-line tool (`@velorix/cli`)
+
+A zero-dependency Node.js 18+ CLI lives under `cli/` in the repository (`node cli/bin/velorix.mjs <command>`), supporting `info`, `status`, `apk`, `pages list` and `pages get <slug>` with `--json`. Publishing to npm requires the repository owner's registry credentials.
+
 ## Conventions
 
-- Unknown paths return HTTP 404 with a short markdown body pointing at these resources.
+- Unknown paths return HTTP 404 with a short `text/markdown` error body when requested with `Accept: text/markdown` (or `?format=md`), linking these recovery resources.
 - Public content may be quoted with attribution to "VeloRix Tournaments" and a link to the source page.
 - Private areas (`/vx-control`, `/crew`) are excluded from crawling and are not part of any public interface.
 

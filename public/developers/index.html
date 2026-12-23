@@ -6,7 +6,11 @@
     <title>VeloRix Tournaments Developer &amp; Agent Resources — MCP Server, llms.txt, API Docs</title>
     <meta
       name="description"
-      content="Developer and AI agent resources for VeloRix Tournaments: MCP server over Streamable HTTP, .well-known/mcp handshake, llms.txt, markdown content negotiation and sitemap."
+      content="Developer and AI agent resources for VeloRix Tournaments (Free Fire, Free Fire India esports & BGMI): zero-auth MCP server over Streamable HTTP, .well-known/mcp handshake, OpenAPI 3.1 REST API, CLI source, llms.txt and markdown content negotiation."
+    />
+    <meta
+      name="keywords"
+      content="VeloRix API, Free Fire esports API, Free Fire India tournament API, VeloRix MCP server, Streamable HTTP MCP, OpenAPI 3.1, llms.txt, VeloRix CLI"
     />
     <link rel="canonical" href="https://velorix-esports.tech/developers" />
     <link rel="icon" type="image/png" href="/velorix-favicon.png" />
@@ -17,9 +21,17 @@
     <meta property="og:title" content="VeloRix Tournaments Developer &amp; Agent Resources" />
     <meta
       property="og:description"
-      content="MCP server, llms.txt, ai.txt, markdown content negotiation and sitemap for VeloRix Tournaments."
+      content="Zero-auth MCP server, OpenAPI 3.1 REST API, llms.txt, ai.txt, CLI source, markdown content negotiation and sitemap for VeloRix Tournaments."
     />
     <meta property="og:url" content="https://velorix-esports.tech/developers" />
+    <meta property="og:image" content="https://velorix-esports.tech/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VeloRix Tournaments Developer &amp; Agent Resources" />
+    <meta
+      name="twitter:description"
+      content="Zero-auth MCP server, OpenAPI 3.1 REST API, llms.txt and markdown content negotiation for VeloRix Tournaments."
+    />
+    <meta name="twitter:image" content="https://velorix-esports.tech/og-image.jpg" />
     <style>
       :root { color-scheme: dark; }
       body {
@@ -152,9 +164,17 @@
         <code>?format=md</code> forces the markdown variant.
       </p>
 
+      <h2>Command-Line Tool (<code>@velorix/cli</code>)</h2>
+      <p>
+        A zero-dependency Node.js 18+ CLI package is maintained in the repository under <code>cli/</code> for scripting
+        <code>info</code>, <code>status</code>, <code>apk</code>, <code>pages list</code> and <code>pages get</code>
+        against the public read-only API (with <code>--json</code> output). Public npm registry publishing is pending
+        owner credentials.
+      </p>
+
       <h2>Conventions</h2>
       <ul>
-        <li>Unknown paths return a real HTTP 404 with a short markdown body linking these resources.</li>
+        <li>Unknown paths return a real HTTP 404 with a short markdown body (<code>Content-Type: text/markdown</code>) when agents send <code>Accept: text/markdown</code>.</li>
         <li>Public content may be quoted with attribution to "VeloRix Tournaments" and a link to the source page.</li>
         <li>Private areas (<code>/vx-control</code>, <code>/crew</code>) are excluded from crawling.</li>
       </ul>

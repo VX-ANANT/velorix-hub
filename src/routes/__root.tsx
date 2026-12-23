@@ -81,7 +81,22 @@ const mobileApplicationJsonLd = {
   countryOfOrigin: { "@type": "Country", name: "India" },
   description:
     "Free Fire, Free Fire India, Free Fire Esports, BGMI and Call of Duty Mobile tournament platform for India. Compete in daily custom room scrims, Clash Squad and Battle Royale matches for skill-based cash prizes paid via UPI.",
-  keywords: SITE_KEYWORDS_META,
+  keywords:
+    "Free Fire tournaments, Free Fire India esports, Free Fire MAX, BGMI tournaments, custom room scrims, UPI cash prizes",
+  about: [
+    { "@type": "Thing", name: "Free Fire tournaments" },
+    { "@type": "Thing", name: "Free Fire India esports" },
+    { "@type": "Thing", name: "Free Fire MAX custom room scrims" },
+    { "@type": "Thing", name: "BGMI tournaments India" },
+  ],
+  featureList: [
+    "Daily Free Fire and Free Fire India tournaments",
+    "Clash Squad 4v4 and Battle Royale custom room scrims",
+    "BGMI and Call of Duty Mobile esports tournaments",
+    "Custom room ID and password delivered inside the app",
+    "Skill-based cash prizes paid via UPI",
+    "Anti-cheat verification for every match result",
+  ],
   offers: {
     "@type": "Offer",
     price: "0",
@@ -176,7 +191,6 @@ const websiteJsonLd = {
     "VeloRix Free Fire India Esports",
   ],
   description: SITE_DESCRIPTION,
-  keywords: SITE_KEYWORDS_META,
   inLanguage: SITE_LANGUAGE,
   publisher: { "@id": `${SITE_URL}/#organization` },
 };

@@ -99,7 +99,7 @@ const Contact = () => {
                   <method.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors relative z-10" />
                 </motion.div>
                 <div>
-                  <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">{method.title}</h3>
+                  <h2 className="font-semibold text-foreground group-hover:text-primary transition-colors">{method.title}</h2>
                   <p className="text-sm text-muted-foreground">{method.description}</p>
                   <p className="text-primary text-sm mt-1">{method.value}</p>
                 </div>
@@ -125,7 +125,7 @@ const Contact = () => {
                 </span>
               </motion.div>
               <div>
-                <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">X (Twitter)</h3>
+                <h2 className="font-semibold text-foreground group-hover:text-primary transition-colors">X (Twitter)</h2>
                 <p className="text-sm text-muted-foreground">Follow for announcements</p>
                 <p className="text-primary text-sm mt-1">@Anant__sgh</p>
               </div>
