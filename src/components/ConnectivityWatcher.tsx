@@ -28,6 +28,8 @@ const ConnectivityWatcher = ({ children }: { children: React.ReactNode }) => {
 
   // Maintenance flag from live backend
   useEffect(() => {
+    // Search bots only read the page; the live maintenance check is noise in their reports.
+    if (/bot|crawler|spider|Google-InspectionTool|Lighthouse/i.test(navigator.userAgent)) return;
     let cancelled = false;
 
     const applyMaintenance = (enabled: boolean) => {
