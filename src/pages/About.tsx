@@ -3,6 +3,7 @@ import { Link } from "@/lib/router-compat";
 import { ArrowLeft, Shield, Trophy, Users, Zap } from "@/lib/icons";
 import useScrollToTop from "@/hooks/useScrollToTop";
 import useSeo from "@/hooks/useSeo";
+import { ORGANIZATION_KNOWS_ABOUT, ROUTE_KEYWORDS, SITE_URL } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -35,18 +36,21 @@ const About = () => {
   useScrollToTop();
 
   useSeo({
-    title: "About VeloRix Tournaments — Who We Are",
+    title: "About VeloRix Tournaments — Free Fire India & Mobile Esports Platform",
     description:
-      "VeloRix Tournaments is an India-based skill-based esports platform for Free Fire, BGMI and other mobile titles. Learn who runs it, how it works and what we stand for.",
+      "VeloRix Tournaments is an India-based skill-based esports platform for Free Fire, Free Fire India, Free Fire Esports, BGMI and Call of Duty Mobile. Learn who runs it and how fair play works.",
     path: "/about",
+    keywords: ROUTE_KEYWORDS.about,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "VeloRix Tournaments",
-      url: "https://velorix-esports.tech",
+      url: SITE_URL,
       email: "service.veloxyra@gmail.com",
+      knowsAbout: ORGANIZATION_KNOWS_ABOUT,
       description:
-        "India-based skill-based esports tournament platform for Free Fire, BGMI and other mobile titles.",
+        "India-based skill-based esports tournament platform for Free Fire, Free Fire India, Free Fire Esports, BGMI and Call of Duty Mobile.",
     },
   });
 

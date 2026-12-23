@@ -3,6 +3,7 @@ import { Link } from "@/lib/router-compat";
 import { ArrowLeft, ArrowUpRight, Clock, Calendar } from "@/lib/icons";
 import useScrollToTop from "@/hooks/useScrollToTop";
 import useSeo from "@/hooks/useSeo";
+import { ROUTE_KEYWORDS, SITE_LANGUAGE, SITE_URL } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { blogPosts } from "@/data/blogPosts";
@@ -20,21 +21,24 @@ const Blog = () => {
   useScrollToTop();
 
   useSeo({
-    title: "VeloRix Blog — Free Fire & BGMI Guides, Strategy and Tournament Coverage",
+    title: "Free Fire & BGMI Esports Blog — Tournament Guides & Tips | VeloRix",
     description:
-      "In-depth guides on Free Fire sensitivity, BGMI rotations, tournament formats, anti-cheat and building a competitive squad, written by the VeloRix esports team.",
+      "Guides on Free Fire sensitivity, Free Fire India esports, Clash Squad strategy, BGMI rotations, tournament formats, anti-cheat and building a competitive squad from the VeloRix esports desk.",
     path: "/blog",
+    keywords: ROUTE_KEYWORDS.blog,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "Blog",
-      name: "VeloRix Blog",
-      url: "https://velorix-esports.tech/blog",
+      name: "VeloRix Esports Blog",
+      url: `${SITE_URL}/blog`,
+      inLanguage: SITE_LANGUAGE,
+      publisher: { "@id": `${SITE_URL}/#organization` },
       blogPost: blogPosts.map((p) => ({
         "@type": "BlogPosting",
         headline: p.title,
         description: p.excerpt,
         datePublished: p.isoDate,
-        url: `https://velorix-esports.tech/blog/${p.slug}`,
+        url: `${SITE_URL}/blog/${p.slug}`,
       })),
     },
   });

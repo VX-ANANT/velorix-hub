@@ -2,10 +2,26 @@ import { createFileRoute } from "@tanstack/react-router";
 import Index from "@/pages/Index";
 import { buildTournamentEventsJsonLd } from "@/lib/tournamentEvents";
 import { faqs } from "@/data/faqs";
+import {
+  ROUTE_KEYWORDS,
+  SITE_LANGUAGE,
+  SITE_OG_IMAGE,
+  SITE_URL,
+  buildRouteSeoMeta,
+  buildSpeakableWebPageJsonLd,
+} from "@/lib/seo";
 
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  inLanguage: SITE_LANGUAGE,
+  about: [
+    "Free Fire tournaments",
+    "Free Fire India tournaments",
+    "Free Fire esports",
+    "Free Fire India esports",
+    "BGMI tournaments",
+  ],
   mainEntity: faqs.map((f) => ({
     "@type": "Question",
     name: f.question,
@@ -14,48 +30,69 @@ const faqJsonLd = {
 };
 
 const TITLE =
-  "Free Fire & BGMI Tournament App India | VeloRix";
+  "Free Fire & Free Fire India Tournaments, Esports & Daily Scrims | VeloRix";
 const DESCRIPTION =
-  "Download VeloRix for Free Fire and BGMI tournaments in India. Register in the Android app, get custom room details and check match rules before joining.";
+  "Play daily Free Fire, Free Fire India, Free Fire MAX & BGMI tournaments and esports scrims. Get custom room ID and password inside the app and win skill-based cash prizes paid to UPI. Free Android APK.";
 
 const appJsonLd = {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   name: "VeloRix Tournaments",
-  alternateName: ["VeloRix", "VeloRix Free Fire tournament app", "VeloRix BGMI tournament app"],
+  alternateName: [
+    "VeloRix",
+    "VeloRix Free Fire tournament app",
+    "VeloRix Free Fire India tournaments",
+    "VeloRix Free Fire esports app",
+    "VeloRix BGMI tournament app",
+  ],
   applicationCategory: "GameApplication",
+  genre: ["Esports", "Battle Royale", "Competitive Gaming"],
   operatingSystem: "Android 7.0+",
-  url: "https://velorix-esports.tech/",
-  downloadUrl: "https://velorix-esports.tech/download",
+  inLanguage: SITE_LANGUAGE,
+  url: `${SITE_URL}/`,
+  downloadUrl: `${SITE_URL}/download`,
+  image: SITE_OG_IMAGE,
+  fileSize: "30.16 MB",
+  softwareVersion: "V1-0.0-Dev build",
   offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-  keywords:
-    "free fire tournament app, bgmi tournament app, esports tournament app india, daily scrims, custom room tournaments, free fire custom room, play games win cash upi",
+  keywords: ROUTE_KEYWORDS.home,
+  about: [
+    { "@type": "Thing", name: "Free Fire tournaments" },
+    { "@type": "Thing", name: "Free Fire India esports" },
+    { "@type": "Thing", name: "Free Fire MAX custom room scrims" },
+    { "@type": "Thing", name: "BGMI tournaments India" },
+  ],
   featureList: [
-    "Daily Free Fire and BGMI tournaments",
-    "Custom room ID and password in the app",
-    "Skill-based cash prizes paid to UPI",
-    "Verified match results",
+    "Daily Free Fire and Free Fire India tournaments",
+    "Clash Squad 4v4 and Battle Royale custom room scrims",
+    "BGMI and Call of Duty Mobile esports tournaments",
+    "Custom room ID and password delivered inside the app",
+    "Skill-based cash prizes paid via UPI",
+    "Anti-cheat verification for every match result",
   ],
 };
 
+const webPageJsonLd = buildSpeakableWebPageJsonLd({
+  name: TITLE,
+  description: DESCRIPTION,
+  path: "/",
+  keywords: ROUTE_KEYWORDS.home,
+  cssSelector: ["h1", "h2", "main p"],
+});
+
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { name: "keywords", content: "free fire tournament app, bgmi tournament app, esports tournament app india, ff custom room, daily scrims app, play and win cash" },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://velorix-esports.tech/" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
-    ],
-    links: [{ rel: "canonical", href: "https://velorix-esports.tech/" }],
+    meta: buildRouteSeoMeta({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/",
+      keywords: ROUTE_KEYWORDS.home,
+    }),
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(appJsonLd) },
       { type: "application/ld+json", children: JSON.stringify(faqJsonLd) },
+      { type: "application/ld+json", children: JSON.stringify(webPageJsonLd) },
       {
         type: "application/ld+json",
         children: JSON.stringify(buildTournamentEventsJsonLd()),

@@ -11,8 +11,6 @@ import {
 import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -24,17 +22,26 @@ import ConnectivityWatcher from "@/components/ConnectivityWatcher";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
+import {
+  ORGANIZATION_KNOWS_ABOUT,
+  SITE_KEYWORDS_META,
+  SITE_LANGUAGE,
+  SITE_LOCALE,
+  SITE_NAME,
+  SITE_OG_IMAGE,
+  SITE_OG_IMAGE_ALT,
+  SITE_TWITTER,
+  SITE_URL,
+} from "@/lib/seo";
 import appCss from "../styles.css?url";
 
 const SPLASH_STORAGE_KEY = "velorix-splash-shown";
 
-const SITE_URL = "https://velorix-esports.tech";
 const SITE_TITLE =
-  "VeloRix Tournaments - Free Fire, BGMI & Esports Tournament App | Play & Win";
+  "VeloRix Tournaments — Free Fire India, Free Fire Esports & BGMI Tournament App";
 const SITE_DESCRIPTION =
-  "Join VeloRix Tournaments - India's best Free Fire, BGMI & esports tournament app. Compete in daily Free Fire tournaments, win real cash prizes, and climb the leaderboard. Download free!";
-const OG_IMAGE =
-  "https://velorix-esports.tech/og-image.jpg";
+  "Join VeloRix Tournaments — India's Free Fire, Free Fire India, Free Fire Esports & BGMI tournament app. Play daily custom rooms, Clash Squad & Battle Royale scrims, and win real UPI cash prizes. Free Android APK download.";
+const OG_IMAGE = SITE_OG_IMAGE;
 
 const GTM_ID = "GTM-T9XSDVX6";
 
@@ -58,11 +65,23 @@ const SWG_BASIC_SNIPPET = `(self.SWG_BASIC = self.SWG_BASIC || []).push(function
 const mobileApplicationJsonLd = {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  name: "VeloRix Tournaments",
+  name: SITE_NAME,
+  alternateName: [
+    "VeloRix",
+    "VeloRix Esports",
+    "VeloRix Free Fire Tournament App",
+    "VeloRix Free Fire India Tournaments",
+    "VeloRix Free Fire Esports App",
+    "VeloRix BGMI Tournament App",
+  ],
   operatingSystem: "Android 7.0+",
   applicationCategory: "GameApplication",
+  genre: ["Esports", "Battle Royale", "Action", "Competitive Gaming"],
+  inLanguage: SITE_LANGUAGE,
+  countryOfOrigin: { "@type": "Country", name: "India" },
   description:
-    "The ultimate esports tournament platform for Free Fire, BGMI, Call of Duty Mobile & more. Compete in daily tournaments, win real cash prizes.",
+    "Free Fire, Free Fire India, Free Fire Esports, BGMI and Call of Duty Mobile tournament platform for India. Compete in daily custom room scrims, Clash Squad and Battle Royale matches for skill-based cash prizes paid via UPI.",
+  keywords: SITE_KEYWORDS_META,
   offers: {
     "@type": "Offer",
     price: "0",
@@ -71,7 +90,11 @@ const mobileApplicationJsonLd = {
     availability: "https://schema.org/InStock",
   },
   downloadUrl: `${SITE_URL}/download`,
+  installUrl: `${SITE_URL}/download`,
   fileSize: "30.16 MB",
+  softwareVersion: "V1-0.0-Dev build",
+  image: OG_IMAGE,
+  screenshot: OG_IMAGE,
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "4.5",
@@ -84,8 +107,13 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
-  name: "VeloRix Tournaments",
-  alternateName: "VeloRix",
+  name: SITE_NAME,
+  alternateName: [
+    "VeloRix",
+    "VeloRix Esports",
+    "VeloRix Free Fire India",
+    "VeloRix Free Fire Esports",
+  ],
   url: SITE_URL,
   logo: {
     "@type": "ImageObject",
@@ -93,9 +121,9 @@ const organizationJsonLd = {
     width: 512,
     height: 512,
   },
-  image: `${SITE_URL}/og-image.jpg`,
+  image: OG_IMAGE,
   description:
-    "India-focused mobile esports tournament platform for Free Fire, BGMI and Call of Duty Mobile. Skill-based tournaments with real cash prizes.",
+    "India-focused mobile esports tournament platform for Free Fire, Free Fire India, Free Fire MAX, BGMI and Call of Duty Mobile. Skill-based Free Fire esports tournaments with real INR cash prizes paid via UPI.",
   email: "service.veloxyra@gmail.com",
   publishingPrinciples: `${SITE_URL}/terms`,
   ethicsPolicy: `${SITE_URL}/privacy`,
@@ -108,14 +136,7 @@ const organizationJsonLd = {
     "https://x.com/VeloRix",
   ],
   address: { "@type": "PostalAddress", addressCountry: "IN" },
-  knowsAbout: [
-    "Free Fire tournaments",
-    "BGMI tournaments",
-    "mobile esports",
-    "anti-cheat",
-    "clash squad",
-    "esports tournament formats",
-  ],
+  knowsAbout: ORGANIZATION_KNOWS_ABOUT,
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -148,8 +169,15 @@ const websiteJsonLd = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   url: SITE_URL,
-  name: "VeloRix Tournaments",
-  inLanguage: "en-IN",
+  name: SITE_NAME,
+  alternateName: [
+    "VeloRix",
+    "VeloRix Free Fire Tournaments",
+    "VeloRix Free Fire India Esports",
+  ],
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS_META,
+  inLanguage: SITE_LANGUAGE,
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
@@ -274,8 +302,6 @@ function RootComponent() {
           </ConnectivityWatcher>
         </ClickSpark>
         <AnimatePresence>{showSplash ? <LoadingSplash /> : null}</AnimatePresence>
-        <Analytics />
-        <SpeedInsights />
       </TooltipProvider>
     </QueryClientProvider>
   );
@@ -327,14 +353,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
-      {
-        name: "keywords",
-        content:
-          "free fire tournament, free fire tournament app, BGMI tournament, esports tournament app, gaming tournament India, free fire competition, online gaming tournament, mobile esports, free fire custom room, BGMI custom room, tournament app download, competitive gaming app, free fire diamond, esports India, VeloRix, Call of Duty Mobile tournament, Valorant tournament, gaming cash prizes, free entry tournament, daily tournament app",
-      },
-      { name: "author", content: "VeloRix Tournaments" },
+      { name: "keywords", content: SITE_KEYWORDS_META },
+      { name: "author", content: SITE_NAME },
+      { name: "application-name", content: SITE_NAME },
+      { name: "apple-mobile-web-app-title", content: SITE_NAME },
+      { name: "language", content: SITE_LANGUAGE },
+      { name: "geo.region", content: "IN" },
+      { name: "geo.placename", content: "India" },
+      { name: "distribution", content: "global" },
+      { name: "rating", content: "general" },
+      { name: "theme-color", content: "#000000" },
       {
         name: "robots",
+        content:
+          "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      },
+      {
+        name: "googlebot",
         content:
           "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
       },
@@ -348,19 +383,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "ff962865-ca0f-4d17-81be-c6b338f05ed3",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "VeloRix Tournaments" },
-      { property: "og:locale", content: "en_IN" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: SITE_LOCALE },
       { property: "og:url", content: SITE_URL },
       { property: "og:title", content: SITE_TITLE },
       { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:alt", content: SITE_OG_IMAGE_ALT },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@VeloRix" },
+      { name: "twitter:site", content: SITE_TWITTER },
+      { name: "twitter:creator", content: SITE_TWITTER },
       { name: "twitter:title", content: SITE_TITLE },
       { name: "twitter:description", content: SITE_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: SITE_OG_IMAGE_ALT },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -370,6 +408,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         sizes: "180x180",
         href: "/apple-touch-icon.png",
       },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "alternate", hrefLang: "en-IN", href: `${SITE_URL}/` },
+      { rel: "alternate", hrefLang: "en", href: `${SITE_URL}/` },
+      { rel: "alternate", hrefLang: "x-default", href: `${SITE_URL}/` },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",

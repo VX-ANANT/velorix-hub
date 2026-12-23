@@ -1,128 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://velorix-esports.tech/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://velorix-esports.tech/og-image.jpg</image:loc>
+      <image:title>VeloRix Tournaments — Free Fire India &amp; Free Fire Esports App</image:title>
+      <image:caption>Daily Free Fire, Free Fire India, Free Fire MAX and BGMI tournaments with custom rooms and UPI prizes.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://velorix-esports.tech/about</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://velorix-esports.tech/og-image.jpg</image:loc>
+      <image:title>About VeloRix Tournaments — Free Fire India Esports Platform</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://velorix-esports.tech/blog</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://velorix-esports.tech/og-image.jpg</image:loc>
+      <image:title>VeloRix Esports Blog — Free Fire &amp; BGMI Guides</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://velorix-esports.tech/download</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://velorix-esports.tech/og-image.jpg</image:loc>
+      <image:title>Download VeloRix Free Fire Tournament App APK</image:title>
+      <image:caption>Free Android APK for daily Free Fire India esports tournaments and custom room scrims.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://velorix-esports.tech/help</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/contact</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/changelog</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/status</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/terms</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/privacy</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/cookies</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/refunds</loc>
-    <lastmod>2026-08-31</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/blog/free-fire-sensitivity-settings-guide</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/blog/bgmi-tournament-strategy-rotations</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/blog/how-anti-cheat-works-in-velorix</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/blog/beginners-guide-to-mobile-esports-tournaments</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/blog/optimising-android-for-competitive-gaming</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/blog/esports-tournament-formats-explained</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/blog/avoiding-tournament-scams</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/blog/building-a-competitive-squad</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://velorix-esports.tech/developers</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -130,9 +149,5 @@
     <loc>https://velorix-esports.tech/md/versioning.md</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://velorix-esports.tech/blog/free-fire-tournament-registration-guide</loc>
-    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

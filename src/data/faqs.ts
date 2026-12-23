@@ -1,9 +1,9 @@
 // Single source for visible FAQ copy and FAQPage JSON-LD — keep them identical.
 export const faqs = [
   {
-    question: "How do I join Free Fire tournaments on VeloRix?",
+    question: "Which is the best Free Fire tournament app in India?",
     answer:
-      "Download the VeloRix Android app, create an account, choose an available Free Fire tournament and read its entry fee, start time and rules before registering. The custom room ID and password appear in the app before the match starts.",
+      "VeloRix is a free Android app for daily Free Fire and BGMI tournaments in India. You get custom room matches, room ID and password inside the app, verified results and skill-based prizes sent to UPI.",
   },
   {
     question: "How do I get the custom room ID and password?",

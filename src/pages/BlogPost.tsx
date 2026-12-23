@@ -3,6 +3,7 @@ import { Link, useParams } from "@/lib/router-compat";
 import { ArrowLeft, ArrowUpRight, Calendar, Clock, Users } from "@/lib/icons";
 import useScrollToTop from "@/hooks/useScrollToTop";
 import useSeo from "@/hooks/useSeo";
+import { ROUTE_KEYWORDS, SITE_OG_IMAGE, SITE_URL } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NotFound from "@/pages/NotFound";
@@ -83,13 +84,16 @@ const BlogPost = () => {
     title: post ? `${post.title} | VeloRix Blog` : "Article not found | VeloRix",
     description: post?.excerpt ?? "VeloRix esports guides and tournament coverage.",
     path: `/blog/${slug ?? ""}`,
+    keywords: post
+      ? `${post.tag.toLowerCase()}, Free Fire, Free Fire tournaments, Free Fire India, Free Fire esports, Free Fire India esports, ${ROUTE_KEYWORDS.blog}`
+      : ROUTE_KEYWORDS.blog,
     jsonLd: post
       ? {
           "@context": "https://schema.org",
           "@graph": [
             {
               "@type": "Article",
-              "@id": `https://velorix-esports.tech/blog/${post.slug}#article`,
+              "@id": `${SITE_URL}/blog/${post.slug}#article`,
               headline: post.title,
               description: post.excerpt,
               articleSection: post.tag,
@@ -97,17 +101,19 @@ const BlogPost = () => {
               dateModified: post.isoDate,
               wordCount: plainText.split(/\s+/).length,
               inLanguage: "en-IN",
-              keywords: ["free fire tournament", "BGMI tournament", "mobile esports", post.tag.toLowerCase()],
-              author: { "@type": "Organization", name: post.author, url: "https://velorix-esports.tech/about" },
-              publisher: {
-                "@type": "Organization",
-                name: "VeloRix Tournaments",
-                url: "https://velorix-esports.tech",
-                logo: {
-                  "@type": "ImageObject",
-                  url: "https://velorix-esports.tech/velorix-favicon.png",
-                },
-              },
+              image: SITE_OG_IMAGE,
+              keywords: [
+                "Free Fire",
+                "Free Fire tournament",
+                "Free Fire India tournament",
+                "Free Fire esports",
+                "Free Fire India esports",
+                "BGMI tournament",
+                "mobile esports India",
+                post.tag.toLowerCase(),
+              ],
+              author: { "@type": "Organization", name: post.author, url: `${SITE_URL}/about` },
+              publisher: { "@id": `${SITE_URL}/#organization` },
               mainEntityOfPage: `https://velorix-esports.tech/blog/${post.slug}`,
               speakable: {
                 "@type": "SpeakableSpecification",
@@ -146,7 +152,7 @@ const BlogPost = () => {
         </Link>
 
         <motion.header
-          initial={post.slug === "free-fire-tournament-registration-guide" ? false : { opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease }}
           className="mb-10 border-b border-border pb-8"
@@ -173,19 +179,11 @@ const BlogPost = () => {
         </motion.header>
 
         <motion.article
-          initial={post.slug === "free-fire-tournament-registration-guide" ? false : { opacity: 0 }}
+          initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
           {post.body.map(renderBlock)}
-          {post.slug === "free-fire-tournament-registration-guide" && (
-            <nav aria-label="Free Fire tournament next steps" className="mt-8 flex flex-wrap gap-5 text-sm font-semibold text-primary">
-              <Link to="/download" className="underline underline-offset-4">Download the VeloRix Android app</Link>
-              <Link to="/help" className="underline underline-offset-4">Tournament Help Center</Link>
-              <Link to="/refunds" className="underline underline-offset-4">Entry-fee refund policy</Link>
-              <Link to="/contact" className="underline underline-offset-4">Contact VeloRix support</Link>
-            </nav>
-          )}
         </motion.article>
 
         <section className="mt-16 border-t border-border pt-10">

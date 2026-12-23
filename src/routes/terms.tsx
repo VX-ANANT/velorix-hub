@@ -1,17 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
 import TermsOfService from "@/pages/TermsOfService";
+import {
+  ROUTE_KEYWORDS,
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildRouteSeoMeta,
+} from "@/lib/seo";
+
+const TITLE = "Terms of Service | VeloRix Tournaments";
+const DESCRIPTION =
+  "The rules for using VeloRix Tournaments, Free Fire & BGMI tournament participation, fair play, UPI payouts and account conduct in India.";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
-    meta: [
-      { title: "Terms of Service | VeloRix Tournaments" },
-      { name: "description", content: "The rules for using VeloRix Tournaments, tournament participation, payouts and account conduct." },
-      { property: "og:title", content: "Terms of Service | VeloRix Tournaments" },
-      { property: "og:description", content: "The rules for using VeloRix Tournaments, tournament participation, payouts and account conduct." },
-      { name: "twitter:title", content: "Terms of Service | VeloRix Tournaments" },
-      { name: "twitter:description", content: "The rules for using VeloRix Tournaments, tournament participation, payouts and account conduct." },
+    meta: buildRouteSeoMeta({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/terms",
+      keywords: ROUTE_KEYWORDS.legal,
+    }),
+    links: [{ rel: "canonical", href: `${SITE_URL}/terms` }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Terms of Service", path: "/terms" },
+          ]),
+        ),
+      },
     ],
-    links: [{ rel: "canonical", href: "https://velorix-esports.tech/terms" }],
   }),
   component: TermsOfService,
 });

@@ -6,6 +6,7 @@ type SeoOptions = {
   title: string;
   description: string;
   path: string;
+  keywords?: string;
   jsonLd?: Record<string, unknown>;
 };
 
@@ -19,13 +20,16 @@ const setMeta = (selector: string, attr: string, value: string, content: string)
   el.setAttribute("content", content);
 };
 
-const useSeo = ({ title, description, path, jsonLd }: SeoOptions) => {
+const useSeo = ({ title, description, path, keywords, jsonLd }: SeoOptions) => {
   useEffect(() => {
     const previousTitle = document.title;
     const url = `${BASE_URL}${path}`;
 
     document.title = title;
     setMeta('meta[name="description"]', "name", "description", description);
+    if (keywords) {
+      setMeta('meta[name="keywords"]', "name", "keywords", keywords);
+    }
     setMeta('meta[property="og:title"]', "property", "og:title", title);
     setMeta('meta[property="og:description"]', "property", "og:description", description);
     setMeta('meta[property="og:url"]', "property", "og:url", url);
@@ -57,7 +61,7 @@ const useSeo = ({ title, description, path, jsonLd }: SeoOptions) => {
       if (previousCanonical) canonical.href = previousCanonical;
       script?.remove();
     };
-  }, [title, description, path, jsonLd]);
+  }, [title, description, path, keywords, jsonLd]);
 };
 
 export default useSeo;

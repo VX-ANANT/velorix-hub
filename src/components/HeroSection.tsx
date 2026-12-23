@@ -91,7 +91,7 @@ const HeroSection = () => {
               <span className="text-muted-foreground/70">Clutch up.</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xs text-sm leading-6 text-muted-foreground lg:ml-auto lg:mr-0">
-              Free Fire and BGMI tournament app for India. Register for custom rooms, check the rules, and bring your squad.
+              Daily BGMI and Free Fire rooms. Real squads, real prize pools.
             </p>
           </motion.div>
 

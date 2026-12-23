@@ -1,6 +1,6 @@
 # About VeloRix Tournaments
 
-VeloRix Tournaments is a mobile esports tournament platform built in India, for Indian mobile gamers. We run daily custom-room tournaments for Free Fire, BGMI, Call of Duty Mobile and Clash Squad, and we pay real cash prizes to verified winners. The platform exists because most grassroots tournaments in India are organised informally over chat groups: schedules slip, room IDs leak, results are disputed and payouts often never arrive. VeloRix replaces that with a structured, reviewable process.
+VeloRix Tournaments is a mobile esports tournament platform built in India, for Indian mobile gamers. We run daily custom-room tournaments for Free Fire, Free Fire India, Free Fire MAX, BGMI, Call of Duty Mobile and Clash Squad, and we pay real skill-based cash prizes to verified winners via UPI. The platform exists because most grassroots Free Fire esports tournaments in India are organised informally over chat groups: schedules slip, room IDs leak, results are disputed and payouts often never arrive. VeloRix replaces that with a structured, reviewable process.
 
 ## What we do
 
@@ -15,7 +15,7 @@ Cheating is the fastest way to kill a competitive community, so detection is not
 
 ## Built for real devices
 
-Most of our players are on budget and mid-range Android phones. The app targets Android 7.0 and newer, weighs about 25 MB, and is deliberately built light so that lobbies, registrations and result screens still work on slow connections and older hardware.
+Most of our players are on budget and mid-range Android phones. The app targets Android 7.0 and newer, ships as a 30.16 MB APK (V1-0.0-Dev build), and is deliberately built light so that lobbies, registrations and result screens still work on slow connections and older hardware.
 
 ## Company facts
 
