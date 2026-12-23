@@ -1,5 +1,5 @@
 import { t as createClient } from "../_libs/supabase__supabase-js.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/client-DpH_OuKl.js
+//#region node_modules/.nitro/vite/services/ssr/assets/client-BDayX6UA.js
 var RESULT = "lovable-preview-auth:result";
 function readBrokerReply(data, requestId) {
 	if (typeof data !== "object" || data === null) return null;
@@ -9,6 +9,16 @@ function readBrokerReply(data, requestId) {
 		ok: "ok" in data && Boolean(data.ok),
 		value: "value" in data && typeof data.value === "string" ? data.value : null
 	};
+}
+/** Undefined when the browser blocks storage, so Supabase keeps the session in memory. */
+function safeLocalStorage() {
+	try {
+		const storage = localStorage;
+		storage.getItem("__lovable_storage_probe__");
+		return storage;
+	} catch {
+		return;
+	}
 }
 /**
 * On a Lovable preview surface, broker the auth session to the editor over
@@ -23,15 +33,15 @@ function brokeredPreviewStorage() {
 		"lovable.app",
 		"gpt-eng.com",
 		"gptengineer.run"
-	].some((z) => host === z || host.endsWith("." + z)) ? (/* @__PURE__ */ new RegExp("^(?:id-preview(?:-[a-z0-9]+)?|project)--([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:-dev)?(?=\\.|$)", "i")).exec(host)?.[1] ?? (/* @__PURE__ */ new RegExp("^live--([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:-thr_[a-z0-9]+)?(?=\\.|$)", "i")).exec(host)?.[1] ?? (/* @__PURE__ */ new RegExp("^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?=[.-])", "i")).exec(host)?.[1] : void 0;
+	].some((z) => host === z || host.endsWith("." + z)) ? (/* @__PURE__ */ new RegExp("^(?:id-preview(?:-[a-z0-9]+)?|project)--([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:-dev)?(?=\\.|$)", "i")).exec(host)?.[1] ?? (/* @__PURE__ */ new RegExp("^live--([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:-thr[_-][a-z0-9]+)?(?=\\.|$)", "i")).exec(host)?.[1] ?? (/* @__PURE__ */ new RegExp("^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?=[.-])", "i")).exec(host)?.[1] : void 0;
 	const parentWindow = window.parent;
-	if (!projectId || !(parentWindow !== null && parentWindow !== window)) return localStorage;
+	if (!projectId || !(parentWindow !== null && parentWindow !== window)) return safeLocalStorage();
 	const dev = host.endsWith(".lovableproject-dev.com") || host.endsWith(".gpt-eng.com");
 	const EDITOR = dev ? /^https:\/\/([a-z0-9-]+\.)*(lovable\.dev|gptengineer\.app)$|^http:\/\/localhost:3000$/ : /^https:\/\/([a-z0-9-]+\.)*(lovable\.dev|gptengineer\.app)$/;
 	const ancestor = location.ancestorOrigins?.[0] ?? (document.referrer ? new URL(document.referrer).origin : "");
 	const editorOrigins = ancestor && EDITOR.test(ancestor) ? [ancestor] : dev ? ["https://lovable.dev", "http://localhost:3000"] : ["https://lovable.dev"];
 	const TIMEOUT = 2e3;
-	const newId = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
+	const newId = () => Array.from(crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
 	const request = (type, key, value) => new Promise((resolve) => {
 		const requestId = newId();
 		let done = false;
@@ -43,7 +53,7 @@ function brokeredPreviewStorage() {
 			resolve(reply);
 		};
 		const onMessage = (e) => {
-			if (!editorOrigins.includes(e.origin)) return;
+			if (e.source !== parentWindow || !editorOrigins.includes(e.origin)) return;
 			const reply = readBrokerReply(e.data, requestId);
 			if (reply) finish(reply);
 		};
@@ -80,7 +90,9 @@ function brokeredPreviewStorage() {
 			firstGet = false;
 			if (res?.ok && res.value !== null) {
 				if (res.value === "") {
-					if (local !== void 0 && readLocal(key) === local) localStorage.removeItem(key);
+					if (local !== void 0 && readLocal(key) === local) try {
+						localStorage.removeItem(key);
+					} catch {}
 					return null;
 				}
 				if (local === null && readLocal(key) === null) try {
@@ -88,18 +100,24 @@ function brokeredPreviewStorage() {
 				} catch {}
 				return res.value;
 			}
-			return localStorage.getItem(key);
+			return readLocal(key) ?? null;
 		},
 		setItem: (key, value) => {
-			localStorage.setItem(key, value);
+			try {
+				localStorage.setItem(key, value);
+			} catch {}
 			return request("lovable-preview-auth:set", key, value).then((res) => {
-				if (res?.ok && res.value !== null && localStorage.getItem(key) === value) if (res.value === "") localStorage.removeItem(key);
-				else localStorage.setItem(key, res.value);
+				if (res?.ok && res.value !== null && readLocal(key) === value) try {
+					if (res.value === "") localStorage.removeItem(key);
+					else localStorage.setItem(key, res.value);
+				} catch {}
 			});
 		},
 		removeItem: (key) => {
 			const local = readLocal(key);
-			localStorage.removeItem(key);
+			try {
+				localStorage.removeItem(key);
+			} catch {}
 			return request("lovable-preview-auth:remove", key, local ?? void 0).then(() => {});
 		}
 	};

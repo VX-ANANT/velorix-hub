@@ -2,12 +2,18 @@ import { useEffect, useState } from "react";
 import { Wrench, ShieldCheck } from "@/lib/icons";
 import { Link } from "@/lib/router-compat";
 import ErrorTemplate from "@/components/ErrorTemplate";
-import { DEFAULT_MAINTENANCE_MESSAGE, normalizeMaintenance, publicDb } from "@/lib/adminControl";
+import {
+  DEFAULT_MAINTENANCE_MESSAGE,
+  isBackendEnabled,
+  normalizeMaintenance,
+  publicDb,
+} from "@/lib/adminControl";
 
 const Maintenance = () => {
   const [message, setMessage] = useState(DEFAULT_MAINTENANCE_MESSAGE);
 
   useEffect(() => {
+    if (!isBackendEnabled) return;
     publicDb.from("site_config").select("value").eq("key", "maintenance").maybeSingle().then(({ data }) => {
       setMessage(normalizeMaintenance(data?.value).message);
     });

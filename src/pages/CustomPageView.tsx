@@ -4,16 +4,20 @@ import { ArrowLeft, FileText } from "@/lib/icons";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { CustomPage, publicDb, withTimeout } from "@/lib/adminControl";
+import { CustomPage, isBackendEnabled, publicDb, withTimeout } from "@/lib/adminControl";
 import NotFound from "@/pages/NotFound";
 
 const CustomPageView = () => {
   const { slug } = useParams();
   const [page, setPage] = useState<CustomPage | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(
+    () => isBackendEnabled && Boolean(slug),
+  );
 
   useEffect(() => {
-    if (!slug) return;
+    if (!slug || !isBackendEnabled) {
+      return;
+    }
     let active = true;
 
     const load = async () => {

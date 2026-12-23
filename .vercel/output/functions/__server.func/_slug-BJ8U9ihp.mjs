@@ -2,11 +2,11 @@ import { t as require_jsx_dev_runtime } from "./_libs/react.mjs";
 import { Q as Users, a as ArrowUpRight, at as useParams$1, h as Clock, k as Link$1, r as ArrowLeft, u as Calendar } from "./_ssr/router-compat-FvVJgRNK.mjs";
 import { s as motion } from "./_libs/framer-motion+[...].mjs";
 import { t as NotFound } from "./_ssr/NotFound-Dne4lnll.mjs";
+import { n as Navbar, t as Footer } from "./_ssr/Footer-DPCUva5i.mjs";
 import { n as ROUTE_KEYWORDS, s as SITE_OG_IMAGE, u as SITE_URL } from "./_ssr/seo-CO_EVBY1.mjs";
 import { n as getPostBySlug, t as blogPosts } from "./_ssr/blogPosts-PlTcQeP5.mjs";
 import { t as useScrollToTop } from "./_ssr/useScrollToTop-DxWZusjn.mjs";
 import { t as useSeo } from "./_ssr/useSeo-ByPBKYph.mjs";
-import { n as Navbar, t as Footer } from "./_ssr/Footer-DPCUva5i.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/_slug-BJ8U9ihp.js
 var import_jsx_dev_runtime = require_jsx_dev_runtime();
 var _jsxFileName = "/app/applet/src/pages/BlogPost.tsx";

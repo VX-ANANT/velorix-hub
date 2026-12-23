@@ -10,14 +10,14 @@ import {
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { supabase } from "@/integrations/supabase/client";
+import { publicRelease } from "@/data/releases";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackButton from "@/components/BackButton";
 
 type ServiceState = "operational" | "minor" | "down" | "checking";
 
-type ServiceKey = "frontend" | "database" | "downloads" | "edge";
+type ServiceKey = "frontend" | "downloads" | "mcp" | "docs";
 
 type ServiceResult = {
   state: ServiceState;
@@ -32,10 +32,6 @@ type ServiceDef = {
   icon: typeof Globe;
   run: () => Promise<ServiceResult>;
 };
-
-const SUPABASE_URL = "https://pvzoeafqfkwfgiiflaol.supabase.co";
-const SUPABASE_ANON =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2em9lYWZxZmt3ZmdpaWZsYW9sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE5MzMxMzYsImV4cCI6MjA4NzUwOTEzNn0.fE4wau0tHvOlkiJw3qiLqz-TVAnVccrKLCS_3zZ5jGQ";
 
 const ping = async (url: string, init?: RequestInit): Promise<ServiceResult> => {
   const start = performance.now();
@@ -64,51 +60,33 @@ const services: ServiceDef[] = [
     run: () => ping(window.location.origin + "/", { method: "HEAD" }),
   },
   {
-    key: "database",
-    name: "Database",
-    description: "Live config, custom pages, and content reads",
-    icon: ShieldCheck,
-    run: async () => {
-      const start = performance.now();
-      const { error } = await supabase
-        .from("site_config")
-        .select("key")
-        .limit(1);
-      const latencyMs = Math.round(performance.now() - start);
-      if (error) return { state: "down", latencyMs, detail: error.message };
-      return {
-        state: latencyMs > 1500 ? "minor" : "operational",
-        latencyMs,
-        detail: `${latencyMs}ms`,
-      };
-    },
-  },
-  {
     key: "downloads",
-    name: "Downloads",
-    description: "APK delivery from storage bucket",
+    name: "APK Downloads",
+    description: `Current build (${publicRelease.version} · ${publicRelease.sizeLabel})`,
     icon: DownloadCloud,
-    run: () =>
-      ping(`${SUPABASE_URL}/storage/v1/bucket/apk-files`, {
-        method: "GET",
-        headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}` },
-      }),
+    run: () => ping(publicRelease.url, { method: "HEAD" }),
   },
   {
-    key: "edge",
-    name: "Admin & Control",
-    description: "Edge functions powering admin and tournament flows",
+    key: "mcp",
+    name: "MCP & Agent Server",
+    description: "Streamable HTTP MCP endpoint for AI tools and integrations",
     icon: Trophy,
     run: () =>
-      ping(`${SUPABASE_URL}/functions/v1/admin-control`, {
+      ping(window.location.origin + "/mcp", {
         method: "POST",
         headers: {
           "content-type": "application/json",
-          apikey: SUPABASE_ANON,
-          Authorization: `Bearer ${SUPABASE_ANON}`,
+          accept: "application/json, text/event-stream",
         },
-        body: JSON.stringify({ action: "ping" }),
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }),
       }),
+  },
+  {
+    key: "docs",
+    name: "API & Discovery Specs",
+    description: "OpenAPI schema, llms.txt, and developer documentation",
+    icon: ShieldCheck,
+    run: () => ping(window.location.origin + "/openapi.json", { method: "HEAD" }),
   },
 ];
 
@@ -182,7 +160,7 @@ const StatusPage = () => {
                 VeloRix Platform Status
               </h1>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-                Live checks against the actual website, database, downloads, and edge services. Refreshed every 60 seconds.
+                Live checks against the website, APK downloads, MCP endpoint, and public API specs. Refreshed every 60 seconds.
               </p>
 
               <div className={`status-banner status-banner--${overallTone} mt-6`}>

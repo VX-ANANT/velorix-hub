@@ -12,9 +12,9 @@ import { a as TSS_SERVER_FUNCTION, l as createServerFn } from "./createServerFn-
 import { t as faqs } from "./faqs-b_Ndtk1y.mjs";
 import { t as getServerFnById } from "../__23tanstack-start-server-fn-resolver-Cus75-Gl.mjs";
 import { t as Skeleton } from "./skeleton-BXqGTKub.mjs";
-import { r as fetchSocialProof } from "./socialProof-DPiK6WEK.mjs";
+import { r as fetchSocialProof } from "./socialProof-CFm2yu1s.mjs";
 import { a as Program, i as Renderer, n as Color, r as Mesh, t as Triangle } from "../_libs/ogl.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-Boi9EoXG.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-BAJRiWws.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_dev_runtime = require_jsx_dev_runtime();
 var __defProp = Object.defineProperty;

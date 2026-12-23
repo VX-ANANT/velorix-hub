@@ -17,9 +17,16 @@ export default defineConfig({
   // never falls back to the Cloudflare default. Lovable's own publish pipeline
   // pins LOVABLE_NITRO_PRESET and overrides this, so the .lovable.app URL is
   // unaffected.
-  nitro: { preset: process.env["NITRO_PRESET"] ?? "vercel" },
+  nitro: {
+    preset: process.env["NITRO_PRESET"] ?? "vercel",
+    // Nitro v3 honors noExternals at runtime even though the wrapper type omits it.
+    ...({ noExternals: true } as Record<string, unknown>),
+  },
   vite: {
     plugins: [mcpPlugin()],
+    ssr: {
+      noExternal: ["tslib"],
+    },
     server: {
       host: "0.0.0.0",
       port: 3000,

@@ -3,11 +3,11 @@ import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { t as require_jsx_dev_runtime } from "../_libs/react.mjs";
 import { S as DownloadCloud, T as Globe, U as ShieldCheck, X as Trophy, d as CheckCircle2, g as Clock3, t as Activity } from "./router-compat-FvVJgRNK.mjs";
 import { s as motion } from "../_libs/framer-motion+[...].mjs";
+import { t as supabase } from "./client-BDayX6UA.mjs";
 import { n as Navbar, t as Footer } from "./Footer-DPCUva5i.mjs";
-import { t as supabase } from "./client-DpH_OuKl.mjs";
 import { t as BackButton } from "./BackButton-CrP-1-Bq.mjs";
 import { t as Skeleton } from "./skeleton-BXqGTKub.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/status-DoD8j1XI.js
+//#region node_modules/.nitro/vite/services/ssr/assets/status-B1ucxu6r.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_dev_runtime = require_jsx_dev_runtime();
 var _jsxFileName = "/app/applet/src/pages/Status.tsx";

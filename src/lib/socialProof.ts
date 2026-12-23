@@ -1,4 +1,4 @@
-import { publicDb, withTimeout } from "@/lib/adminControl";
+import { isBackendEnabled, publicDb, withTimeout } from "@/lib/adminControl";
 
 export type Testimonial = {
   name: string;
@@ -54,6 +54,7 @@ export const normalizeSocialProof = (value: unknown): SocialProofConfig => {
 };
 
 export const fetchSocialProof = async (): Promise<SocialProofConfig> => {
+  if (!isBackendEnabled) return DEFAULT_SOCIAL_PROOF;
   const result = await withTimeout(
     publicDb.from("site_settings").select("value").eq("key", SOCIAL_PROOF_KEY).maybeSingle(),
     "Social proof took too long to load."

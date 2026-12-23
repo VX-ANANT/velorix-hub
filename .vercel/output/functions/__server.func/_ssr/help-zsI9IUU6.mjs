@@ -1,8 +1,8 @@
 import { a as ChevronDown } from "../_libs/lucide-react.mjs";
 import { t as require_jsx_dev_runtime } from "../_libs/react.mjs";
 import { s as motion } from "../_libs/framer-motion+[...].mjs";
-import { t as useScrollToTop } from "./useScrollToTop-DxWZusjn.mjs";
 import { n as Navbar, t as Footer } from "./Footer-DPCUva5i.mjs";
+import { t as useScrollToTop } from "./useScrollToTop-DxWZusjn.mjs";
 import { t as BackButton } from "./BackButton-CrP-1-Bq.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/help-zsI9IUU6.js
 var import_jsx_dev_runtime = require_jsx_dev_runtime();

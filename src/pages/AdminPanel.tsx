@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { adminControl, CustomPage, DEFAULT_MAINTENANCE_MESSAGE, isSessionExpired, normalizeMaintenance, publicDb, withTimeout } from "@/lib/adminControl";
+import { adminControl, CustomPage, DEFAULT_MAINTENANCE_MESSAGE, isBackendEnabled, isSessionExpired, normalizeMaintenance, publicDb, withTimeout } from "@/lib/adminControl";
 import { useToast } from "@/hooks/use-toast";
 import {
   DEFAULT_SOCIAL_PROOF,
@@ -35,8 +35,12 @@ const AdminPanel = () => {
   const [current, setCurrent] = useState<CustomPage>(blankPage);
   const [maintenance, setMaintenance] = useState({ enabled: false, message: DEFAULT_MAINTENANCE_MESSAGE });
   const [socialProof, setSocialProof] = useState<SocialProofConfig>(DEFAULT_SOCIAL_PROOF);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState("");
+  const [loading, setLoading] = useState(isBackendEnabled);
+  const [loadError, setLoadError] = useState(
+    isBackendEnabled
+      ? ""
+      : "This site runs in standalone mode. No admin backend is connected.",
+  );
   const [saving, setSaving] = useState(false);
 
   const sortedPages = useMemo(() => [...pages].sort((a, b) => a.slug.localeCompare(b.slug)), [pages]);
@@ -51,7 +55,7 @@ const AdminPanel = () => {
   }, [navigate]);
 
   useEffect(() => {
-    if (!token) return;
+    if (!token || !isBackendEnabled) return;
 
     const load = async () => {
       setLoading(true);
@@ -83,6 +87,7 @@ const AdminPanel = () => {
   }, [navigate, toast, token]);
 
   useEffect(() => {
+    if (!isBackendEnabled) return;
     const pagesChannel = publicDb
       .channel("vx-admin-pages")
       .on("postgres_changes", { event: "*", schema: "public", table: "custom_pages" }, () => {

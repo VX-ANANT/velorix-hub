@@ -1,5 +1,7 @@
-import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseEnabled, supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+
+export const isBackendEnabled = isSupabaseEnabled;
 
 export type CustomPage = Omit<Tables<"custom_pages">, "id" | "created_at" | "updated_at"> & {
   id?: string;
@@ -46,6 +48,9 @@ export const isSessionExpired = (err: unknown) =>
   err instanceof Error && /session expired/i.test(err.message);
 
 export const adminControl = async <T,>(body: Record<string, unknown>) => {
+  if (!isBackendEnabled) {
+    throw new Error("Standalone mode: no backend database is connected.");
+  }
   const { data, error } = await withTimeout(
     supabase.functions.invoke("admin-control", { body }),
     "Admin backend is still starting. Wait 1 minute and try again."

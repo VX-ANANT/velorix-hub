@@ -1,5 +1,5 @@
-import { t as supabase } from "./client-DpH_OuKl.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/adminControl-ShjlcOfR.js
+import { t as supabase } from "./client-BDayX6UA.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/adminControl-C-d1isyc.js
 var DEFAULT_MAINTENANCE_MESSAGE = "Arena upgrade in progress. Hold tight — the squad will be back shortly.";
 var normalizeMaintenance = (value) => {
 	const data = value ?? {};

@@ -2,11 +2,11 @@ import { r as __toESM } from "./_runtime.mjs";
 import { u as require_react } from "./_libs/@floating-ui/react-dom+[...].mjs";
 import { t as require_jsx_dev_runtime } from "./_libs/react.mjs";
 import { C as FileText, at as useParams$1, k as Link$1, r as ArrowLeft } from "./_ssr/router-compat-FvVJgRNK.mjs";
+import { a as publicDb, o as withTimeout } from "./_ssr/adminControl-C-d1isyc.mjs";
 import { t as NotFound } from "./_ssr/NotFound-Dne4lnll.mjs";
 import { n as Navbar, t as Footer } from "./_ssr/Footer-DPCUva5i.mjs";
-import { a as publicDb, o as withTimeout } from "./_ssr/adminControl-ShjlcOfR.mjs";
 import { t as Button } from "./_ssr/button-D4sceOmM.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/_slug-CSLV_2r9.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_slug-5q0_idVU.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_dev_runtime = require_jsx_dev_runtime();
 var _jsxFileName = "/app/applet/src/pages/CustomPageView.tsx";

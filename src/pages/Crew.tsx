@@ -7,7 +7,7 @@ import BackButton from "@/components/BackButton";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { adminControl } from "@/lib/adminControl";
+import { adminControl, isBackendEnabled } from "@/lib/adminControl";
 
 const SESSION_KEY = "vx-admin-session";
 const crewRoles = [
@@ -29,6 +29,10 @@ const Crew = () => {
   }, [clicks]);
 
   const login = async () => {
+    if (!isBackendEnabled) {
+      setError("This site runs in standalone mode. No admin backend is connected.");
+      return;
+    }
     setLoading(true);
     setError("");
     try {

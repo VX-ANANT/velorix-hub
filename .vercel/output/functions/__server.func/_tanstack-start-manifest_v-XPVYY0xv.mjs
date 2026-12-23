@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-CzkLWgm2.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-XPVYY0xv.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "/app/applet/src/routes/__root.tsx",
@@ -32,7 +32,7 @@ var tsrStartManifest = () => ({ routes: {
 			"/blog/"
 		],
 		preloads: [
-			"/assets/index-D9dBtYY_.js",
+			"/assets/index-BBf3oN4s.js",
 			"/assets/rolldown-runtime-hePW80VL.js",
 			"/assets/router-compat-B4pfUo_3.js",
 			"/assets/dist-BzkE9tzs.js",
@@ -42,7 +42,7 @@ var tsrStartManifest = () => ({ routes: {
 			"/assets/dist-DwQ-dP81.js",
 			"/assets/animated-button-C9CXAUrK.js",
 			"/assets/Offline-B2tVsc0o.js",
-			"/assets/adminControl-BQPSUwxg.js",
+			"/assets/adminControl-CdAznoN_.js",
 			"/assets/NotFound-CawtTAgg.js",
 			"/assets/seo-KNzNyxAV.js",
 			"/assets/releases-_6Xbq2Zt.js",
@@ -51,7 +51,7 @@ var tsrStartManifest = () => ({ routes: {
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-D9dBtYY_.js"
+			src: "/assets/index-BBf3oN4s.js"
 		} }]
 	},
 	"/": {
@@ -59,11 +59,11 @@ var tsrStartManifest = () => ({ routes: {
 		children: void 0,
 		css: ["/assets/routes-BoIQmgY_.css"],
 		preloads: [
-			"/assets/routes-DnsojudS.js",
+			"/assets/routes-BESjk87S.js",
 			"/assets/chevron-down-BD6AWtMP.js",
 			"/assets/Footer-DowvNh4k.js",
 			"/assets/skeleton-9x8FKItb.js",
-			"/assets/socialProof-D33xyVf5.js"
+			"/assets/socialProof-0Dj1HkXZ.js"
 		]
 	},
 	"/about": {
@@ -105,8 +105,8 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "/app/applet/src/routes/crew.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/crew-B_v5CrtN.js",
-			"/assets/client-5MSxwD9z.js",
+			"/assets/crew-ClR_JpXL.js",
+			"/assets/client-DDgg9icM.js",
 			"/assets/Footer-DowvNh4k.js",
 			"/assets/button-CPzLC90X.js",
 			"/assets/BackButton-COyWN1qS.js",
@@ -136,7 +136,7 @@ var tsrStartManifest = () => ({ routes: {
 	"/maintenance": {
 		filePath: "/app/applet/src/routes/maintenance.tsx",
 		children: void 0,
-		preloads: ["/assets/maintenance-h1oBpj9i.js", "/assets/ErrorTemplate-CUbJimHx.js"]
+		preloads: ["/assets/maintenance-BXIi8DwS.js", "/assets/ErrorTemplate-CUbJimHx.js"]
 	},
 	"/offline": {
 		filePath: "/app/applet/src/routes/offline.tsx",
@@ -167,8 +167,8 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "/app/applet/src/routes/status.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/status-DTjpuN89.js",
-			"/assets/client-5MSxwD9z.js",
+			"/assets/status-4kZ9d1Ps.js",
+			"/assets/client-DDgg9icM.js",
 			"/assets/Footer-DowvNh4k.js",
 			"/assets/BackButton-COyWN1qS.js",
 			"/assets/skeleton-9x8FKItb.js"
@@ -188,11 +188,11 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "/app/applet/src/routes/vx-control.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/vx-control-CzueMLXS.js",
+			"/assets/vx-control-B2GFcy2W.js",
 			"/assets/Footer-DowvNh4k.js",
 			"/assets/button-CPzLC90X.js",
 			"/assets/input-C4G111vJ.js",
-			"/assets/socialProof-D33xyVf5.js"
+			"/assets/socialProof-0Dj1HkXZ.js"
 		]
 	},
 	"/blog/$slug": {
@@ -254,7 +254,7 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "/app/applet/src/routes/p/$slug.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/_slug-C49uCBW0.js",
+			"/assets/_slug-C6S26C4z.js",
 			"/assets/Footer-DowvNh4k.js",
 			"/assets/button-CPzLC90X.js"
 		]

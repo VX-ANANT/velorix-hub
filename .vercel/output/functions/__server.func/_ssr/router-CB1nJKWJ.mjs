@@ -7,11 +7,11 @@ import { X as Trophy, it as useNavigate$1, k as Link$1, rt as useLocation$1, tt 
 import { c as AnimatePresence, s as motion } from "../_libs/framer-motion+[...].mjs";
 import { t as cva } from "../_libs/class-variance-authority+clsx.mjs";
 import { n as cn, t as AnimatedButton } from "./animated-button-BbRbPcdU.mjs";
+import { a as publicDb, i as normalizeMaintenance, o as withTimeout } from "./adminControl-C-d1isyc.mjs";
 import { t as NotFound } from "./NotFound-Dne4lnll.mjs";
+import { t as velorix_logo_default } from "./velorix-logo-2QSwYlYI.mjs";
 import { a as SITE_LOCALE, c as SITE_OG_IMAGE_ALT, d as buildBreadcrumbJsonLd, f as buildRouteSeoMeta, i as SITE_LANGUAGE, l as SITE_TWITTER, n as ROUTE_KEYWORDS, o as SITE_NAME, p as buildSpeakableWebPageJsonLd, r as SITE_KEYWORDS_META, s as SITE_OG_IMAGE, t as ORGANIZATION_KNOWS_ABOUT, u as SITE_URL } from "./seo-CO_EVBY1.mjs";
 import { t as blogPosts } from "./blogPosts-PlTcQeP5.mjs";
-import { t as velorix_logo_default } from "./velorix-logo-2QSwYlYI.mjs";
-import { a as publicDb, i as normalizeMaintenance, o as withTimeout } from "./adminControl-ShjlcOfR.mjs";
 import { t as publicRelease } from "./releases-iu9qpLsW.mjs";
 import { t as Offline } from "./Offline-CNCumhkQ.mjs";
 import { t as useToast } from "./use-toast-BYwSFv4A.mjs";
@@ -22,7 +22,7 @@ import { a as ToastProvider$1, i as ToastDescription$1, n as ToastAction$1, o as
 import { t as z } from "../_libs/next-themes.mjs";
 import { t as Toaster } from "../_libs/sonner.mjs";
 import { n as TooltipProvider$1, t as TooltipContent$1 } from "../_libs/radix-ui__react-tooltip.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-Cm35Wsb3.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-CB1nJKWJ.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_dev_runtime = require_jsx_dev_runtime();
 var _jsxFileName$10 = "/app/applet/src/components/ui/toast.tsx";
@@ -804,7 +804,7 @@ function reportLovableError(error, context = {}) {
 		filename: window.location.pathname
 	});
 }
-var styles_default = "/assets/styles-CZCsesYn.css";
+var styles_default = "/assets/styles-Df5Qctl2.css";
 var _jsxFileName = "/app/applet/src/routes/__root.tsx";
 var SPLASH_STORAGE_KEY = "velorix-splash-shown";
 var SITE_TITLE = "VeloRix Tournaments — Free Fire India, Free Fire Esports & BGMI Tournament App";
@@ -1575,7 +1575,7 @@ function buildTournamentEventsJsonLd() {
 		}))
 	};
 }
-var $$splitComponentImporter$26 = () => import("./routes-Boi9EoXG.mjs");
+var $$splitComponentImporter$26 = () => import("./routes-BAJRiWws.mjs");
 var faqJsonLd = {
 	"@context": "https://schema.org",
 	"@type": "FAQPage",
@@ -1777,7 +1777,7 @@ var Route$22 = createFileRoute("/cookies")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$22, "component")
 });
-var $$splitComponentImporter$21 = () => import("./crew-CU_fCGKw.mjs");
+var $$splitComponentImporter$21 = () => import("./crew-Bp2wfaZZ.mjs");
 var Route$21 = createFileRoute("/crew")({
 	head: () => ({
 		meta: [
@@ -1944,7 +1944,7 @@ var Route$19 = createFileRoute("/help")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$19, "component")
 });
-var $$splitComponentImporter$18 = () => import("./maintenance-CVGnmxIa.mjs");
+var $$splitComponentImporter$18 = () => import("./maintenance-BRDfhY1z.mjs");
 var Route$18 = createFileRoute("/maintenance")({
 	head: () => ({
 		meta: [
@@ -2074,7 +2074,7 @@ var Route$15 = createFileRoute("/refunds")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$15, "component")
 });
-var $$splitComponentImporter$14 = () => import("./status-DoD8j1XI.mjs");
+var $$splitComponentImporter$14 = () => import("./status-B1ucxu6r.mjs");
 var TITLE$2 = "Service Status | VeloRix Tournaments";
 var DESCRIPTION$2 = "Live health status of the VeloRix Free Fire & BGMI tournaments website, API, database and Android APK download service.";
 var Route$14 = createFileRoute("/status")({
@@ -2130,7 +2130,7 @@ var Route$13 = createFileRoute("/terms")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$13, "component")
 });
-var $$splitComponentImporter$12 = () => import("./vx-control-BGZedzSR.mjs");
+var $$splitComponentImporter$12 = () => import("./vx-control-BmLpfVXd.mjs");
 var Route$12 = createFileRoute("/vx-control")({
 	head: () => ({
 		meta: [
@@ -2636,7 +2636,7 @@ var Route$1 = createFileRoute("/error/504")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("../_slug-CSLV_2r9.mjs");
+var $$splitComponentImporter = () => import("../_slug-5q0_idVU.mjs");
 var Route = createFileRoute("/p/$slug")({ component: lazyRouteComponent($$splitComponentImporter, "component") });
 var IndexRoute = Route$26.update({
 	id: "/",

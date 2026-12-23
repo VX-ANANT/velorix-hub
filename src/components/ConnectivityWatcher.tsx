@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "@/lib/router-compat";
 import Offline from "@/pages/errors/Offline";
-import { normalizeMaintenance, publicDb, withTimeout } from "@/lib/adminControl";
+import {
+  isBackendEnabled,
+  normalizeMaintenance,
+  publicDb,
+  withTimeout,
+} from "@/lib/adminControl";
 
 const MAINTENANCE_POLL_MS = 60_000;
 
@@ -26,8 +31,9 @@ const ConnectivityWatcher = ({ children }: { children: React.ReactNode }) => {
     };
   }, []);
 
-  // Maintenance flag from live backend
+  // Maintenance flag from optional live backend (skipped in standalone mode)
   useEffect(() => {
+    if (!isBackendEnabled) return;
     let cancelled = false;
 
     const applyMaintenance = (enabled: boolean) => {

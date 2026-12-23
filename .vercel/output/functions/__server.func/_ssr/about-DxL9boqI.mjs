@@ -1,10 +1,10 @@
 import { t as require_jsx_dev_runtime } from "../_libs/react.mjs";
 import { Q as Users, V as Shield, X as Trophy, k as Link$1, nt as Zap, r as ArrowLeft } from "./router-compat-FvVJgRNK.mjs";
 import { s as motion } from "../_libs/framer-motion+[...].mjs";
+import { n as Navbar, t as Footer } from "./Footer-DPCUva5i.mjs";
 import { n as ROUTE_KEYWORDS, t as ORGANIZATION_KNOWS_ABOUT, u as SITE_URL } from "./seo-CO_EVBY1.mjs";
 import { t as useScrollToTop } from "./useScrollToTop-DxWZusjn.mjs";
 import { t as useSeo } from "./useSeo-ByPBKYph.mjs";
-import { n as Navbar, t as Footer } from "./Footer-DPCUva5i.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/about-DxL9boqI.js
 var import_jsx_dev_runtime = require_jsx_dev_runtime();
 var _jsxFileName = "/app/applet/src/pages/About.tsx";

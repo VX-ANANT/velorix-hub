@@ -7,9 +7,76 @@ import {
   isOnlyHtml406Body,
   wantsMarkdown,
 } from "./lib/agent-http";
+import { publicRelease } from "./data/releases";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { handleMcpRequest } from "./lib/mcp/streamable-http";
+
+function handleStandaloneApiRequest(request: Request, url: URL, path: string): Response | null {
+  if (request.method !== "GET" && request.method !== "HEAD" && request.method !== "OPTIONS") {
+    return null;
+  }
+
+  const corsHeaders = {
+    "content-type": "application/json; charset=utf-8",
+    "access-control-allow-origin": "*",
+    "access-control-allow-methods": "GET, HEAD, OPTIONS",
+    "cache-control": "public, max-age=60, s-maxage=300",
+    ...buildAgentHeaders(url.origin),
+  };
+
+  if (path === "/api/v1" || path === "/api/v1/status" || path === "/api/v1/apk/active" || path === "/api/v1/pages") {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    let payload: Record<string, unknown>;
+    if (path === "/api/v1") {
+      payload = {
+        name: "VeloRix Public API",
+        version: "v1",
+        mode: "standalone",
+        endpoints: {
+          status: `${url.origin}/api/v1/status`,
+          activeApk: `${url.origin}/api/v1/apk/active`,
+          pages: `${url.origin}/api/v1/pages`,
+          openapi: `${url.origin}/openapi.json`,
+          mcp: `${url.origin}/mcp`,
+        },
+      };
+    } else if (path === "/api/v1/status") {
+      payload = {
+        ok: true,
+        status: "operational",
+        mode: "standalone",
+        maintenance: false,
+        checked_at: new Date().toISOString(),
+      };
+    } else if (path === "/api/v1/apk/active") {
+      payload = {
+        version: publicRelease.version,
+        file_path: publicRelease.filename,
+        file_size: publicRelease.sizeBytes,
+        size_label: publicRelease.sizeLabel,
+        download_url: `${url.origin}${publicRelease.url}`,
+        download_page: `${url.origin}/download`,
+        sha256: publicRelease.sha256,
+        released_at: publicRelease.date,
+        changelog: publicRelease.items.join(" "),
+        source: "release-metadata",
+      };
+    } else {
+      payload = { pages: [], total: 0, mode: "standalone" };
+    }
+
+    return new Response(request.method === "HEAD" ? null : JSON.stringify(payload), {
+      status: 200,
+      headers: corsHeaders,
+    });
+  }
+
+  return null;
+}
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -99,6 +166,11 @@ export default {
           request.method === "OPTIONS"))
     ) {
       return handleMcpRequest(request);
+    }
+
+    const standaloneApi = handleStandaloneApiRequest(request, url, path);
+    if (standaloneApi) {
+      return standaloneApi;
     }
 
     try {
