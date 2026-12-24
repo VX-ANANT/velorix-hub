@@ -19,8 +19,17 @@ export default defineConfig({
   // unaffected.
   nitro: {
     preset: process.env["NITRO_PRESET"] ?? "vercel",
-    // Nitro v3 honors noExternals at runtime even though the wrapper type omits it.
-    ...({ noExternals: true } as Record<string, unknown>),
+    // Nitro v3 honors routeRules and noExternals at runtime even though the wrapper type omits them.
+    // Mirror the vercel.json asset rewrite as a CDN-level routeRule because Vercel ignores
+    // vercel.json rewrites when deploying Nitro's Build Output API v3 (.vercel/output/config.json).
+    ...({
+      noExternals: true,
+      routeRules: {
+        "/__l5e/assets-v1/**": {
+          proxy: "https://velorix-hub.lovable.app/__l5e/assets-v1/**",
+        },
+      },
+    } as Record<string, unknown>),
   },
   vite: {
     plugins: [mcpPlugin()],
