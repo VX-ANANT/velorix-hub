@@ -10,10 +10,9 @@ import {
   buildRouteSeoMeta,
 } from "@/lib/seo";
 
-const TITLE =
-  "Download Free Fire & BGMI Tournament App APK (Free) | VeloRix India";
+const TITLE = "Download VeloRix APK – Free Fire & BGMI Tournaments";
 const DESCRIPTION =
-  "Download the free VeloRix Tournaments Android APK (30.16 MB) to join daily Free Fire, Free Fire India, Free Fire Esports & BGMI custom room tournaments with UPI cash prizes.";
+  "Download the free VeloRix Android APK (30.16 MB) for daily Free Fire, Free Fire India & BGMI custom room tournaments with UPI cash prizes. Install fast.";
 
 const softwareJsonLd = {
   "@context": "https://schema.org",

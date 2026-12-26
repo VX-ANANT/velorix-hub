@@ -8,10 +8,9 @@ import {
   buildRouteSeoMeta,
 } from "@/lib/seo";
 
-const TITLE =
-  "About VeloRix Tournaments — Free Fire India & Mobile Esports Platform";
+const TITLE = "About VeloRix – Free Fire & BGMI Esports Platform";
 const DESCRIPTION =
-  "VeloRix Tournaments is an India-based skill-based esports platform for Free Fire, Free Fire India, Free Fire Esports, BGMI and Call of Duty Mobile. Learn who runs it and how fair play works.";
+  "Learn how VeloRix Tournaments runs fair, skill-based Free Fire, Free Fire India & BGMI esports tournaments across India with anti-cheat verification.";
 
 const aboutPageJsonLd = {
   "@context": "https://schema.org",

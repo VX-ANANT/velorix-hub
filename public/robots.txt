@@ -75,5 +75,8 @@ User-agent: *
 Allow: /
 Disallow: /vx-control
 Disallow: /crew
+Disallow: /error/
+Disallow: /maintenance
+Disallow: /offline
 
 Sitemap: https://velorix-esports.tech/sitemap.xml

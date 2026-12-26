@@ -8,10 +8,12 @@ import {
   SITE_KEYWORDS_META,
   SITE_OG_IMAGE,
   buildBreadcrumbJsonLd,
+  buildHowToJsonLd,
   buildRouteSeoMeta,
   buildSpeakableWebPageJsonLd,
 } from "../src/lib/seo";
 import { buildTournamentEventsJsonLd } from "../src/lib/tournamentEvents";
+import { MCP_WELL_KNOWN_MANIFEST } from "../src/lib/mcp/manifest";
 
 const root = resolve(__dirname, "..");
 const read = (p: string) => readFileSync(resolve(root, p), "utf8");
@@ -55,7 +57,8 @@ describe("SEO, GEO, AEO & Free Fire keyword coverage", () => {
     const byKey = new Map<string, string>();
     for (const tag of meta) {
       if ("title" in tag && tag.title) byKey.set("title", tag.title);
-      if ("name" in tag && tag.name && "content" in tag && tag.content) byKey.set(tag.name, tag.content);
+      if ("name" in tag && tag.name && "content" in tag && tag.content)
+        byKey.set(tag.name, tag.content);
       if ("property" in tag && tag.property && "content" in tag && tag.content)
         byKey.set(tag.property, tag.content);
     }
@@ -67,13 +70,18 @@ describe("SEO, GEO, AEO & Free Fire keyword coverage", () => {
       "og:type",
       "og:site_name",
       "og:locale",
+      "og:locale:alternate",
       "og:url",
       "og:title",
       "og:description",
       "og:image",
+      "og:image:type",
+      "og:image:width",
+      "og:image:height",
       "og:image:alt",
       "twitter:card",
       "twitter:site",
+      "twitter:creator",
       "twitter:title",
       "twitter:description",
       "twitter:image",
@@ -92,7 +100,9 @@ describe("SEO, GEO, AEO & Free Fire keyword coverage", () => {
     ]);
     expect(bc["@type"]).toBe("BreadcrumbList");
     expect(bc.itemListElement).toHaveLength(2);
-    expect(bc.itemListElement[1].item).toBe("https://velorix-esports.tech/download");
+    expect(bc.itemListElement[1].item).toBe(
+      "https://velorix-esports.tech/download",
+    );
 
     const wp = buildSpeakableWebPageJsonLd({
       name: "Home",
@@ -101,6 +111,18 @@ describe("SEO, GEO, AEO & Free Fire keyword coverage", () => {
     });
     expect(wp["@type"]).toBe("WebPage");
     expect(wp.speakable["@type"]).toBe("SpeakableSpecification");
+
+    const howTo = buildHowToJsonLd({
+      name: "How to join Free Fire tournaments",
+      description: "Quick 2-step guide.",
+      steps: [
+        { name: "Download APK", text: "Grab the Android APK.", path: "/download" },
+        { name: "Join room", text: "Enter room ID in app." },
+      ],
+    });
+    expect(howTo["@type"]).toBe("HowTo");
+    expect(howTo.step).toHaveLength(2);
+    expect(howTo.step[0].url).toBe("https://velorix-esports.tech/download");
   });
 
   it("uses valid og-image.jpg (not broken .png) in SportsEvent JSON-LD", () => {
@@ -108,9 +130,13 @@ describe("SEO, GEO, AEO & Free Fire keyword coverage", () => {
     const events = buildTournamentEventsJsonLd();
     expect(events.itemListElement.length).toBeGreaterThanOrEqual(4);
     for (const entry of events.itemListElement) {
-      expect(entry.item.image).toBe("https://velorix-esports.tech/og-image.jpg");
+      expect(entry.item.image).toBe(
+        "https://velorix-esports.tech/og-image.jpg",
+      );
       expect(entry.item.keywords).toBeTruthy();
-      expect(entry.item.organizer["@id"]).toBe("https://velorix-esports.tech/#organization");
+      expect(entry.item.organizer["@id"]).toBe(
+        "https://velorix-esports.tech/#organization",
+      );
     }
   });
 
@@ -118,7 +144,10 @@ describe("SEO, GEO, AEO & Free Fire keyword coverage", () => {
     const robots = read("public/robots.txt");
     expect(robots).toContain("Disallow: /vx-control");
     expect(robots).toContain("Disallow: /crew");
-    expect(robots).toContain("Sitemap: https://velorix-esports.tech/sitemap.xml");
+    expect(robots).toContain("Disallow: /error/");
+    expect(robots).toContain(
+      "Sitemap: https://velorix-esports.tech/sitemap.xml",
+    );
 
     const sitemap = read("public/sitemap.xml");
     expect(sitemap).toContain("xmlns:image=");
@@ -129,9 +158,15 @@ describe("SEO, GEO, AEO & Free Fire keyword coverage", () => {
     expect(manifest.name).toContain("Free Fire");
 
     expect(read("public/llms.txt").toLowerCase()).toContain("free fire india");
-    expect(read("public/llms-full.txt").toLowerCase()).toContain("free fire india esports");
-    expect(read("public/ai.txt").toLowerCase()).toContain("free fire india esports");
-    expect(read("public/.well-known/mcp").toLowerCase()).toContain("free fire india esports");
+    expect(read("public/llms-full.txt").toLowerCase()).toContain(
+      "free fire india esports",
+    );
+    expect(read("public/ai.txt").toLowerCase()).toContain(
+      "free fire india esports",
+    );
+    expect(JSON.stringify(MCP_WELL_KNOWN_MANIFEST).toLowerCase()).toContain(
+      "free fire india esports",
+    );
     expect(read("public/md/download.md")).toContain("30.16 MB");
     expect(read("public/md/index.md")).toContain("30.16 MB");
     expect(read("public/md/about.md")).toContain("30.16 MB");
@@ -141,8 +176,19 @@ describe("SEO, GEO, AEO & Free Fire keyword coverage", () => {
     expect(read("public/md/features.md")).not.toContain("25 MB");
     expect(read("public/md/pricing.md")).not.toContain("25 MB");
     expect(read("public/md/compare.md")).not.toContain("25 MB");
-    expect(SITE_KEYWORDS_META.toLowerCase()).toContain("free fire esports tournament");
-    expect(SITE_KEYWORDS_META.toLowerCase()).toContain("free fire india esports tournament");
-    expect(SITE_KEYWORDS_META.toLowerCase()).toContain("free fire pro scrims india");
+    expect(SITE_KEYWORDS_META.toLowerCase()).toContain(
+      "free fire esports tournament",
+    );
+    expect(SITE_KEYWORDS_META.toLowerCase()).toContain(
+      "free fire india esports tournament",
+    );
+    expect(SITE_KEYWORDS_META.toLowerCase()).toContain(
+      "free fire pro scrims india",
+    );
+    expect(read("src/routes/__root.tsx")).toContain(
+      "https://www.trustpilot.com/review/velorix-esports.tech",
+    );
+    expect(read("src/routes/vx-control.tsx")).toContain("noindex, nofollow");
+    expect(read("src/routes/crew.tsx")).toContain("noindex, nofollow");
   });
 });

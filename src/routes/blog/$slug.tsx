@@ -75,6 +75,8 @@ export const Route = createFileRoute("/blog/$slug")({
           type: "article",
         }),
         { property: "article:published_time", content: post.isoDate },
+        { property: "article:modified_time", content: post.isoDate },
+        { property: "article:author", content: post.author },
         { property: "article:section", content: post.tag },
       ],
       links: [{ rel: "canonical", href: url }],

@@ -5,6 +5,7 @@ import { Link, useNavigate } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { playDownloadSound } from "@/hooks/useSoundEffect";
 import velorixLogo from "@/assets/velorix-logo.png";
+import SnowCap from "@/components/reactbits/SnowCap";
 
 const navLinks = [
   { name: "Home", href: "#home", isRoute: false },
@@ -108,10 +109,12 @@ const Navbar = () => {
             >
               <MoreHorizontal className="h-5 w-5" />
             </button>
-            <AnimatedButton variant="hero" size="default" className="pulse-glow" onClick={handleDownload}>
-              <Download className="w-4 h-4" />
-              Download
-            </AnimatedButton>
+            <SnowCap depth={8} overhang={2.5} variation={3}>
+              <AnimatedButton variant="hero" size="default" className="pulse-glow" onClick={handleDownload}>
+                <Download className="w-4 h-4" />
+                Download
+              </AnimatedButton>
+            </SnowCap>
           </div>
 
           <motion.button

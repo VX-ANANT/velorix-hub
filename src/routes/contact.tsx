@@ -8,9 +8,9 @@ import {
   buildRouteSeoMeta,
 } from "@/lib/seo";
 
-const TITLE = "Contact VeloRix Tournaments — Support & Esports Partnerships";
+const TITLE = "Contact VeloRix – Support & Esports Partnerships";
 const DESCRIPTION =
-  "Reach VeloRix Tournaments for Free Fire and BGMI tournament support, UPI payout help, esports partnerships, community tournaments and press inquiries in India.";
+  "Contact VeloRix Tournaments for Free Fire & BGMI player support, UPI payout help, college events, sponsorships, and grievance resolution in India.";
 
 const contactPageJsonLd = {
   "@context": "https://schema.org",

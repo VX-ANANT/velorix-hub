@@ -1,9 +1,9 @@
-import { Download as DownloadIcon, ShieldCheck, ArrowRight } from "@/lib/icons";
+import { ShieldCheck, ArrowRight } from "@/lib/icons";
 import { GlassApkDownload } from "@/components/liquid-glass/DownloadActions";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackButton from "@/components/BackButton";
-import { playDownloadSound } from "@/hooks/useSoundEffect";
+import SnowCap from "@/components/reactbits/SnowCap";
 import { publicRelease } from "@/data/releases";
 
 // Download layout informed by 21st.dev App Download Section and Simple Badges.
@@ -29,16 +29,18 @@ const DownloadPage = () => (
           <p className="mt-4 text-sm text-muted-foreground">Development build — some features may still change.</p>
           <a href="/changelog" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary">Release history <ArrowRight className="h-4 w-4" /></a>
         </section>
-        <section className="bg-card p-6 sm:p-8">
-          <h2 className="text-2xl font-semibold text-foreground">Install on Android</h2>
-          <ol className="mt-6 list-decimal space-y-5 pl-5 text-base leading-relaxed text-muted-foreground">
-            <li>Download the APK using the button.</li>
-            <li>Open the downloaded file. If Android asks, allow your browser to install apps from this source.</li>
-            <li>Tap Install, then open VeloRix. You can turn that permission off again afterwards.</li>
-          </ol>
-          <div className="mt-8 flex items-start gap-3"><ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-primary" /><p className="text-sm leading-relaxed text-muted-foreground">No account is needed to download. Earlier private betas are not offered here.</p></div>
-          <details className="mt-6 text-sm text-muted-foreground"><summary className="min-h-11 cursor-pointer py-3 text-foreground">Verify this file</summary><p className="mt-2">SHA-256</p><code className="mt-2 block break-all text-xs">{publicRelease.sha256}</code><p className="mt-3">{publicRelease.sizeBytes.toLocaleString("en-IN")} bytes</p></details>
-        </section>
+        <SnowCap block depth={11} overhang={3} variation={12}>
+          <section className="w-full rounded-2xl bg-card p-6 sm:p-8">
+            <h2 className="text-2xl font-semibold text-foreground">Install on Android</h2>
+            <ol className="mt-6 list-decimal space-y-5 pl-5 text-base leading-relaxed text-muted-foreground">
+              <li>Download the APK using the button.</li>
+              <li>Open the downloaded file. If Android asks, allow your browser to install apps from this source.</li>
+              <li>Tap Install, then open VeloRix. You can turn that permission off again afterwards.</li>
+            </ol>
+            <div className="mt-8 flex items-start gap-3"><ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-primary" /><p className="text-sm leading-relaxed text-muted-foreground">No account is needed to download. Earlier private betas are not offered here.</p></div>
+            <details className="mt-6 text-sm text-muted-foreground"><summary className="min-h-11 cursor-pointer py-3 text-foreground">Verify this file</summary><p className="mt-2">SHA-256</p><code className="mt-2 block break-all text-xs">{publicRelease.sha256}</code><p className="mt-3">{publicRelease.sizeBytes.toLocaleString("en-IN")} bytes</p></details>
+          </section>
+        </SnowCap>
       </div>
     </main>
     <Footer />

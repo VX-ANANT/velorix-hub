@@ -9,6 +9,7 @@
  */
 
 import { buildAgentHeaders } from "../agent-http";
+import { publicRelease } from "../../data/releases";
 
 export const MCP_SERVER_INFO = {
   name: "velorix-mcp",
@@ -29,17 +30,16 @@ const DEFAULT_API_BASE = "https://velorix-esports.tech/api/v1";
 const MAX_BODY_BYTES = 64 * 1024;
 const SLUG_RE = /^[a-z0-9-]{1,120}$/;
 
-/** Static fallback aligned with src/data/releases.ts when upstream DB has no active row. */
+/** Static fallback synced with src/data/releases.ts when upstream DB has no active row. */
 const FALLBACK_PUBLIC_RELEASE = {
-  version: "V1-0.0-Dev build",
-  file_path: "velorix-release.apk",
-  file_size: 30_161_083,
-  size_label: "30.16 MB",
+  version: publicRelease.version,
+  file_path: publicRelease.filename,
+  file_size: publicRelease.sizeBytes,
+  size_label: publicRelease.sizeLabel,
   download_page: "https://velorix-esports.tech/download",
-  changelog:
-    "First publicly available Android development build after private beta testing. Free APK download from the official VeloRix website.",
-  released_at: "2026-10-30",
-  sha256: "35dc0a88d5f9828d367dd57f44551af6cbcef2ace321e6e3f3952bec7c37f4b9",
+  changelog: publicRelease.items.join(" "),
+  released_at: publicRelease.date,
+  sha256: publicRelease.sha256,
   source: "release-metadata",
 };
 
@@ -162,14 +162,19 @@ export interface HandleMcpOptions {
 
 function negotiateProtocolVersion(requested: unknown): string {
   if (typeof requested === "string") {
-    if ((SUPPORTED_PROTOCOL_VERSIONS as readonly string[]).includes(requested)) {
+    if (
+      (SUPPORTED_PROTOCOL_VERSIONS as readonly string[]).includes(requested)
+    ) {
       return requested;
     }
   }
   return SUPPORTED_PROTOCOL_VERSIONS[0];
 }
 
-function corsHeaders(origin: string, sessionId?: string): Record<string, string> {
+function corsHeaders(
+  origin: string,
+  sessionId?: string,
+): Record<string, string> {
   return {
     "access-control-allow-origin": "*",
     "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
@@ -232,12 +237,22 @@ async function callTool(
       const res = await fetchJson(fetchImpl, `${apiBase}/pages`);
       if (!res.ok) {
         return {
-          content: [{ type: "text", text: `Error fetching pages (HTTP ${res.status}).` }],
+          content: [
+            {
+              type: "text",
+              text: `Error fetching pages (HTTP ${res.status}).`,
+            },
+          ],
           isError: true,
         };
       }
-      const items =
-        isObject(res.data) && Array.isArray(res.data.items) ? res.data.items : [];
+      const items = isObject(res.data)
+        ? Array.isArray(res.data.items)
+          ? res.data.items
+          : Array.isArray(res.data.pages)
+            ? res.data.pages
+            : []
+        : [];
       return {
         content: [{ type: "text", text: JSON.stringify(items, null, 2) }],
         structuredContent: { pages: items },
@@ -245,7 +260,8 @@ async function callTool(
     }
 
     if (name === "get_page") {
-      const rawSlug = typeof args.slug === "string" ? args.slug.trim().toLowerCase() : "";
+      const rawSlug =
+        typeof args.slug === "string" ? args.slug.trim().toLowerCase() : "";
       if (!SLUG_RE.test(rawSlug)) {
         return {
           content: [
@@ -263,19 +279,32 @@ async function callTool(
       );
       if (res.status === 404) {
         return {
-          content: [{ type: "text", text: `No published page found for slug '${rawSlug}'.` }],
+          content: [
+            {
+              type: "text",
+              text: `No published page found for slug '${rawSlug}'.`,
+            },
+          ],
           isError: true,
         };
       }
       if (!res.ok || !isObject(res.data)) {
         return {
-          content: [{ type: "text", text: `Error fetching page '${rawSlug}' (HTTP ${res.status}).` }],
+          content: [
+            {
+              type: "text",
+              text: `Error fetching page '${rawSlug}' (HTTP ${res.status}).`,
+            },
+          ],
           isError: true,
         };
       }
-      const title = typeof res.data.title === "string" ? res.data.title : rawSlug;
-      const subtitle = typeof res.data.subtitle === "string" ? res.data.subtitle : "";
-      const content = typeof res.data.content === "string" ? res.data.content : "";
+      const title =
+        typeof res.data.title === "string" ? res.data.title : rawSlug;
+      const subtitle =
+        typeof res.data.subtitle === "string" ? res.data.subtitle : "";
+      const content =
+        typeof res.data.content === "string" ? res.data.content : "";
       return {
         content: [
           {
@@ -296,7 +325,12 @@ async function callTool(
         };
       }
       return {
-        content: [{ type: "text", text: JSON.stringify(FALLBACK_PUBLIC_RELEASE, null, 2) }],
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(FALLBACK_PUBLIC_RELEASE, null, 2),
+          },
+        ],
         structuredContent: { apk: FALLBACK_PUBLIC_RELEASE },
       };
     }
@@ -305,13 +339,21 @@ async function callTool(
       const res = await fetchJson(fetchImpl, `${apiBase}/status`);
       if (!res.ok || !isObject(res.data)) {
         return {
-          content: [{ type: "text", text: `Error checking site status (HTTP ${res.status}).` }],
+          content: [
+            {
+              type: "text",
+              text: `Error checking site status (HTTP ${res.status}).`,
+            },
+          ],
           isError: true,
         };
       }
-      const status = typeof res.data.status === "string" ? res.data.status : "live";
+      const status =
+        typeof res.data.status === "string" ? res.data.status : "live";
       const message =
-        typeof res.data.message === "string" ? res.data.message : "VeloRix is live.";
+        typeof res.data.message === "string"
+          ? res.data.message
+          : "VeloRix is live.";
       const maintenance = Boolean(res.data.maintenance);
       return {
         content: [{ type: "text", text: `Status: ${status}\n${message}` }],
@@ -321,7 +363,8 @@ async function callTool(
 
     return null;
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Upstream API request failed.";
+    const message =
+      err instanceof Error ? err.message : "Upstream API request failed.";
     return {
       content: [{ type: "text", text: `Error: ${message}` }],
       isError: true,
@@ -330,7 +373,10 @@ async function callTool(
 }
 
 function makeSessionId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
     return crypto.randomUUID();
   }
   return `vlx-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
@@ -406,7 +452,10 @@ async function processMessage(
           : {
               jsonrpc: "2.0",
               id,
-              error: { code: -32602, message: "Missing required parameter 'name'." },
+              error: {
+                code: -32602,
+                message: "Missing required parameter 'name'.",
+              },
             },
       };
     }
@@ -510,7 +559,10 @@ export async function handleMcpRequest(
       JSON.stringify({
         jsonrpc: "2.0",
         id: null,
-        error: { code: -32000, message: `Unsupported HTTP method: ${request.method}` },
+        error: {
+          code: -32000,
+          message: `Unsupported HTTP method: ${request.method}`,
+        },
       }),
       {
         status: 405,
@@ -562,7 +614,8 @@ export async function handleMcpRequest(
   }
 
   const inboundSession = request.headers.get("mcp-session-id") ?? undefined;
-  const accept = options.acceptHeader ?? request.headers.get("accept") ?? "application/json";
+  const accept =
+    options.acceptHeader ?? request.headers.get("accept") ?? "application/json";
   const wantsSse =
     /text\/event-stream/i.test(accept) && !/application\/json/i.test(accept);
 
@@ -589,7 +642,11 @@ export async function handleMcpRequest(
       if (!isValidRequest(item)) {
         responses.push({
           jsonrpc: "2.0",
-          id: isObject(item) && (typeof item.id === "string" || typeof item.id === "number") ? item.id : null,
+          id:
+            isObject(item) &&
+            (typeof item.id === "string" || typeof item.id === "number")
+              ? item.id
+              : null,
           error: { code: -32600, message: "Invalid Request." },
         });
         continue;

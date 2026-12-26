@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
+  appendVaryHeader,
   createMarkdownNotFoundResponse,
   isDocumentPath,
   isOnlyHtml406Body,
   wantsMarkdown,
 } from "../src/lib/agent-http";
+import { MCP_WELL_KNOWN_MANIFEST } from "../src/lib/mcp/manifest";
 import { MCP_TOOLS, handleMcpRequest } from "../src/lib/mcp/streamable-http";
 import { parseArgs, runCli } from "../cli/src/cli.mjs";
 
@@ -37,8 +39,23 @@ describe("agent-friendly markdown 404 responses", () => {
       ),
     ).toBe(false);
     expect(
-      wantsMarkdown(new Request("https://velorix-esports.tech/missing?format=md")),
+      wantsMarkdown(
+        new Request("https://velorix-esports.tech/missing", {
+          headers: { accept: "text/markdown;q=0" },
+        }),
+      ),
+    ).toBe(false);
+    expect(
+      wantsMarkdown(
+        new Request("https://velorix-esports.tech/missing?format=md"),
+      ),
     ).toBe(true);
+    expect(appendVaryHeader("Origin", "Accept, Accept-Encoding")).toBe(
+      "Origin, Accept, Accept-Encoding",
+    );
+    expect(appendVaryHeader("Origin, accept", "Accept, Accept-Encoding")).toBe(
+      "Origin, accept, Accept-Encoding",
+    );
   });
 
   it("returns HTTP 404 with Content-Type: text/markdown and recovery links", async () => {
@@ -47,7 +64,9 @@ describe("agent-friendly markdown 404 responses", () => {
       "/__ora-404-probe-test",
     );
     expect(res.status).toBe(404);
-    expect(res.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
+    expect(res.headers.get("content-type")).toBe(
+      "text/markdown; charset=utf-8",
+    );
     expect(res.headers.get("vary")).toContain("Accept");
     expect(res.headers.get("link")).toContain("/llms.txt");
 
@@ -58,6 +77,17 @@ describe("agent-friendly markdown 404 responses", () => {
     expect(body).toContain("/llms.txt");
     expect(body).toContain("/sitemap.xml");
     expect(body).toContain("/developers");
+
+    const headRes = createMarkdownNotFoundResponse(
+      "https://velorix-esports.tech",
+      "/__ora-404-probe-test",
+      "HEAD",
+    );
+    expect(headRes.status).toBe(404);
+    expect(headRes.headers.get("content-type")).toBe(
+      "text/markdown; charset=utf-8",
+    );
+    expect(await headRes.text()).toBe("");
   });
 
   it("sanitizes untrusted path characters in markdown 404 body", async () => {
@@ -71,7 +101,9 @@ describe("agent-friendly markdown 404 responses", () => {
   });
 
   it("recognizes TanStack Start 406 HTML-only rejection bodies", () => {
-    expect(isOnlyHtml406Body('{"error":"Only HTML requests are supported here"}')).toBe(true);
+    expect(
+      isOnlyHtml406Body('{"error":"Only HTML requests are supported here"}'),
+    ).toBe(true);
     expect(isOnlyHtml406Body('{"error":"other"}')).toBe(false);
     expect(isOnlyHtml406Body("not json")).toBe(false);
     expect(isDocumentPath("/missing")).toBe(true);
@@ -102,8 +134,12 @@ describe("raw HTML content availability and markup hygiene", () => {
   });
 
   it("uses lightweight native buttons in marquee and gallery dots", () => {
-    expect(read("src/components/PartnersRow.tsx")).not.toContain("@/components/ui/button");
-    expect(read("src/components/AppGallerySection.tsx")).not.toContain("@/components/ui/button");
+    expect(read("src/components/PartnersRow.tsx")).not.toContain(
+      "@/components/ui/button",
+    );
+    expect(read("src/components/AppGallerySection.tsx")).not.toContain(
+      "@/components/ui/button",
+    );
   });
 
   it("keeps HelpCenter answers in raw HTML with sequential h2 headings", () => {
@@ -138,7 +174,9 @@ describe("Streamable HTTP MCP server (zero auth)", () => {
     const res = await handleMcpRequest(req);
     expect(res.status).toBe(200);
     expect(res.headers.get("mcp-session-id")).toBeTruthy();
-    expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
+    expect(res.headers.get("content-type")).toBe(
+      "application/json; charset=utf-8",
+    );
 
     const payload = (await res.json()) as {
       jsonrpc: string;
@@ -161,7 +199,10 @@ describe("Streamable HTTP MCP server (zero auth)", () => {
       new Request("https://velorix-esports.tech/mcp", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          method: "notifications/initialized",
+        }),
       }),
     );
     expect(notif.status).toBe(202);
@@ -195,7 +236,7 @@ describe("Streamable HTTP MCP server (zero auth)", () => {
   });
 
   it("lists the exact tools advertised in .well-known/mcp", async () => {
-    const wellKnown = JSON.parse(read("public/.well-known/mcp"));
+    const wellKnown = MCP_WELL_KNOWN_MANIFEST;
     const res = await handleMcpRequest(
       new Request("https://velorix-esports.tech/mcp", {
         method: "POST",
@@ -203,7 +244,9 @@ describe("Streamable HTTP MCP server (zero auth)", () => {
         body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/list" }),
       }),
     );
-    const payload = (await res.json()) as { result: { tools: Array<{ name: string }> } };
+    const payload = (await res.json()) as {
+      result: { tools: Array<{ name: string }> };
+    };
     expect(payload.result.tools.map((t) => t.name).sort()).toEqual(
       wellKnown.tools.map((t: { name: string }) => t.name).sort(),
     );
@@ -215,19 +258,28 @@ describe("Streamable HTTP MCP server (zero auth)", () => {
       const u = String(input);
       if (u.endsWith("/status")) {
         return new Response(
-          JSON.stringify({ status: "live", maintenance: false, message: "All systems go." }),
+          JSON.stringify({
+            status: "live",
+            maintenance: false,
+            message: "All systems go.",
+          }),
           { status: 200, headers: { "content-type": "application/json" } },
         );
       }
       if (u.endsWith("/apk/active")) {
-        return new Response(JSON.stringify({ error: { code: "no_active_release" } }), {
-          status: 404,
-          headers: { "content-type": "application/json" },
-        });
+        return new Response(
+          JSON.stringify({ error: { code: "no_active_release" } }),
+          {
+            status: 404,
+            headers: { "content-type": "application/json" },
+          },
+        );
       }
       if (u.endsWith("/pages")) {
         return new Response(
-          JSON.stringify({ items: [{ slug: "rules", title: "Rules", subtitle: "Play fair" }] }),
+          JSON.stringify({
+            items: [{ slug: "rules", title: "Rules", subtitle: "Play fair" }],
+          }),
           { status: 200, headers: { "content-type": "application/json" } },
         );
       }
@@ -266,9 +318,13 @@ describe("Streamable HTTP MCP server (zero auth)", () => {
       { fetchImpl: mockFetch },
     );
     const apkJson = (await apkRes.json()) as {
-      result: { structuredContent: { apk: { version: string; size_label: string } } };
+      result: {
+        structuredContent: { apk: { version: string; size_label: string } };
+      };
     };
-    expect(apkJson.result.structuredContent.apk.version).toBe("V1-0.0-Dev build");
+    expect(apkJson.result.structuredContent.apk.version).toBe(
+      "V1-0.0-Dev build",
+    );
     expect(apkJson.result.structuredContent.apk.size_label).toBe("30.16 MB");
 
     const badSlugRes = await handleMcpRequest(
@@ -284,7 +340,9 @@ describe("Streamable HTTP MCP server (zero auth)", () => {
       }),
       { fetchImpl: mockFetch },
     );
-    const badSlugJson = (await badSlugRes.json()) as { result: { isError: boolean } };
+    const badSlugJson = (await badSlugRes.json()) as {
+      result: { isError: boolean };
+    };
     expect(badSlugJson.result.isError).toBe(true);
   });
 
@@ -292,11 +350,16 @@ describe("Streamable HTTP MCP server (zero auth)", () => {
     const sse = await handleMcpRequest(
       new Request("https://velorix-esports.tech/mcp", {
         method: "POST",
-        headers: { "content-type": "application/json", accept: "text/event-stream" },
+        headers: {
+          "content-type": "application/json",
+          accept: "text/event-stream",
+        },
         body: JSON.stringify({ jsonrpc: "2.0", id: 7, method: "ping" }),
       }),
     );
-    expect(sse.headers.get("content-type")).toBe("text/event-stream; charset=utf-8");
+    expect(sse.headers.get("content-type")).toBe(
+      "text/event-stream; charset=utf-8",
+    );
     expect(await sse.text()).toContain("event: message\ndata: ");
 
     const badJson = await handleMcpRequest(
@@ -307,7 +370,9 @@ describe("Streamable HTTP MCP server (zero auth)", () => {
       }),
     );
     expect(badJson.status).toBe(400);
-    expect(((await badJson.json()) as { error: { code: number } }).error.code).toBe(-32700);
+    expect(
+      ((await badJson.json()) as { error: { code: number } }).error.code,
+    ).toBe(-32700);
 
     const unknown = await handleMcpRequest(
       new Request("https://velorix-esports.tech/mcp", {
@@ -316,7 +381,9 @@ describe("Streamable HTTP MCP server (zero auth)", () => {
         body: JSON.stringify({ jsonrpc: "2.0", id: 8, method: "nope/method" }),
       }),
     );
-    expect(((await unknown.json()) as { error: { code: number } }).error.code).toBe(-32601);
+    expect(
+      ((await unknown.json()) as { error: { code: number } }).error.code,
+    ).toBe(-32601);
 
     const big = await handleMcpRequest(
       new Request("https://velorix-esports.tech/mcp", {
@@ -349,17 +416,28 @@ describe("@velorix/cli package", () => {
         );
       }
       return new Response(
-        JSON.stringify({ error: { message: "Not found", hint: "Try pages list" } }),
+        JSON.stringify({
+          error: { message: "Not found", hint: "Try pages list" },
+        }),
         { status: 404, headers: { "content-type": "application/json" } },
       );
     };
 
-    expect(await runCli(["--help"], { stdout: (l) => out.push(l), stderr: (l) => err.push(l) })).toBe(0);
+    expect(
+      await runCli(["--help"], {
+        stdout: (l) => out.push(l),
+        stderr: (l) => err.push(l),
+      }),
+    ).toBe(0);
     expect(out.join("\n")).toContain("velorix status");
 
     out.length = 0;
     expect(
-      await runCli(["status"], { fetchImpl: mockFetch, stdout: (l) => out.push(l), stderr: (l) => err.push(l) }),
+      await runCli(["status"], {
+        fetchImpl: mockFetch,
+        stdout: (l) => out.push(l),
+        stderr: (l) => err.push(l),
+      }),
     ).toBe(0);
     expect(out.join("\n")).toContain("Status: live");
 
@@ -379,5 +457,24 @@ describe("@velorix/cli package", () => {
       }),
     ).toBe(1);
     expect(err.join("\n")).toContain("Not found");
+
+    const pagesOut: string[] = [];
+    const pagesFetch: typeof fetch = async () =>
+      new Response(
+        JSON.stringify({
+          pages: [
+            { slug: "diwali-cup", title: "Diwali Cup", subtitle: "FF Squad" },
+          ],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    expect(
+      await runCli(["pages", "list"], {
+        fetchImpl: pagesFetch,
+        stdout: (l) => pagesOut.push(l),
+        stderr: (l) => err.push(l),
+      }),
+    ).toBe(0);
+    expect(pagesOut.join("\n")).toContain("diwali-cup");
   });
 });

@@ -1,10 +1,9 @@
-import { Download, ArrowRight, ShieldCheck, Trophy, Zap } from "@/lib/icons";
+import { ArrowRight, ShieldCheck, Trophy, Zap } from "@/lib/icons";
 import { GlassDownloadLink } from "@/components/liquid-glass/DownloadActions";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { useNavigate } from "@/lib/router-compat";
-import { playDownloadSound } from "@/hooks/useSoundEffect";
 import Aurora from "@/components/reactbits/Aurora";
+import SnowCap from "@/components/reactbits/SnowCap";
 import IPhoneMockup from "@/components/IPhoneMockup";
 import { appScreens } from "@/data/appScreens";
 import { publicRelease } from "@/data/releases";
@@ -20,7 +19,6 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 /** Spotlight stage hero (21st.dev "Illuminated Hero" + "Hero with Mockup") with layered scroll parallax. */
 const HeroSection = () => {
-  const navigate = useNavigate();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -101,10 +99,10 @@ const HeroSection = () => {
             >
               <IPhoneMockup src={appScreens[0].src} alt={appScreens[0].alt} priority />
             </motion.div>
-            <motion.div style={{ y: p(chipA) }} className="pointer-events-none absolute -left-10 top-[18%] sm:-left-24">
+            <motion.div style={{ y: p(chipA) }} className="pointer-events-none absolute -left-10 top-[14%] sm:-left-24">
               <HudCard icon={<Zap className="h-4 w-4 text-primary" />} title="₹500 sent via UPI" meta="42s ago" />
             </motion.div>
-            <motion.div style={{ y: p(chipB) }} className="pointer-events-none absolute -right-8 bottom-[22%] sm:-right-24">
+            <motion.div style={{ y: p(chipB) }} className="pointer-events-none absolute -left-6 bottom-[10%] sm:-left-20">
               <HudCard icon={<ShieldCheck className="h-4 w-4 text-primary" />} title="Result verified" meta="Room ID checked" />
             </motion.div>
             <motion.div style={{ y: p(chipC) }} className="pointer-events-none absolute -right-28 top-[4%] hidden xl:block">
@@ -117,7 +115,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease, delay: 0.2 }}
-            className="text-center lg:text-left"
+            className="relative z-20 text-center lg:text-left"
           >
             <p className="text-[0.65rem] uppercase tracking-[0.3em] text-primary">02 / Win</p>
             <p className="mt-3 font-display text-[3rem] leading-[0.9] tracking-[-0.02em] text-foreground sm:text-7xl xl:text-8xl" aria-hidden="true">
@@ -127,7 +125,9 @@ const HeroSection = () => {
               Skill-based cash prizes straight to UPI. Free on Android 7.0+, {publicRelease.sizeLabel}.
             </p>
             <div className="mt-6 flex flex-row items-center justify-center gap-2.5 lg:justify-start">
-              <GlassDownloadLink />
+              <SnowCap depth={9} overhang={2.5} variation={1}>
+                <GlassDownloadLink />
+              </SnowCap>
               <a
                 href="#how-it-works"
                 className="group inline-flex h-11 items-center gap-1.5 rounded-full border border-border bg-background/40 px-5 text-sm font-medium text-foreground backdrop-blur transition-colors hover:border-primary/60 sm:h-12"
@@ -139,16 +139,17 @@ const HeroSection = () => {
           </motion.div>
         </div>
 
-
         {/* Stats dock — static values so crawlers read real numbers */}
-        <dl className="relative mx-auto mt-8 grid max-w-4xl grid-cols-2 overflow-hidden rounded-2xl border border-border bg-background/80 backdrop-blur-md sm:grid-cols-4">
-          {stats.map((s, i) => (
-            <div key={s.label} className={`px-4 py-4 sm:py-5 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""} sm:border-l first:sm:border-l-0 border-border`}>
-              <dt className="text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">{s.label}</dt>
-              <dd className="mt-1 font-display text-2xl text-foreground sm:text-3xl">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <SnowCap block depth={11} overhang={3} variation={4} className="mx-auto mt-8 max-w-4xl">
+          <dl className="relative grid w-full grid-cols-2 overflow-hidden rounded-2xl border border-border bg-background/80 backdrop-blur-md sm:grid-cols-4">
+            {stats.map((s, i) => (
+              <div key={s.label} className={`px-4 py-4 sm:py-5 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""} sm:border-l first:sm:border-l-0 border-border`}>
+                <dt className="text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">{s.label}</dt>
+                <dd className="mt-1 font-display text-2xl text-foreground sm:text-3xl">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </SnowCap>
       </div>
     </section>
   );

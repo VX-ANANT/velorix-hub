@@ -9,10 +9,9 @@ import {
   buildRouteSeoMeta,
 } from "@/lib/seo";
 
-const TITLE =
-  "Free Fire & BGMI Esports Blog — Tournament Guides & Tips | VeloRix";
+const TITLE = "Free Fire & BGMI Esports Blog – Guides & Tips | VeloRix";
 const DESCRIPTION =
-  "Guides on Free Fire sensitivity, Free Fire India esports, Clash Squad strategy, BGMI rotations, tournament formats, anti-cheat and building a competitive squad from the VeloRix esports desk.";
+  "Read Free Fire sensitivity guides, Clash Squad tactics, BGMI rotations, anti-cheat breakdowns, and tournament tips from the VeloRix esports desk.";
 
 const blogJsonLd = {
   "@context": "https://schema.org",

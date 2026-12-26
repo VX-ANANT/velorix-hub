@@ -47,7 +47,9 @@ export function buildAgentHeaders(
       `<${origin}/llms.txt>; rel="help"`,
       ...(extra.link ? [extra.link] : []),
     ].join(", "),
-    ...Object.fromEntries(Object.entries(extra).filter(([key]) => key !== "link")),
+    ...Object.fromEntries(
+      Object.entries(extra).filter(([key]) => key !== "link"),
+    ),
   };
 }
 
@@ -65,21 +67,49 @@ function qualityForType(accept: string, mediaType: string): number {
 }
 
 /**
+ * Appends missing Vary tokens without overwriting existing tokens like `Origin`.
+ */
+export function appendVaryHeader(
+  existing: string | null,
+  required: string,
+): string {
+  const seen = new Set<string>();
+  const ordered: string[] = [];
+  for (const source of [existing ?? "", required]) {
+    for (const raw of source.split(",")) {
+      const token = raw.trim();
+      if (!token) continue;
+      const key = token.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      ordered.push(token);
+    }
+  }
+  return ordered.join(", ");
+}
+
+/**
  * Returns true when the client explicitly prefers Markdown via `Accept: text/markdown`
- * (with quality >= `text/html`) or `?format=md`.
+ * (with positive quality >= `text/html`) or `?format=md`.
  */
 export function wantsMarkdown(request: Request, url?: URL): boolean {
   const parsedUrl = url ?? new URL(request.url);
   if (parsedUrl.searchParams.get("format") === "md") return true;
   const accept = request.headers.get("accept") ?? "";
   if (!/text\/markdown/i.test(accept)) return false;
-  return qualityForType(accept, "text/markdown") >= qualityForType(accept, "text/html");
+  const mdQuality = qualityForType(accept, "text/markdown");
+  if (mdQuality <= 0) return false;
+  return mdQuality >= qualityForType(accept, "text/html");
 }
 
 /**
  * Creates a real HTTP 404 response with a Markdown body and recovery links.
  */
-export function createMarkdownNotFoundResponse(origin: string, pathname?: string): Response {
+export function createMarkdownNotFoundResponse(
+  origin: string,
+  pathname?: string,
+  method: string = "GET",
+): Response {
   const body =
     pathname && pathname !== "/"
       ? MARKDOWN_404_BODY.replace(
@@ -88,7 +118,7 @@ export function createMarkdownNotFoundResponse(origin: string, pathname?: string
         )
       : MARKDOWN_404_BODY;
 
-  return new Response(body, {
+  return new Response(method.toUpperCase() === "HEAD" ? null : body, {
     status: 404,
     headers: {
       "content-type": "text/markdown; charset=utf-8",

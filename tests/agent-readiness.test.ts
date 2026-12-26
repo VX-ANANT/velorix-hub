@@ -1,11 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
+import { MCP_WELL_KNOWN_MANIFEST } from "../src/lib/mcp/manifest";
 
 const root = resolve(__dirname, "..");
 const read = (p: string) => readFileSync(resolve(root, p), "utf8");
 
-const MD_ROUTES = ["/", "/about", "/contact", "/privacy", "/terms", "/download", "/developers"];
+const MD_ROUTES = [
+  "/",
+  "/about",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/download",
+  "/developers",
+];
 
 describe("agent-friendly 404s", () => {
   const vercel = JSON.parse(read("vercel.json"));
@@ -16,24 +25,41 @@ describe("agent-friendly 404s", () => {
 
   it("404 body points agents at machine-readable resources", () => {
     const html = read("public/404.html");
-    for (const target of ["/llms.txt", "/sitemap.xml", "/.well-known/mcp", "/developers"]) {
+    for (const target of [
+      "/llms.txt",
+      "/sitemap.xml",
+      "/.well-known/mcp",
+      "/developers",
+    ]) {
       expect(html).toContain(target);
     }
     expect(html).toContain("404");
   });
 
   it("has no catch-all rewrite that would soft-404 unknown paths", () => {
-    const sources: string[] = vercel.rewrites.map((r: { source: string }) => r.source);
+    const sources: string[] = vercel.rewrites.map(
+      (r: { source: string }) => r.source,
+    );
     expect(sources).not.toContain("/(.*)");
     expect(sources.some((s) => s.includes("(?!"))).toBe(false);
   });
 
   it("serves every page route from the router, not from rewrites", () => {
     const routes = readdirSync(resolve(root, "src/routes"));
-    for (const file of ["index.tsx", "about.tsx", "contact.tsx", "privacy.tsx", "terms.tsx", "download.tsx", "status.tsx"]) {
+    for (const file of [
+      "index.tsx",
+      "about.tsx",
+      "contact.tsx",
+      "privacy.tsx",
+      "terms.tsx",
+      "download.tsx",
+      "status.tsx",
+    ]) {
       expect(routes, `src/routes/${file} missing`).toContain(file);
     }
-    const destinations: string[] = vercel.rewrites.map((r: { destination: string }) => r.destination);
+    const destinations: string[] = vercel.rewrites.map(
+      (r: { destination: string }) => r.destination,
+    );
     expect(destinations).not.toContain("/index.html");
   });
 });
@@ -48,7 +74,15 @@ describe("content without JavaScript", () => {
   });
 
   it("keeps a plain-text mirror of every negotiated page for no-JS clients", () => {
-    for (const file of ["index", "about", "contact", "privacy", "terms", "download", "developers"]) {
+    for (const file of [
+      "index",
+      "about",
+      "contact",
+      "privacy",
+      "terms",
+      "download",
+      "developers",
+    ]) {
       const doc = read(`public/md/${file}.md`);
       expect(doc.length, `${file}.md too short`).toBeGreaterThan(500);
     }
@@ -63,7 +97,15 @@ describe("markdown content negotiation", () => {
     for (const route of MD_ROUTES) {
       expect(middleware).toContain(`"${route}"`);
     }
-    for (const file of ["index", "about", "contact", "privacy", "terms", "download", "developers"]) {
+    for (const file of [
+      "index",
+      "about",
+      "contact",
+      "privacy",
+      "terms",
+      "download",
+      "developers",
+    ]) {
       const p = `public/md/${file}.md`;
       expect(existsSync(resolve(root, p)), `${p} missing`).toBe(true);
       expect(read(p).length).toBeGreaterThan(500);
@@ -76,12 +118,20 @@ describe("markdown content negotiation", () => {
   });
 
   it("sets Vary: Accept globally via vercel headers", () => {
-    const global = vercel.headers.find((h: { source: string }) => h.source === "/(.*)");
-    expect(global.headers).toEqual(
-      expect.arrayContaining([{ key: "Vary", value: "Accept, Accept-Encoding" }]),
+    const global = vercel.headers.find(
+      (h: { source: string }) => h.source === "/(.*)",
     );
-    const md = vercel.headers.find((h: { source: string }) => h.source === "/md/(.*)");
-    expect(md.headers.map((h: { key: string }) => h.key)).toContain("Content-Type");
+    expect(global.headers).toEqual(
+      expect.arrayContaining([
+        { key: "Vary", value: "Accept, Accept-Encoding" },
+      ]),
+    );
+    const md = vercel.headers.find(
+      (h: { source: string }) => h.source === "/md/(.*)",
+    );
+    expect(md.headers.map((h: { key: string }) => h.key)).toContain(
+      "Content-Type",
+    );
   });
 });
 
@@ -132,7 +182,13 @@ describe("structured data", () => {
   });
 
   it("Organization schema is complete", () => {
-    for (const field of ['"@type": "Organization"', "sameAs", "PostalAddress", "ContactPoint", "logo"]) {
+    for (const field of [
+      '"@type": "Organization"',
+      "sameAs",
+      "PostalAddress",
+      "ContactPoint",
+      "logo",
+    ]) {
       expect(root_tsx, `Organization missing ${field}`).toContain(field);
     }
     expect(root_tsx).toContain('addressCountry: "IN"');
@@ -149,7 +205,7 @@ describe("structured data", () => {
 });
 
 describe("MCP manifest", () => {
-  const wellKnown = JSON.parse(read("public/.well-known/mcp"));
+  const wellKnown = MCP_WELL_KNOWN_MANIFEST;
   const manifest = JSON.parse(read(".lovable/mcp/manifest.json"));
 
   it("advertises a streamable-http server", () => {
@@ -159,15 +215,22 @@ describe("MCP manifest", () => {
     expect(wellKnown.whenToUse).toBeTruthy();
   });
 
-  it("proxies /mcp to the deployed function", () => {
-    const vercel = JSON.parse(read("vercel.json"));
-    const proxy = vercel.rewrites.find((r: { source: string }) => r.source === "/mcp");
-    expect(proxy.destination).toMatch(/\/functions\/v1\/mcp$/);
+  it("handles /mcp and /.well-known/mcp dynamically in server entry (not shadowed by a static file)", () => {
+    expect(existsSync(resolve(root, "public/.well-known/mcp"))).toBe(false);
+    const serverTs = read("src/server.ts");
+    expect(serverTs).toContain('path === "/mcp"');
+    expect(serverTs).toContain('path === "/.well-known/mcp"');
+    expect(serverTs).toContain("handleMcpRequest");
+    expect(serverTs).toContain("handleMcpManifestRequest");
   });
 
   it("well-known tool list matches the built manifest", () => {
-    const built = manifest.mcp.tools.map((t: { name: string }) => t.name).sort();
-    const advertised = wellKnown.tools.map((t: { name: string }) => t.name).sort();
+    const built = manifest.mcp.tools
+      .map((t: { name: string }) => t.name)
+      .sort();
+    const advertised = wellKnown.tools
+      .map((t: { name: string }) => t.name)
+      .sort();
     expect(advertised).toEqual(built);
     expect(wellKnown.name).toBe(manifest.mcp.server.name);
   });
@@ -205,8 +268,13 @@ describe("agent-friendly 404 markdown body", () => {
 
 describe("OpenAPI specification", () => {
   const spec = JSON.parse(read("public/openapi.json"));
-  const operations = Object.entries(spec.paths).flatMap(([path, item]: [string, any]) =>
-    Object.entries(item).map(([method, op]: [string, any]) => ({ path, method, op })),
+  const operations = Object.entries(spec.paths).flatMap(
+    ([path, item]: [string, any]) =>
+      Object.entries(item).map(([method, op]: [string, any]) => ({
+        path,
+        method,
+        op,
+      })),
   );
 
   it("is OpenAPI 3.1 with server, contact and external docs", () => {
@@ -231,7 +299,9 @@ describe("OpenAPI specification", () => {
   it("types every parameter and every response body", () => {
     for (const { op } of operations) {
       for (const raw of op.parameters ?? []) {
-        const param = raw.$ref ? spec.components.parameters[raw.$ref.split("/").pop()] : raw;
+        const param = raw.$ref
+          ? spec.components.parameters[raw.$ref.split("/").pop()]
+          : raw;
         expect(param.schema).toBeTruthy();
         expect(param.description).toBeTruthy();
       }
@@ -244,10 +314,17 @@ describe("OpenAPI specification", () => {
   it("documents structured JSON errors with code, message and hint", () => {
     const err = spec.components.schemas.Error;
     const props = err.properties.error.properties;
-    expect(Object.keys(props).sort()).toEqual(["code", "hint", "message", "retry_after"]);
+    expect(Object.keys(props).sort()).toEqual([
+      "code",
+      "hint",
+      "message",
+      "retry_after",
+    ]);
     expect(props.code.enum).toContain("page_not_found");
     for (const response of Object.values<any>(spec.components.responses)) {
-      expect(response.content["application/problem+json"].schema.$ref).toContain("Error");
+      expect(
+        response.content["application/problem+json"].schema.$ref,
+      ).toContain("Error");
     }
   });
 
@@ -280,7 +357,9 @@ describe("public JSON API implementation", () => {
     // No table mutations: only the in-memory rate-limit map is written to.
     expect(fn).not.toMatch(/\b(insert|upsert)\(/);
     expect(fn).not.toMatch(/from\("[a-z_]+"\)[\s\S]{0,80}\.(update|delete)\(/);
-    expect(fn).toContain('"Access-Control-Allow-Methods": "GET, HEAD, OPTIONS"');
+    expect(fn).toContain(
+      '"Access-Control-Allow-Methods": "GET, HEAD, OPTIONS"',
+    );
     expect(fn).not.toContain("SERVICE_ROLE");
   });
 });
@@ -303,7 +382,7 @@ describe("developer resource discoverability", () => {
   });
 
   it("mcp handshake links the OpenAPI spec and REST API", () => {
-    const wellKnown = JSON.parse(read("public/.well-known/mcp"));
+    const wellKnown = MCP_WELL_KNOWN_MANIFEST;
     expect(wellKnown.openapi).toContain("/openapi.json");
     expect(wellKnown.restApi).toContain("/api/v1");
   });
@@ -311,7 +390,11 @@ describe("developer resource discoverability", () => {
 
 describe("product fact sheets (pricing, features, positioning)", () => {
   it("publishes markdown fact sheets with substantive content", () => {
-    for (const file of ["public/md/pricing.md", "public/md/features.md", "public/md/compare.md"]) {
+    for (const file of [
+      "public/md/pricing.md",
+      "public/md/features.md",
+      "public/md/compare.md",
+    ]) {
       const doc = read(file);
       expect(doc.length).toBeGreaterThan(800);
       expect(doc).toMatch(/^# /);
@@ -332,9 +415,17 @@ describe("product fact sheets (pricing, features, positioning)", () => {
   });
 
   it("fact sheets are discoverable from llms.txt, index.md and developers docs", () => {
-    for (const file of ["public/llms.txt", "public/md/index.md", "public/md/developers.md"]) {
+    for (const file of [
+      "public/llms.txt",
+      "public/md/index.md",
+      "public/md/developers.md",
+    ]) {
       const doc = read(file);
-      for (const target of ["/md/pricing.md", "/md/features.md", "/md/compare.md"]) {
+      for (const target of [
+        "/md/pricing.md",
+        "/md/features.md",
+        "/md/compare.md",
+      ]) {
         expect(doc).toContain(target);
       }
     }
@@ -353,7 +444,13 @@ describe("rate limit, error model, versioning and MCP handshake", () => {
   const ops = Object.values(spec.paths).map((p: any) => p.get);
 
   it("advertises RFC 9331 rate-limit headers on every API response", () => {
-    for (const h of ["RateLimit-Policy", "RateLimit", "X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset"]) {
+    for (const h of [
+      "RateLimit-Policy",
+      "RateLimit",
+      "X-RateLimit-Limit",
+      "X-RateLimit-Remaining",
+      "X-RateLimit-Reset",
+    ]) {
       expect(fn).toContain(h);
     }
     expect(fn).toContain('"Retry-After"');
@@ -361,10 +458,16 @@ describe("rate limit, error model, versioning and MCP handshake", () => {
     for (const op of ops) {
       expect(Object.keys(op.responses)).toContain("429");
       expect(Object.keys(op.responses["200"].headers)).toEqual(
-        expect.arrayContaining(["RateLimit", "RateLimit-Policy", "X-API-Version"]),
+        expect.arrayContaining([
+          "RateLimit",
+          "RateLimit-Policy",
+          "X-API-Version",
+        ]),
       );
     }
-    expect(spec.components.responses.RateLimited.headers["Retry-After"]).toBeTruthy();
+    expect(
+      spec.components.responses.RateLimited.headers["Retry-After"],
+    ).toBeTruthy();
     for (const op of ops) {
       expect(op.responses["429"].headers["Retry-After"]).toBeTruthy();
     }
@@ -372,16 +475,31 @@ describe("rate limit, error model, versioning and MCP handshake", () => {
 
   it("gives every operation typed error responses referencing the Error schema", () => {
     for (const op of ops) {
-      for (const status of ["400", "405", "429", "500", "502", "503", "default"]) {
+      for (const status of [
+        "400",
+        "405",
+        "429",
+        "500",
+        "502",
+        "503",
+        "default",
+      ]) {
         const res = op.responses[status];
         expect(res, `${op.operationId} missing ${status}`).toBeTruthy();
         // Responses are inlined (no $ref indirection) so naive spec readers and
         // function-calling converters still see the typed error schema.
-        expect(res.$ref, `${op.operationId} ${status} still uses $ref`).toBeUndefined();
-        expect(res.content["application/problem+json"].schema.$ref).toBe("#/components/schemas/Error");
+        expect(
+          res.$ref,
+          `${op.operationId} ${status} still uses $ref`,
+        ).toBeUndefined();
+        expect(res.content["application/problem+json"].schema.$ref).toBe(
+          "#/components/schemas/Error",
+        );
       }
     }
-    expect(spec.components.schemas.Error.properties.error.properties.code.enum).toContain("rate_limited");
+    expect(
+      spec.components.schemas.Error.properties.error.properties.code.enum,
+    ).toContain("rate_limited");
   });
 
   it("has unique operationIds and typed parameter schemas on all operations", () => {
@@ -389,10 +507,18 @@ describe("rate limit, error model, versioning and MCP handshake", () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const op of ops) {
       expect(op.description.length).toBeGreaterThan(20);
-      expect(Array.isArray(op.parameters) && op.parameters.length > 0, `${op.operationId} has no parameters`).toBe(true);
+      expect(
+        Array.isArray(op.parameters) && op.parameters.length > 0,
+        `${op.operationId} has no parameters`,
+      ).toBe(true);
       for (const param of op.parameters) {
-        const resolved = param.$ref ? spec.components.parameters[param.$ref.split("/").pop()] : param;
-        expect(resolved.schema.type, `${op.operationId} untyped param`).toBeTruthy();
+        const resolved = param.$ref
+          ? spec.components.parameters[param.$ref.split("/").pop()]
+          : param;
+        expect(
+          resolved.schema.type,
+          `${op.operationId} untyped param`,
+        ).toBeTruthy();
         expect(resolved.description.length).toBeGreaterThan(5);
       }
     }
@@ -405,7 +531,13 @@ describe("rate limit, error model, versioning and MCP handshake", () => {
 
   it("publishes a versioning and deprecation policy", () => {
     const policy = read("public/md/versioning.md");
-    for (const token of ["Sunset", "Deprecation", "180", "RateLimit-Policy", "rate_limited"]) {
+    for (const token of [
+      "Sunset",
+      "Deprecation",
+      "180",
+      "RateLimit-Policy",
+      "rate_limited",
+    ]) {
       expect(policy).toContain(token);
     }
     expect(spec["x-versioning"].policy).toContain("/md/versioning.md");
@@ -420,7 +552,7 @@ describe("rate limit, error model, versioning and MCP handshake", () => {
     expect(mw).toContain('"/.well-known/mcp"');
     expect(mw).toContain("MCP_UPSTREAM");
     expect(mw).toContain('request.method === "POST"');
-    const manifest = JSON.parse(read("public/.well-known/mcp"));
+    const manifest = MCP_WELL_KNOWN_MANIFEST;
     expect(manifest.handshake.method).toBe("POST");
     expect(manifest.servers[0].transport).toBe("streamable-http");
     expect(manifest.rateLimit.limit).toBe(120);
@@ -429,26 +561,45 @@ describe("rate limit, error model, versioning and MCP handshake", () => {
   it("publishes developer resources at predictable, name-bearing URLs", () => {
     const vercel = JSON.parse(read("vercel.json"));
     const sources = vercel.rewrites.map((r: { source: string }) => r.source);
-    for (const s of ["/docs", "/api-docs", "/.well-known/api-catalog", "/.well-known/openapi.json"]) {
+    for (const s of [
+      "/docs",
+      "/api-docs",
+      "/.well-known/api-catalog",
+      "/.well-known/openapi.json",
+    ]) {
       expect(sources, `${s} rewrite missing`).toContain(s);
     }
     const catalog = JSON.parse(read("public/api-catalog.json"));
-    expect(catalog.linkset[0]["service-desc"][0].href).toContain("/openapi.json");
+    expect(catalog.linkset[0]["service-desc"][0].href).toContain(
+      "/openapi.json",
+    );
     expect(catalog.linkset[0]["service-desc"][0].title).toContain("VeloRix");
-    for (const s of ["/api", "/mcp.json", "/developers.md", "/velorix-openapi.json", "/.well-known/llms.txt"]) {
+    for (const s of [
+      "/api",
+      "/mcp.json",
+      "/developers.md",
+      "/velorix-openapi.json",
+      "/.well-known/llms.txt",
+    ]) {
       expect(sources, `${s} alias missing`).toContain(s);
     }
     const docs = read("public/developers/index.html");
     expect(docs).toContain("VeloRix API rate limits");
     expect(docs).toContain("VeloRix API versioning");
-    expect(read("public/md/developers.md")).toContain("VeloRix MCP live handshake");
+    expect(read("public/md/developers.md")).toContain(
+      "VeloRix MCP live handshake",
+    );
   });
 });
 
 describe("rate-limit and policy headers on document responses", () => {
   const vercel = JSON.parse(read("vercel.json"));
-  const globalHeaders = vercel.headers.find((h: { source: string }) => h.source === "/(.*)").headers;
-  const byKey = Object.fromEntries(globalHeaders.map((h: { key: string; value: string }) => [h.key, h.value]));
+  const globalHeaders = vercel.headers.find(
+    (h: { source: string }) => h.source === "/(.*)",
+  ).headers;
+  const byKey = Object.fromEntries(
+    globalHeaders.map((h: { key: string; value: string }) => [h.key, h.value]),
+  );
 
   it("advertises RateLimit headers on every static response", () => {
     for (const key of [
@@ -480,7 +631,9 @@ describe("rate-limit and policy headers on document responses", () => {
     const policy = read("public/md/versioning.md");
     expect(policy).toContain('"static";q=600;w=60');
     expect(policy).toContain("Predictable resource URLs");
-    expect(read("public/md/developers.md")).toContain("static-document rate limit headers");
+    expect(read("public/md/developers.md")).toContain(
+      "static-document rate limit headers",
+    );
   });
 });
 
@@ -489,7 +642,9 @@ describe("SSR content is not replaced by the offline screen", () => {
 
   it("assumes online for the server-rendered paint", () => {
     expect(watcher).toContain("useState(true)");
-    expect(watcher).not.toContain('typeof navigator !== "undefined" ? navigator.onLine : true');
+    expect(watcher).not.toContain(
+      'typeof navigator !== "undefined" ? navigator.onLine : true',
+    );
   });
 
   it("only trusts navigator.onLine when it is a real boolean, inside an effect", () => {
@@ -501,7 +656,14 @@ describe("in-app 404 body carries markdown recovery hints", () => {
   const notFound = read("src/pages/NotFound.tsx");
 
   it("links agents to the machine-readable entry points", () => {
-    for (const target of ["/sitemap.xml", "/llms.txt", "/developers", "/openapi.json", "/api/v1", "/.well-known/mcp"]) {
+    for (const target of [
+      "/sitemap.xml",
+      "/llms.txt",
+      "/developers",
+      "/openapi.json",
+      "/api/v1",
+      "/.well-known/mcp",
+    ]) {
       expect(notFound).toContain(target);
     }
   });
@@ -534,6 +696,6 @@ describe("MCP handshake accept negotiation", () => {
   it("forces both required media types for the Streamable HTTP handshake", () => {
     expect(mw).toContain("function mcpAccept");
     expect(mw).toContain('"application/json, text/event-stream"');
-    expect(mw).toContain("accept: mcpAccept(request.headers.get(\"accept\"))");
+    expect(mw).toContain('accept: mcpAccept(request.headers.get("accept"))');
   });
 });

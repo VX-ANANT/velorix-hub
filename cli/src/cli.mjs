@@ -94,7 +94,11 @@ function formatHuman(command, payload) {
     return `# ${payload.title ?? payload.slug ?? ""}\n\n${payload.subtitle ?? ""}\n\n${payload.content ?? ""}`.trim();
   }
   if (command === "pages:list" && payload && typeof payload === "object") {
-    const items = Array.isArray(payload.items) ? payload.items : [];
+    const items = Array.isArray(payload.items)
+      ? payload.items
+      : Array.isArray(payload.pages)
+        ? payload.pages
+        : [];
     if (items.length === 0) return "No published pages found.";
     return items.map((p) => `- ${p.slug}: ${p.title}${p.subtitle ? ` — ${p.subtitle}` : ""}`).join("\n");
   }

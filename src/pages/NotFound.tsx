@@ -1,7 +1,6 @@
 import { useLocation } from "@/lib/router-compat";
 import { useEffect } from "react";
-import { Crosshair } from "@/lib/icons";
-import ErrorTemplate from "@/components/ErrorTemplate";
+import ParticleNotFound from "@/components/not-found/ParticleNotFound";
 
 const RECOVERY_LINKS = [
   { label: "Sitemap", href: "/sitemap.xml", note: "every public URL" },
@@ -27,33 +26,53 @@ const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
+    console.error(
+      "404 Error: User attempted to access non-existent route:",
+      location.pathname,
+    );
   }, [location.pathname]);
 
   return (
-    <ErrorTemplate
+    <ParticleNotFound
       code="404"
-      badge="Match Not Found"
-      Icon={Crosshair}
       title="You've been eliminated from this page"
-      description="Looks like this lobby doesn't exist or the match already ended. Let's get you back into the game."
-      errorTag={`ERROR_CODE: ROUTE_NOT_FOUND · ${location.pathname}`}
+      message="Looks like this lobby doesn't exist or the match already ended."
+      homeHref="/"
+      homeLabel="Back to home"
+      accent="#ee2b4b"
+      theme="dark"
+      dissolve={0.62}
+      secondary={
+        <button
+          type="button"
+          className="not-found__home not-found__secondary"
+          onClick={() => window.history.back()}
+        >
+          Go back
+        </button>
+      }
       extra={
-        <nav aria-label="Where to look next" className="mt-10 text-left">
-          <h3 className="text-sm font-semibold text-foreground">Where to look next</h3>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {RECOVERY_LINKS.map((link) => (
-              <li key={link.href} className="text-sm">
-                <a href={link.href} className="text-primary hover:underline">
+        <nav aria-label="Where to look next" className="not-found__recovery">
+          <div className="not-found__links">
+            {RECOVERY_LINKS.map((link, index) => (
+              <span key={link.href} className="not-found__link-item">
+                {index > 0 && (
+                  <span className="not-found__sep" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+                <a href={link.href} className="not-found__link">
                   {link.label}
                 </a>
-                <span className="text-muted-foreground"> — {link.note}</span>
-              </li>
+              </span>
             ))}
-          </ul>
-          <pre className="mt-6 max-h-56 overflow-auto rounded-lg border border-border bg-secondary/40 p-4 text-left text-[11px] leading-relaxed text-muted-foreground whitespace-pre-wrap">
-            {MARKDOWN_BODY}
-          </pre>
+          </div>
+          <details className="not-found__details">
+            <summary className="not-found__summary">
+              Where to look next · {location.pathname}
+            </summary>
+            <pre className="not-found__markdown">{MARKDOWN_BODY}</pre>
+          </details>
         </nav>
       }
     />

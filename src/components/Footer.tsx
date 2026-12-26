@@ -3,6 +3,7 @@ import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import velorixLogo from "@/assets/velorix-logo.png";
 import PreferredSourceButton from "@/components/PreferredSourceButton";
+import SnowCap from "@/components/reactbits/SnowCap";
 
 const XIcon = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
@@ -46,14 +47,18 @@ const Footer = () => {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[260px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="vx-panel mb-14 flex flex-col items-center justify-between gap-6 p-8 text-center md:flex-row md:text-left">
-          <div>
-            <p className="font-display text-3xl text-foreground sm:text-4xl">Squad up. Win daily.</p>
-            <p className="mt-2 text-sm text-muted-foreground">Free Fire and BGMI rooms, every single day.</p>
-          </div>
-          <Link to="/download" className="inline-flex h-12 items-center rounded-full bg-primary px-7 font-medium text-primary-foreground shadow-glow transition-transform hover:scale-105">
-            Get the app
-          </Link>
+        <div className="mb-14">
+          <SnowCap block depth={11} overhang={3} variation={10}>
+            <div className="vx-panel flex w-full flex-col items-center justify-between gap-6 p-8 text-center md:flex-row md:text-left">
+              <div>
+                <p className="font-display text-3xl text-foreground sm:text-4xl">Squad up. Win daily.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Free Fire and BGMI rooms, every single day.</p>
+              </div>
+              <Link to="/download" className="inline-flex h-12 items-center rounded-full bg-primary px-7 font-medium text-primary-foreground shadow-glow transition-transform hover:scale-105">
+                Get the app
+              </Link>
+            </div>
+          </SnowCap>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div className="space-y-4">

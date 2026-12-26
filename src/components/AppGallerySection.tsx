@@ -20,8 +20,13 @@ const AppGallerySection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [direction, setDirection] = useState(0);
   const [allowAutoplay, setAllowAutoplay] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const { ref, isInView } = useScrollAnimation(0.1);
+
+  useEffect(() => {
+    queueMicrotask(() => setHydrated(true));
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -121,22 +126,26 @@ const AppGallerySection = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <div className="relative h-[60vh] max-h-[600px]">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            className="glass group absolute left-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full transition-colors hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="Show previous app screen"
-          >
-            <ChevronLeft className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate(1)}
-            className="glass group absolute right-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full transition-colors hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="Show next app screen"
-          >
-            <ChevronRight className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
-          </button>
+          {hydrated ? (
+            <>
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                className="glass group absolute left-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full transition-colors hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label="Show previous app screen"
+              >
+                <ChevronLeft className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate(1)}
+                className="glass group absolute right-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full transition-colors hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label="Show next app screen"
+              >
+                <ChevronRight className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
+              </button>
+            </>
+          ) : null}
 
           <div className="relative flex h-full items-center justify-center overflow-hidden rounded-2xl">
             <div className="absolute inset-0 bg-gradient-to-t from-primary/10 via-transparent to-transparent" />
@@ -161,11 +170,13 @@ const AppGallerySection = () => {
                 className="absolute inset-0 flex items-center justify-center"
               >
                 <div className="relative flex items-center justify-center gap-6 lg:gap-10">
-                  <IPhoneMockup
-                    src={galleryImages[(currentSlide - 1 + galleryImages.length) % galleryImages.length].src}
-                    alt=""
-                    className="gallery-phone-side hidden h-[42vh] max-h-[440px] w-auto md:block"
-                  />
+                  {hydrated ? (
+                    <IPhoneMockup
+                      src={galleryImages[(currentSlide - 1 + galleryImages.length) % galleryImages.length].src}
+                      alt=""
+                      className="gallery-phone-side hidden h-[42vh] max-h-[440px] w-auto md:block"
+                    />
+                  ) : null}
                   <div className="relative">
                     <div className="absolute -inset-10 rounded-full bg-primary/25 blur-3xl" aria-hidden="true" />
                     <IPhoneMockup
@@ -177,34 +188,38 @@ const AppGallerySection = () => {
                       {String(currentSlide + 1).padStart(2, "0")} / {galleryImages[currentSlide].title}
                     </span>
                   </div>
-                  <IPhoneMockup
-                    src={galleryImages[(currentSlide + 1) % galleryImages.length].src}
-                    alt=""
-                    className="gallery-phone-side hidden h-[42vh] max-h-[440px] w-auto md:block"
-                  />
+                  {hydrated ? (
+                    <IPhoneMockup
+                      src={galleryImages[(currentSlide + 1) % galleryImages.length].src}
+                      alt=""
+                      className="gallery-phone-side hidden h-[42vh] max-h-[440px] w-auto md:block"
+                    />
+                  ) : null}
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
           </div>
 
-          <div className="mt-12 flex flex-wrap justify-center gap-x-1 gap-y-0">
-            {galleryImages.map((_, index) => (
-              <button
-                type="button"
-                key={index}
-                onClick={() => {
-                  playSound("/sounds/external-link.mp3", 0.15);
-                  setDirection(index > currentSlide ? 1 : -1);
-                  setCurrentSlide(index);
-                }}
-                className="flex min-h-11 min-w-11 items-center justify-center rounded-full p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                aria-label={`Go to slide ${index + 1}`}
-              >
-                <span className={`block h-2 rounded-full transition-all duration-300 ${currentSlide === index ? "w-8 bg-primary shadow-neon" : "w-2 bg-muted-foreground/30"}`} />
-              </button>
-            ))}
-          </div>
+          {hydrated ? (
+            <div className="mt-12 flex flex-wrap justify-center gap-x-1 gap-y-0">
+              {galleryImages.map((_, index) => (
+                <button
+                  type="button"
+                  key={index}
+                  onClick={() => {
+                    playSound("/sounds/external-link.mp3", 0.15);
+                    setDirection(index > currentSlide ? 1 : -1);
+                    setCurrentSlide(index);
+                  }}
+                  className="flex min-h-11 min-w-11 items-center justify-center rounded-full p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label={`Go to slide ${index + 1}`}
+                >
+                  <span className={`block h-2 rounded-full transition-all duration-300 ${currentSlide === index ? "w-8 bg-primary shadow-neon" : "w-2 bg-muted-foreground/30"}`} />
+                </button>
+              ))}
+            </div>
+          ) : null}
         </motion.div>
 
         <motion.div

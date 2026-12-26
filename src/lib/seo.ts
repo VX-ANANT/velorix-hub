@@ -1,11 +1,15 @@
 export const SITE_URL = "https://velorix-esports.tech";
 export const SITE_NAME = "VeloRix Tournaments";
 export const SITE_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+export const SITE_OG_IMAGE_TYPE = "image/jpeg";
+export const SITE_OG_IMAGE_WIDTH = "1200";
+export const SITE_OG_IMAGE_HEIGHT = "630";
 export const SITE_OG_IMAGE_ALT =
   "VeloRix Tournaments — Free Fire India, Free Fire Esports & BGMI daily tournament app";
 export const SITE_LOCALE = "en_IN";
+export const SITE_LOCALE_ALTERNATE = "hi_IN";
 export const SITE_LANGUAGE = "en-IN";
-export const SITE_TWITTER = "@VeloRix";
+export const SITE_TWITTER = "@Anant__sgh";
 
 /**
  * Comprehensive Free Fire, Free Fire India, Free Fire Tournaments, Free Fire Esports,
@@ -429,13 +433,18 @@ export function buildRouteSeoMeta({
     { property: "og:type", content: type },
     { property: "og:site_name", content: SITE_NAME },
     { property: "og:locale", content: SITE_LOCALE },
+    { property: "og:locale:alternate", content: SITE_LOCALE_ALTERNATE },
     { property: "og:url", content: url },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:image", content: image },
+    { property: "og:image:type", content: SITE_OG_IMAGE_TYPE },
+    { property: "og:image:width", content: SITE_OG_IMAGE_WIDTH },
+    { property: "og:image:height", content: SITE_OG_IMAGE_HEIGHT },
     { property: "og:image:alt", content: imageAlt },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:site", content: SITE_TWITTER },
+    { name: "twitter:creator", content: SITE_TWITTER },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: image },
@@ -485,5 +494,33 @@ export function buildSpeakableWebPageJsonLd({
       "@type": "SpeakableSpecification",
       cssSelector,
     },
+  };
+}
+
+export function buildHowToJsonLd({
+  name,
+  description,
+  totalTime = "PT3M",
+  steps,
+}: {
+  name: string;
+  description: string;
+  totalTime?: string;
+  steps: Array<{ name: string; text: string; path?: string }>;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description,
+    inLanguage: SITE_LANGUAGE,
+    totalTime,
+    step: steps.map((step, idx) => ({
+      "@type": "HowToStep",
+      position: idx + 1,
+      name: step.name,
+      text: step.text,
+      ...(step.path ? { url: buildCanonicalUrl(step.path) } : {}),
+    })),
   };
 }

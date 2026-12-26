@@ -8,9 +8,9 @@ import {
   buildSpeakableWebPageJsonLd,
 } from "@/lib/seo";
 
-const TITLE = "Help Center — Free Fire & BGMI Tournaments | VeloRix";
+const TITLE = "Help Center – Free Fire & BGMI Tournaments | VeloRix";
 const DESCRIPTION =
-  "Answers on joining Free Fire, Free Fire India and BGMI tournaments, custom room ID and password delivery, UPI payouts, anti-cheat rules, bans and Android APK installs.";
+  "Get answers on joining Free Fire & BGMI tournaments, custom room IDs, UPI payouts, anti-cheat rules, refunds, and VeloRix Android APK setup.";
 
 export const Route = createFileRoute("/help")({
   head: () => ({

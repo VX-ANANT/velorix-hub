@@ -23,14 +23,19 @@ import ConnectivityWatcher from "@/components/ConnectivityWatcher";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
+import { publicRelease } from "@/data/releases";
 import {
   ORGANIZATION_KNOWS_ABOUT,
   SITE_KEYWORDS_META,
   SITE_LANGUAGE,
   SITE_LOCALE,
+  SITE_LOCALE_ALTERNATE,
   SITE_NAME,
   SITE_OG_IMAGE,
   SITE_OG_IMAGE_ALT,
+  SITE_OG_IMAGE_HEIGHT,
+  SITE_OG_IMAGE_TYPE,
+  SITE_OG_IMAGE_WIDTH,
   SITE_TWITTER,
   SITE_URL,
 } from "@/lib/seo";
@@ -38,10 +43,9 @@ import appCss from "../styles.css?url";
 
 const SPLASH_STORAGE_KEY = "velorix-splash-shown";
 
-const SITE_TITLE =
-  "VeloRix Tournaments — Free Fire India, Free Fire Esports & BGMI Tournament App";
+const SITE_TITLE = "VeloRix Tournaments – Free Fire & BGMI Esports App";
 const SITE_DESCRIPTION =
-  "Join VeloRix Tournaments — India's Free Fire, Free Fire India, Free Fire Esports & BGMI tournament app. Play daily custom rooms, Clash Squad & Battle Royale scrims, and win real UPI cash prizes. Free Android APK download.";
+  "Play daily Free Fire, Free Fire India & BGMI custom room tournaments on VeloRix. Win real UPI cash prizes with anti-cheat play. Download free Android APK.";
 const OG_IMAGE = SITE_OG_IMAGE;
 
 const GTM_ID = "GTM-T9XSDVX6";
@@ -107,8 +111,8 @@ const mobileApplicationJsonLd = {
   },
   downloadUrl: `${SITE_URL}/download`,
   installUrl: `${SITE_URL}/download`,
-  fileSize: "30.16 MB",
-  softwareVersion: "V1-0.0-Dev build",
+  fileSize: publicRelease.sizeLabel,
+  softwareVersion: publicRelease.version,
   image: OG_IMAGE,
   screenshot: OG_IMAGE,
   aggregateRating: {
@@ -149,7 +153,8 @@ const organizationJsonLd = {
   areaServed: { "@type": "Country", name: "India" },
   sameAs: [
     "https://www.instagram.com/velorix_tournaments",
-    "https://x.com/VeloRix",
+    "https://x.com/Anant__sgh",
+    "https://www.trustpilot.com/review/velorix-esports.tech",
   ],
   address: { "@type": "PostalAddress", addressCountry: "IN" },
   knowsAbout: ORGANIZATION_KNOWS_ABOUT,
@@ -192,8 +197,9 @@ const websiteJsonLd = {
     "VeloRix Free Fire India Esports",
   ],
   description: SITE_DESCRIPTION,
-  inLanguage: SITE_LANGUAGE,
+  inLanguage: ["en-IN", "en"],
   publisher: { "@id": `${SITE_URL}/#organization` },
+  copyrightHolder: { "@id": `${SITE_URL}/#organization` },
 };
 
 const SiteGlassToaster = lazy(() => import("@/components/liquid-glass/SiteGlassToaster"));
@@ -245,9 +251,11 @@ function RootComponent() {
     if (typeof window === "undefined") return;
     if (window.sessionStorage.getItem(SPLASH_STORAGE_KEY) === "1") return;
 
-    window.sessionStorage.setItem(SPLASH_STORAGE_KEY, "1");
     setShowSplash(true);
-    const timer = window.setTimeout(() => setShowSplash(false), 1700);
+    const timer = window.setTimeout(() => {
+      window.sessionStorage.setItem(SPLASH_STORAGE_KEY, "1");
+      setShowSplash(false);
+    }, 1700);
 
     return () => window.clearTimeout(timer);
   }, []);
@@ -403,13 +411,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: SITE_LOCALE },
+      { property: "og:locale:alternate", content: SITE_LOCALE_ALTERNATE },
       { property: "og:url", content: SITE_URL },
       { property: "og:title", content: SITE_TITLE },
       { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:type", content: SITE_OG_IMAGE_TYPE },
       { property: "og:image:alt", content: SITE_OG_IMAGE_ALT },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
+      { property: "og:image:width", content: SITE_OG_IMAGE_WIDTH },
+      { property: "og:image:height", content: SITE_OG_IMAGE_HEIGHT },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: SITE_TWITTER },
       { name: "twitter:creator", content: SITE_TWITTER },

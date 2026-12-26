@@ -31,8 +31,18 @@ const PRESETS: Record<string, any> = {
   header: { position: "top", height: "8rem", curve: "ease-out" },
   footer: { position: "bottom", height: "8rem", curve: "ease-out" },
   sidebar: { position: "left", height: "6rem", strength: 2.5 },
-  "page-header": { position: "top", height: "10rem", target: "page", strength: 3 },
-  "page-footer": { position: "bottom", height: "10rem", target: "page", strength: 3 },
+  "page-header": {
+    position: "top",
+    height: "10rem",
+    target: "page",
+    strength: 3,
+  },
+  "page-footer": {
+    position: "bottom",
+    height: "10rem",
+    target: "page",
+    strength: 3,
+  },
 };
 
 const CURVE_FUNCTIONS: Record<string, (p: number) => number> = {
@@ -46,16 +56,28 @@ const CURVE_FUNCTIONS: Record<string, (p: number) => number> = {
 const mergeConfigs = (...configs: any[]) =>
   configs.reduce((acc, c) => ({ ...acc, ...c }), {});
 const getGradientDirection = (position: string) =>
-  (({ top: "to top", bottom: "to bottom", left: "to left", right: "to right" } as any)[position] ||
-    "to bottom");
+  (
+    ({
+      top: "to top",
+      bottom: "to bottom",
+      left: "to left",
+      right: "to right",
+    }) as any
+  )[position] || "to bottom";
 
-const useIntersectionObserver = (ref: React.RefObject<HTMLElement | null>, shouldObserve = false) => {
+const useIntersectionObserver = (
+  ref: React.RefObject<HTMLElement | null>,
+  shouldObserve = false,
+) => {
   const [isVisible, setIsVisible] = useState(!shouldObserve);
   useEffect(() => {
     if (!shouldObserve || !ref.current) return undefined;
-    const observer = new IntersectionObserver(([entry]) => setIsVisible(!!entry?.isIntersecting), {
-      threshold: 0.1,
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(!!entry?.isIntersecting),
+      {
+        threshold: 0.1,
+      },
+    );
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, [ref, shouldObserve]);
@@ -65,19 +87,30 @@ const useIntersectionObserver = (ref: React.RefObject<HTMLElement | null>, shoul
 function GradualBlur(props: any) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    queueMicrotask(() => setHydrated(true));
+  }, []);
 
   const config = useMemo(() => {
-    const presetConfig = props.preset && PRESETS[props.preset] ? PRESETS[props.preset] : {};
+    const presetConfig =
+      props.preset && PRESETS[props.preset] ? PRESETS[props.preset] : {};
     return mergeConfigs(DEFAULT_CONFIG, presetConfig, props);
   }, [props]);
 
-  const isVisible = useIntersectionObserver(containerRef, config.animated === "scroll");
+  const isVisible = useIntersectionObserver(
+    containerRef,
+    config.animated === "scroll",
+  );
 
   const blurDivs = useMemo(() => {
     const divs: React.ReactNode[] = [];
     const increment = 100 / config.divCount;
     const currentStrength =
-      isHovered && config.hoverIntensity ? config.strength * config.hoverIntensity : config.strength;
+      isHovered && config.hoverIntensity
+        ? config.strength * config.hoverIntensity
+        : config.strength;
     const curveFunc = CURVE_FUNCTIONS[config.curve] || CURVE_FUNCTIONS.linear;
 
     for (let i = 1; i <= config.divCount; i++) {
@@ -123,7 +156,9 @@ function GradualBlur(props: any) {
       position: isPageTarget ? "fixed" : "absolute",
       pointerEvents: config.hoverIntensity ? "auto" : "none",
       opacity: isVisible ? 1 : 0,
-      transition: config.animated ? `opacity ${config.duration} ${config.easing}` : undefined,
+      transition: config.animated
+        ? `opacity ${config.duration} ${config.easing}`
+        : undefined,
       zIndex: isPageTarget ? config.zIndex + 100 : config.zIndex,
       ...config.style,
     };
@@ -146,11 +181,14 @@ function GradualBlur(props: any) {
   const { hoverIntensity, animated, onAnimationComplete, duration } = config;
 
   useEffect(() => {
-    if (!isVisible || animated !== "scroll" || !onAnimationComplete) return undefined;
+    if (!isVisible || animated !== "scroll" || !onAnimationComplete)
+      return undefined;
     const ms = parseFloat(duration) * 1000;
     const t = setTimeout(() => onAnimationComplete(), ms);
     return () => clearTimeout(t);
   }, [isVisible, animated, onAnimationComplete, duration]);
+
+  if (!hydrated) return null;
 
   return (
     <div

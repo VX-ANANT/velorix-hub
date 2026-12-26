@@ -4,13 +4,25 @@ import { useEffect, useRef, useState } from "react";
 import googlePlayIcon from "@/assets/logos/google-play.png";
 import appStoreIcon from "@/assets/logos/app-store.png";
 
-const badges: Array<{ label: string; rating: string; icon?: React.ReactNode; iconImg?: string; stars?: number; starColor?: string; href?: string; comingSoon?: boolean }> = [
+const badges: Array<{
+  label: string;
+  rating: string;
+  icon?: React.ReactNode;
+  iconImg?: string;
+  stars?: number;
+  starColor?: string;
+  href?: string;
+  comingSoon?: boolean;
+}> = [
   {
     label: "Trustpilot",
     rating: "4.5",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-        <path d="M12 1L15.09 7.26L22 8.27L17 13.14L18.18 20.02L12 16.77L5.82 20.02L7 13.14L2 8.27L8.91 7.26L12 1Z" fill="#00B67A" />
+        <path
+          d="M12 1L15.09 7.26L22 8.27L17 13.14L18.18 20.02L12 16.77L5.82 20.02L7 13.14L2 8.27L8.91 7.26L12 1Z"
+          fill="#00B67A"
+        />
       </svg>
     ),
     stars: 4.5,
@@ -33,17 +45,19 @@ const badges: Array<{ label: string; rating: string; icon?: React.ReactNode; ico
 ];
 
 const Stars = ({ count, color }: { count: number; color: string }) => (
-  <div className="flex gap-[2px]">
+  <span className="flex gap-[2px] text-[12px] leading-none" aria-hidden="true">
     {[1, 2, 3, 4, 5].map((i) => (
-      <svg key={i} width="12" height="12" viewBox="0 0 12 12" fill="none">
-        <path
-          d="M6 0.5L7.545 3.63L11 4.135L8.5 6.57L9.09 10L6 8.38L2.91 10L3.5 6.57L1 4.135L4.455 3.63L6 0.5Z"
-          fill={i <= Math.floor(count) ? color : "hsl(0 0% 25%)"}
-          opacity={i <= count ? 1 : 0.3}
-        />
-      </svg>
+      <span
+        key={i}
+        style={{
+          color: i <= Math.floor(count) ? color : "hsl(0 0% 25%)",
+          opacity: i <= count ? 1 : 0.3,
+        }}
+      >
+        ★
+      </span>
     ))}
-  </div>
+  </span>
 );
 
 const SocialProofBadges = () => {
@@ -56,15 +70,22 @@ const SocialProofBadges = () => {
 
   useEffect(() => {
     if (!widgetMounted) return;
-    if (/bot|crawler|spider|Google-InspectionTool|Lighthouse/i.test(navigator.userAgent)) return;
+    if (
+      /bot|crawler|spider|Google-InspectionTool|Lighthouse/i.test(
+        navigator.userAgent,
+      )
+    )
+      return;
     let attempts = 0;
 
     const loadTrustpilotWidget = () => {
-      const trustpilot = (window as Window & {
-        Trustpilot?: {
-          loadFromElement?: (element: Element, forceReload?: boolean) => void;
-        };
-      }).Trustpilot;
+      const trustpilot = (
+        window as Window & {
+          Trustpilot?: {
+            loadFromElement?: (element: Element, forceReload?: boolean) => void;
+          };
+        }
+      ).Trustpilot;
 
       if (trustpilot?.loadFromElement && trustpilotWidgetRef.current) {
         trustpilot.loadFromElement(trustpilotWidgetRef.current, true);
@@ -100,8 +121,14 @@ const SocialProofBadges = () => {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.07, duration: 0.4 }}
               >
-                {b.icon ? b.icon : (
-                  <img src={b.iconImg} alt={b.label} className="w-[18px] h-[18px] object-contain" />
+                {b.icon ? (
+                  b.icon
+                ) : (
+                  <img
+                    src={b.iconImg}
+                    alt={b.label}
+                    className="w-[18px] h-[18px] object-contain"
+                  />
                 )}
                 <span className="text-[13px] font-medium text-foreground/70 group-hover:text-foreground transition-colors">
                   {b.label}
@@ -113,14 +140,21 @@ const SocialProofBadges = () => {
                 ) : (
                   <>
                     <Stars count={b.stars ?? 0} color={b.starColor ?? ""} />
-                    <span className="text-[13px] font-semibold text-foreground/90">{b.rating}</span>
+                    <span className="text-[13px] font-semibold text-foreground/90">
+                      {b.rating}
+                    </span>
                   </>
                 )}
               </motion.div>
             );
 
             return b.href ? (
-              <a key={b.label} href={b.href} target="_blank" rel="noopener noreferrer">
+              <a
+                key={b.label}
+                href={b.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {inner}
               </a>
             ) : (
@@ -138,7 +172,10 @@ const SocialProofBadges = () => {
         >
           <div className="glass-strong rounded-2xl border border-border/60 px-4 py-4 text-center shadow-card">
             <p className="mb-3 text-sm text-muted-foreground">
-              Enjoying VeloRix? <span className="text-foreground">Drop a quick review on Trustpilot.</span>
+              Enjoying VeloRix?{" "}
+              <span className="text-foreground">
+                Drop a quick review on Trustpilot.
+              </span>
             </p>
             {/* Mount after hydration so Trustpilot cannot mutate the SSR tree early. */}
             {widgetMounted ? (
@@ -155,7 +192,6 @@ const SocialProofBadges = () => {
             ) : (
               <div className="h-[52px]" aria-hidden="true" />
             )}
-
           </div>
         </motion.div>
 
@@ -166,7 +202,9 @@ const SocialProofBadges = () => {
           viewport={{ once: true }}
           transition={{ delay: 0.3, duration: 0.5 }}
         >
-          Trusted by <span className="text-foreground font-semibold">4,24,000+</span> players across India
+          Trusted by{" "}
+          <span className="text-foreground font-semibold">4,24,000+</span>{" "}
+          players across India
         </motion.p>
       </div>
     </section>
