@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-hePW80VL.js";import{n as t,wn as n}from"./router-compat-4_BP_AHX.js";var r=e(n(),1),i=()=>{let{pathname:e}=t();(0,r.useEffect)(()=>{window.scrollTo(0,0)},[e])};export{i as t};
