@@ -5,3 +5,8 @@
 - [x] Host and connect the public APK with its exact version and size.
 - [x] Keep private betas and replace later releases with the first public build.
 - [x] Polish download/release presentation using 21st.dev inspiration and verify downloading.
+
+# Liquid-glass integration
+- [ ] Sanitize glass engine for SSR, crawler access and mobile performance.
+- [ ] Connect APK actions, contact email form, UID input, FAQ tiles, release tools and notifications.
+- [ ] Verify mobile/desktop, keyboard navigation, downloads and crawler-visible FAQ content.

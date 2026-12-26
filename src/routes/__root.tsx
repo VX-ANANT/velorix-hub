@@ -1,5 +1,6 @@
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useState, lazy, Suspense } from "react";
 import {
+  ClientOnly,
   createRootRouteWithContext,
   HeadContent,
   Outlet,
@@ -195,6 +196,8 @@ const websiteJsonLd = {
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
+const SiteGlassToaster = lazy(() => import("@/components/liquid-glass/SiteGlassToaster"));
+
 const pageVariants = {
   initial: { opacity: 0, y: 20 },
   enter: {
@@ -291,6 +294,7 @@ function RootComponent() {
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <ClientOnly><Suspense fallback={null}><SiteGlassToaster /></Suspense></ClientOnly>
         <RouteProgress />
         <ClickSpark
           sparkColor="hsl(350 85% 65%)"

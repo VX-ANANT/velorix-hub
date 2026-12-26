@@ -1558,3 +1558,10 @@
     transform: none !important;
   }
 }
+
+/* Liquid glass: crimson actions, legible dark fields, restrained shared toolbars. */
+.vx-glass-action { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-weight: 600; max-width: 100%; }
+.vx-glass-field, .vx-glass-tools { background: hsl(var(--secondary)); color: hsl(var(--foreground)); border: 1px solid hsl(var(--border)); }
+.vx-glass-field input { caret-color: hsl(var(--primary)); }
+.vx-glass-field input::placeholder { color: hsl(var(--muted-foreground)); }
+[data-glass-host]:focus-visible, [data-slot="select-trigger"]:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }

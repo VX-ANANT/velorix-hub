@@ -1,5 +1,5 @@
 import { Download, ArrowRight, ShieldCheck, Trophy, Zap } from "@/lib/icons";
-import { AnimatedButton } from "@/components/ui/animated-button";
+import { GlassDownloadLink } from "@/components/liquid-glass/DownloadActions";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { useNavigate } from "@/lib/router-compat";
@@ -34,10 +34,6 @@ const HeroSection = () => {
   const chipC = useTransform(scrollYProgress, [0, 1], [0, -220]);
   const beamY = useTransform(scrollYProgress, [0, 1], [0, 120]);
 
-  const handleDownload = () => {
-    playDownloadSound();
-    navigate("/download");
-  };
 
   const p = (v: unknown) => (reduce ? undefined : (v as never));
 
@@ -131,9 +127,7 @@ const HeroSection = () => {
               Skill-based cash prizes straight to UPI. Free on Android 7.0+, {publicRelease.sizeLabel}.
             </p>
             <div className="mt-6 flex flex-row items-center justify-center gap-2.5 lg:justify-start">
-              <AnimatedButton variant="hero" className="h-11 rounded-full px-5 text-sm sm:h-12 sm:px-7" onClick={handleDownload}>
-                <Download className="h-4 w-4" /> Download APK
-              </AnimatedButton>
+              <GlassDownloadLink />
               <a
                 href="#how-it-works"
                 className="group inline-flex h-11 items-center gap-1.5 rounded-full border border-border bg-background/40 px-5 text-sm font-medium text-foreground backdrop-blur transition-colors hover:border-primary/60 sm:h-12"

@@ -1,3 +1,5 @@
+// VeloRix adaptation: central performance gate; original MIT notices are retained below.
+import { allowGlassEffects } from './policy'
 // Liquid Glass engine — one shared WebGL2 context that draws every glass surface on the
 // page and copies each result into the surface's own 2D <canvas>, so a page full of
 // glass never hits the browser's WebGL context limit.
@@ -4102,6 +4104,8 @@ let engine: GlassEngine | null | undefined
 /** The shared engine (created on first use, client only). `null` = no WebGL2: use the CSS look. */
 export function getGlassEngine(): GlassEngine | null {
   if (typeof window === 'undefined') return null
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+  if (!allowGlassEffects({ touch: matchMedia('(pointer: coarse)').matches, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, saveData: !!connection?.saveData, userAgent: navigator.userAgent })) return null
   if (engine === undefined) engine = createEngine()
   return engine
 }

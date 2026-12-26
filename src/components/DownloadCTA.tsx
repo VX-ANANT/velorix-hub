@@ -1,5 +1,5 @@
 import { Download } from "@/lib/icons";
-import { AnimatedButton } from "@/components/ui/animated-button";
+import { GlassDownloadLink } from "@/components/liquid-glass/DownloadActions";
 import { motion } from "framer-motion";
 import { useNavigate } from "@/lib/router-compat";
 import { playDownloadSound } from "@/hooks/useSoundEffect";
@@ -7,11 +7,6 @@ import IPhoneMockup from "@/components/IPhoneMockup";
 import { appScreens } from "@/data/appScreens";
 
 const DownloadCTA = () => {
-  const navigate = useNavigate();
-  const handleDownload = () => {
-    playDownloadSound();
-    navigate("/download");
-  };
 
   return (
     <section id="contact" className="py-24">
@@ -32,9 +27,7 @@ const DownloadCTA = () => {
             <p className="mt-4 max-w-md text-muted-foreground md:mx-0 mx-auto">
               Grab the app, join a room, and see how you stack up. iOS is on the way.
             </p>
-            <AnimatedButton variant="hero" size="xl" className="pulse-glow mt-8 rounded-full px-8" onClick={handleDownload}>
-              <Download className="h-5 w-5" /> Download for Android
-            </AnimatedButton>
+            <div className="mt-8"><GlassDownloadLink>Download for Android</GlassDownloadLink></div>
           </div>
           <div className="relative mx-auto h-72 w-52 sm:h-80">
             <div className="absolute inset-0 rounded-full bg-primary/30 blur-[90px]" />

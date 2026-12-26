@@ -1,5 +1,5 @@
 import { Download as DownloadIcon, ShieldCheck, ArrowRight } from "@/lib/icons";
-import { AnimatedButton } from "@/components/ui/animated-button";
+import { GlassApkDownload } from "@/components/liquid-glass/DownloadActions";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackButton from "@/components/BackButton";
@@ -25,9 +25,7 @@ const DownloadPage = () => (
             <div><dt className="text-sm text-muted-foreground">APK size</dt><dd className="mt-1 text-xl font-semibold text-foreground">{publicRelease.sizeLabel}</dd></div>
             <div><dt className="text-sm text-muted-foreground">Platform</dt><dd className="mt-1 text-xl font-semibold text-foreground">Android 7.0+</dd></div>
           </dl>
-          <AnimatedButton asChild variant="hero" size="xl" className="mt-8 w-full rounded-lg sm:w-auto">
-            <a href={publicRelease.url} download={publicRelease.filename} onClick={playDownloadSound}><DownloadIcon className="h-5 w-5" /> Download APK <span className="text-sm opacity-80">· {publicRelease.sizeLabel}</span></a>
-          </AnimatedButton>
+          <GlassApkDownload />
           <p className="mt-4 text-sm text-muted-foreground">Development build — some features may still change.</p>
           <a href="/changelog" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary">Release history <ArrowRight className="h-4 w-4" /></a>
         </section>

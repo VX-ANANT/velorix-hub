@@ -1,3 +1,4 @@
+import ContactForm from "@/components/liquid-glass/ContactForm";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -19,8 +20,8 @@ const Contact = () => {
       icon: Mail,
       title: "Email",
       description: "Send us an email anytime",
-      value: "service.veloxyra@gmail.com",
-      href: "mailto:service.veloxyra@gmail.com"
+      value: "service.velorix@gmail.com",
+      href: "mailto:service.velorix@gmail.com"
     },
     {
       icon: Instagram,
@@ -131,6 +132,8 @@ const Contact = () => {
               </div>
             </motion.a>
           </motion.div>
+
+          <ContactForm />
 
           <motion.div 
             className="mt-12 p-8 glass-card border-primary/20"

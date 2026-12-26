@@ -1,3 +1,7 @@
+import { Field } from "@ui-sdk/react/field";
+import { GlassInput, GlassInputError } from "@/components/liquid-glass/glass-input";
+import { GlassButtonGroup, GlassButtonGroupItem } from "@/components/liquid-glass/glass-button-group";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import ProfileCard from "@/components/reactbits/ProfileCard";
@@ -75,15 +79,19 @@ export default function PlayerCardSection() {
           <form onSubmit={submit} className="mt-8 space-y-4">
             <label htmlFor="ff-uid" className="text-sm font-medium text-foreground">Free Fire UID</label>
             <div className="flex gap-2">
-              <input
+              <Field invalid={!!result && !result.ok} className="min-w-0 flex-1">
+              <GlassInput
+                size="lg" material="tinted" clearLabel="Clear UID"
                 id="ff-uid"
                 inputMode="numeric"
                 maxLength={12}
                 value={uid}
-                onChange={(e) => setUid(e.target.value.replace(/\D/g, ""))}
+                onValueChange={(value) => { setUid(value.replace(/\D/g, "")); setResult(null); }}
                 placeholder="e.g. 1234567890"
-                className="h-12 min-w-0 flex-1 rounded-xl border border-border bg-card px-4 text-foreground outline-none focus:border-primary"
+                className="vx-glass-field w-full"
               />
+              <GlassInputError hideAfter={0} match={true}>{result && !result.ok ? result.error : "Check your UID."}</GlassInputError>
+              </Field>
               <button
                 type="submit"
                 disabled={loading || (askName && !name.trim())}
@@ -96,24 +104,29 @@ export default function PlayerCardSection() {
             {askName && (
               <div className="space-y-2">
                 <label htmlFor="ff-name" className="text-sm font-medium text-foreground">In-game name</label>
-                <input
+                <GlassInput
+                  size="lg" material="tinted" clearLabel="Clear in-game name"
                   id="ff-name"
                   maxLength={40}
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onValueChange={setName}
                   placeholder="Your IGN"
-                  className="h-12 w-full rounded-xl border border-border bg-card px-4 text-foreground outline-none focus:border-primary"
+                  className="vx-glass-field w-full"
                 />
               </div>
             )}
 
-            {result && !result.ok && <p role="alert" className="text-sm text-muted-foreground">{result.error}</p>}
+
             {found && (
               <p className="text-sm text-muted-foreground">
                 Squad pick: <span className="text-foreground">{gender === "female" ? "Kelly & Moco" : "Hayato"}</span>, read from your tag.
               </p>
             )}
           </form>
+          {found && <GlassButtonGroup aria-label="Player card tools" size="lg" material="tinted" className="vx-glass-tools mt-6" tempo="quick">
+            <GlassButtonGroupItem onClick={async () => { try { await navigator.clipboard.writeText(found.uid); toast.success("UID copied"); } catch { toast.error("Couldn't copy UID"); } }}>Copy UID</GlassButtonGroupItem>
+            <GlassButtonGroupItem onClick={async () => { try { await navigator.clipboard.writeText(`${found.nickname} · UID ${found.uid}`); toast.success("Player details copied", { description: "Paste them into your squad chat." }); } catch { toast.error("Couldn't copy player details"); } }}>Copy player details</GlassButtonGroupItem>
+          </GlassButtonGroup>}
         </div>
 
         <div className="flex justify-center">
