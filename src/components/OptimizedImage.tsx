@@ -50,9 +50,10 @@ const OptimizedImage = ({
       height={height}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
+      {...(priority ? { fetchPriority: "high" as const } : {})}
       onLoad={() => setIsLoaded(true)}
       className={`${className} transition-opacity duration-300 ${
-        isLoaded ? "opacity-100" : "opacity-0"
+        priority || isLoaded ? "opacity-100" : "opacity-0"
       }`}
     />
   );

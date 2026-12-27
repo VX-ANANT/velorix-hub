@@ -190,5 +190,21 @@ describe("SEO, GEO, AEO & Free Fire keyword coverage", () => {
     );
     expect(read("src/routes/vx-control.tsx")).toContain("noindex, nofollow");
     expect(read("src/routes/crew.tsx")).toContain("noindex, nofollow");
+
+    const googlebotGroup = robots.split(/\n\n/).find((g) => g.includes("User-agent: Googlebot"));
+    expect(googlebotGroup).toContain("User-agent: OAI-SearchBot");
+    expect(googlebotGroup).toContain("Disallow: /vx-control");
+    expect(googlebotGroup).toContain("Disallow: /crew");
+    expect(googlebotGroup).toContain("Disallow: /error/");
+
+    const vercel = JSON.parse(read("vercel.json"));
+    const rootHeaders = vercel.headers.find((h: { source: string }) => h.source === "/(.*)").headers;
+    const keys = rootHeaders.map((h: { key: string }) => h.key);
+    expect(keys).toContain("Strict-Transport-Security");
+    expect(keys).toContain("X-Content-Type-Options");
+    expect(keys).toContain("Referrer-Policy");
+    expect(keys).toContain("Permissions-Policy");
+    const assetRule = vercel.headers.find((h: { source: string }) => h.source === "/assets/(.*)");
+    expect(assetRule.headers[0].value).toContain("immutable");
   });
 });
