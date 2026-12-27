@@ -4101,11 +4101,11 @@ function createEngine(): GlassEngine | null {
 
 let engine: GlassEngine | null | undefined
 
-/** The shared engine (created on first use, client only). `null` = no WebGL2: use the CSS look. */
-export function getGlassEngine(): GlassEngine | null {
+/** The shared engine (created on first use, client only). Touch is opt-in only for a user-triggered page sweep. */
+export function getGlassEngine({ allowTouch = false }: { allowTouch?: boolean } = {}): GlassEngine | null {
   if (typeof window === 'undefined') return null
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-  if (!allowGlassEffects({ touch: matchMedia('(pointer: coarse)').matches, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, saveData: !!connection?.saveData, userAgent: navigator.userAgent })) return null
+  if (!allowGlassEffects({ touch: matchMedia('(pointer: coarse)').matches, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, saveData: !!connection?.saveData, userAgent: navigator.userAgent, allowTouch })) return null
   if (engine === undefined) engine = createEngine()
   return engine
 }

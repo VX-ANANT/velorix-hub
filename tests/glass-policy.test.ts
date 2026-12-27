@@ -3,6 +3,8 @@ import { allowGlassEffects, supportEmailUrl } from "../src/components/liquid-gla
 const desktop = { touch: false, reducedMotion: false, saveData: false, userAgent: "Mozilla/5.0 Chrome" };
 describe("glass performance fallbacks", () => {
   it("keeps touch devices on CSS", () => expect(allowGlassEffects({ ...desktop, touch: true })).toBe(false));
+  it("allows an explicitly requested touch page sweep", () => expect(allowGlassEffects({ ...desktop, touch: true, allowTouch: true })).toBe(true));
+  it("still blocks touch sweeps when reduced motion is enabled", () => expect(allowGlassEffects({ ...desktop, touch: true, allowTouch: true, reducedMotion: true })).toBe(false));
   it("honours reduced motion", () => expect(allowGlassEffects({ ...desktop, reducedMotion: true })).toBe(false));
   it("honours data saver", () => expect(allowGlassEffects({ ...desktop, saveData: true })).toBe(false));
   it("skips crawler WebGL", () => expect(allowGlassEffects({ ...desktop, userAgent: "Google-InspectionTool" })).toBe(false));

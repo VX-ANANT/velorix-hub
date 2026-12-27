@@ -1167,7 +1167,9 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
   // A slide may have the page leaning already: that lean is this sweep's from here on.
   const taken = pulled
   pulled = null
-  const engine = canSweep() && !playing ? getGlassEngine() : null
+  // This intentional, user-triggered page change is the one glass effect allowed on touch.
+  // Idle warming and other shared-glass effects remain gated for mobile performance.
+  const engine = canSweep() && !playing ? getGlassEngine({ allowTouch: true }) : null
   // The wave, where it can be drawn (WebGL2); the band where it cannot.
   const w = engine && S.look === 'wave' ? waveOf() : null
   if (engine && w) return turnBehindWave({ point, keep, under, span, above, work, change, S, from, colors: given?.length ? given : null, taken, engine, w })
