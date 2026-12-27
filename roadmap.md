@@ -7,6 +7,6 @@
 - [x] Polish download/release presentation using 21st.dev inspiration and verify downloading.
 
 # Liquid-glass integration
-- [ ] Sanitize glass engine for SSR, crawler access and mobile performance.
-- [ ] Connect APK actions, contact email form, UID input, FAQ tiles, release tools and notifications.
-- [ ] Verify mobile/desktop, keyboard navigation, downloads and crawler-visible FAQ content.
+- [x] Sanitize glass engine for SSR, crawler access and mobile performance.
+- [x] Connect APK actions, contact email form, UID input, FAQ tiles, release tools and notifications.
+- [x] Verify mobile/desktop, keyboard navigation, downloads and crawler-visible FAQ content.

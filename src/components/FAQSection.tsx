@@ -48,7 +48,7 @@ const FAQSection = () => {
               keepMounted
               hiddenUntilFound
               onValueChange={handleToggle}
-              className="w-full text-foreground"
+              className="dark w-full text-foreground"
             >
               {faqs.map((faq, index) => (
                 <GlassAccordionItem

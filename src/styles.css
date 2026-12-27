@@ -1843,3 +1843,6 @@
   pointer-events: none;
 }
 
+
+/* The select list is portalled outside its dark form; keep its CSS fallback themed too. */
+[data-glass-popup][data-glass-off] { background: hsl(var(--card) / .94) !important; color: hsl(var(--foreground)); border-color: hsl(var(--border)) !important; }

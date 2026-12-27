@@ -67,7 +67,7 @@ export default function PlayerCardSection() {
   };
 
   return (
-    <section id="player-card" className="relative pt-12 pb-20 md:py-28">
+    <section id="player-card" className="dark relative pt-12 pb-20 md:py-28">
       <div className="container mx-auto grid items-center gap-12 px-4 md:grid-cols-2">
         <div>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-primary">Player card</p>
@@ -90,7 +90,7 @@ export default function PlayerCardSection() {
                 placeholder="e.g. 1234567890"
                 className="vx-glass-field w-full"
               />
-              <GlassInputError hideAfter={0} match={true}>{result && !result.ok ? result.error : "Check your UID."}</GlassInputError>
+              {result && !result.ok && <GlassInputError hideAfter={0} match={true}>{result.error}</GlassInputError>}
               </Field>
               <button
                 type="submit"
