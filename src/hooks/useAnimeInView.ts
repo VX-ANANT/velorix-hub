@@ -32,7 +32,13 @@ export const useAnimeInView = <T extends HTMLElement>({
       const items = Array.from(root.querySelectorAll<HTMLElement>(selector));
       if (items.length === 0) return;
 
-      const { animate, stagger } = await import("animejs");
+      let animate: typeof import("animejs")["animate"];
+      let stagger: typeof import("animejs")["stagger"];
+      try {
+        ({ animate, stagger } = await import("animejs"));
+      } catch {
+        return;
+      }
       if (cancelled) return;
 
       animation = animate(items, {
