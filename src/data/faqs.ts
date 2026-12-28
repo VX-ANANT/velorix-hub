@@ -40,4 +40,24 @@ export const faqs = [
     answer:
       "Yes. You can create a custom tournament, set your own rules and prize pool, and invite friends or open it to everyone.",
   },
+  {
+    question: "Is VeloRix legal and safe in India?",
+    answer:
+      "VeloRix runs skill-based esports competitions only, not gambling or games of chance. Paid-entry tournaments are restricted to players aged 18+ where permitted by Indian law, personal data follows the DPDP Act 2023, and our Grievance Officer responds within 24 hours at service.veloxyra@gmail.com.",
+  },
+  {
+    question: "How does VeloRix anti-cheat verification work?",
+    answer:
+      "Every match combines server-side room ID validation, emulator bans, statistical anomaly checks, and manual scoreboard screenshot review before results lock. Players can raise evidence-based disputes inside the review window, and confirmed cheaters are disqualified and banned.",
+  },
+  {
+    question: "Free Fire tournament kaise khele on VeloRix?",
+    answer:
+      "VeloRix app download karke apna Free Fire ya BGMI UID add karein, daily free-entry ya paid custom room choose karein aur slot register karein. Match start hone se pehle room ID aur password app mein notification ke saath mil jata hai, aur verified winnings UPI mein aate hain.",
+  },
+  {
+    question: "What tournament modes are available for Free Fire, Free Fire India, and BGMI?",
+    answer:
+      "VeloRix hosts daily Battle Royale custom rooms (Solo, Duo, Squad), Clash Squad 4v4 knockouts, Lone Wolf 1v1 matches, and structured daily scrims for Garena Free Fire, Free Fire MAX, Free Fire India, BGMI, and Call of Duty Mobile.",
+  },
 ];

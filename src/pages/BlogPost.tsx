@@ -3,7 +3,7 @@ import { Link, useParams } from "@/lib/router-compat";
 import { ArrowLeft, ArrowUpRight, Calendar, Clock, Users } from "@/lib/icons";
 import useScrollToTop from "@/hooks/useScrollToTop";
 import useSeo from "@/hooks/useSeo";
-import { ROUTE_KEYWORDS, SITE_OG_IMAGE, SITE_URL } from "@/lib/seo";
+import { ROUTE_KEYWORDS, SITE_OG_IMAGE, SITE_URL, buildEntityAboutList } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NotFound from "@/pages/NotFound";
@@ -112,12 +112,13 @@ const BlogPost = () => {
                 "mobile esports India",
                 post.tag.toLowerCase(),
               ],
+              about: buildEntityAboutList(["freeFire", "bgmi", "esports"]),
               author: { "@type": "Organization", name: post.author, url: `${SITE_URL}/about` },
               publisher: { "@id": `${SITE_URL}/#organization` },
               mainEntityOfPage: `https://velorix-esports.tech/blog/${post.slug}`,
               speakable: {
                 "@type": "SpeakableSpecification",
-                cssSelector: ["h1", "article p"],
+                cssSelector: ["h1", "[data-summary]", "article p"],
               },
             },
             {
@@ -177,6 +178,17 @@ const BlogPost = () => {
             </span>
           </div>
         </motion.header>
+
+        <aside
+          data-summary
+          aria-label="Quick summary"
+          className="mb-8 rounded-xl border border-primary/20 bg-card/60 p-5"
+        >
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
+            Quick summary
+          </p>
+          <p className="text-sm leading-relaxed text-foreground/90">{post.excerpt}</p>
+        </aside>
 
         <motion.article
           initial={{ opacity: 0 }}

@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "@/lib/router-compat";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AppGallerySection from "@/components/AppGallerySection";
@@ -16,9 +18,68 @@ import Reveal from "@/components/Reveal";
 import PlayerVoices from "@/components/PlayerVoices";
 import FrameParallax from "@/components/FrameParallax";
 import PlayerCardSection from "@/components/PlayerCardSection";
+import {
+  NAV_SCROLL_OFFSET,
+  computeSectionScrollTop,
+  extractSectionId,
+  resolveScrollBehavior,
+} from "@/lib/navigation";
 
 const Index = () => {
   useExternalLinkSound();
+  const location = useLocation();
+
+  useEffect(() => {
+    const sectionId = extractSectionId(location.hash);
+    if (!sectionId) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (sectionId === "home") {
+      const timer = window.setTimeout(() => {
+        window.scrollTo({
+          top: 0,
+          behavior: resolveScrollBehavior(window.scrollY, prefersReducedMotion),
+        });
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
+
+    let cancelled = false;
+    let attempts = 0;
+    let timerId: number | null = null;
+
+    const tryScroll = () => {
+      if (cancelled) return;
+      const target = document.getElementById(sectionId);
+      if (target) {
+        const top = computeSectionScrollTop(
+          target.getBoundingClientRect().top,
+          window.scrollY,
+          NAV_SCROLL_OFFSET,
+        );
+        window.scrollTo({
+          top,
+          behavior: resolveScrollBehavior(top - window.scrollY, prefersReducedMotion),
+        });
+        return;
+      }
+      if (attempts < 12) {
+        attempts += 1;
+        timerId = window.setTimeout(tryScroll, 60);
+      }
+    };
+
+    // Wait briefly so AnimatePresence route enter and scrollRestoration settle first.
+    timerId = window.setTimeout(tryScroll, 120);
+
+    return () => {
+      cancelled = true;
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
+  }, [location.hash]);
 
   return (
     <div className="min-h-screen bg-background overflow-x-clip relative">

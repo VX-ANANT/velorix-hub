@@ -7,6 +7,8 @@ import {
   SITE_OG_IMAGE,
   SITE_URL,
   buildBreadcrumbJsonLd,
+  buildEntityAboutList,
+  buildRouteSeoLinks,
   buildRouteSeoMeta,
 } from "@/lib/seo";
 
@@ -34,6 +36,13 @@ export const Route = createFileRoute("/blog/$slug")({
       ROUTE_KEYWORDS.blog,
     ].join(", ");
 
+    const wordCount = post.body
+      .map((b) => ("text" in b ? b.text : b.items.join(" ")))
+      .join(" ")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+
     const articleJsonLd = {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -43,10 +52,12 @@ export const Route = createFileRoute("/blog/$slug")({
       articleSection: post.tag,
       datePublished: post.isoDate,
       dateModified: post.isoDate,
+      wordCount,
       inLanguage: SITE_LANGUAGE,
       keywords,
       image: SITE_OG_IMAGE,
       mainEntityOfPage: url,
+      about: buildEntityAboutList(["freeFire", "bgmi", "esports"]),
       author: {
         "@type": "Organization",
         name: post.author,
@@ -55,7 +66,7 @@ export const Route = createFileRoute("/blog/$slug")({
       publisher: { "@id": `${SITE_URL}/#organization` },
       speakable: {
         "@type": "SpeakableSpecification",
-        cssSelector: ["h1", "article p"],
+        cssSelector: ["h1", "[data-summary]", "article p"],
       },
     };
 
@@ -79,7 +90,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "article:author", content: post.author },
         { property: "article:section", content: post.tag },
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: buildRouteSeoLinks(path),
       scripts: [
         { type: "application/ld+json", children: JSON.stringify(articleJsonLd) },
         { type: "application/ld+json", children: JSON.stringify(breadcrumbJsonLd) },

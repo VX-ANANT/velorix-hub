@@ -3,15 +3,19 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   ALL_SEO_KEYWORDS,
+  CORE_ENTITIES,
   ORGANIZATION_KNOWS_ABOUT,
   ROUTE_KEYWORDS,
   SITE_KEYWORDS_META,
   SITE_OG_IMAGE,
   buildBreadcrumbJsonLd,
+  buildEntityAboutList,
   buildHowToJsonLd,
+  buildRouteSeoLinks,
   buildRouteSeoMeta,
   buildSpeakableWebPageJsonLd,
 } from "../src/lib/seo";
+import { faqs } from "../src/data/faqs";
 import { buildTournamentEventsJsonLd } from "../src/lib/tournamentEvents";
 import { MCP_WELL_KNOWN_MANIFEST } from "../src/lib/mcp/manifest";
 
@@ -206,5 +210,34 @@ describe("SEO, GEO, AEO & Free Fire keyword coverage", () => {
     expect(keys).toContain("Permissions-Policy");
     const assetRule = vercel.headers.find((h: { source: string }) => h.source === "/assets/(.*)");
     expect(assetRule.headers[0].value).toContain("immutable");
+
+    const rootSource = read("src/routes/__root.tsx");
+    expect(rootSource).toContain("hasOfferCatalog");
+    expect(rootSource).toContain("correctionsPolicy");
+    expect(rootSource).toContain("actionableFeedbackPolicy");
+    expect(rootSource).not.toContain('hrefLang: "en-IN", href: `${SITE_URL}/`');
+
+    expect(read("public/llms.txt")).toContain("## Direct answers (chunked facts for RAG and citations)");
+  });
+
+  it("builds per-route canonical/hreflang links and Knowledge Graph entity nodes", () => {
+    const blogLinks = buildRouteSeoLinks("/blog");
+    expect(blogLinks).toEqual([
+      { rel: "canonical", href: "https://velorix-esports.tech/blog" },
+      { rel: "alternate", hrefLang: "en-IN", href: "https://velorix-esports.tech/blog" },
+      { rel: "alternate", hrefLang: "en", href: "https://velorix-esports.tech/blog" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://velorix-esports.tech/blog" },
+    ]);
+
+    const entities = buildEntityAboutList(["freeFire", "bgmi", "esports", "upi"]);
+    expect(entities).toHaveLength(4);
+    expect(entities[0]).toEqual(CORE_ENTITIES.freeFire);
+    expect(entities.every((e) => e.sameAs.startsWith("https://en.wikipedia.org/wiki/"))).toBe(true);
+
+    expect(faqs.length).toBeGreaterThanOrEqual(12);
+    const faqText = faqs.map((f) => `${f.question} ${f.answer}`.toLowerCase()).join(" ");
+    expect(faqText).toContain("dpdp act 2023");
+    expect(faqText).toContain("anti-cheat");
+    expect(faqText).toContain("kaise khele");
   });
 });

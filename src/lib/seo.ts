@@ -524,3 +524,60 @@ export function buildHowToJsonLd({
     })),
   };
 }
+
+/**
+ * Canonical Knowledge Graph entities used in JSON-LD `about` / `mentions`
+ * arrays so search engines and LLMs accurately resolve topics (Entity SEO & LLMO).
+ */
+export const CORE_ENTITIES = {
+  freeFire: {
+    "@type": "Thing",
+    name: "Garena Free Fire",
+    alternateName: ["Free Fire", "Free Fire India", "Free Fire MAX"],
+    sameAs: "https://en.wikipedia.org/wiki/Free_Fire_(video_game)",
+  },
+  bgmi: {
+    "@type": "Thing",
+    name: "Battlegrounds Mobile India",
+    alternateName: ["BGMI"],
+    sameAs: "https://en.wikipedia.org/wiki/Battlegrounds_Mobile_India",
+  },
+  esports: {
+    "@type": "Thing",
+    name: "Esports",
+    alternateName: ["Mobile esports India", "Competitive gaming"],
+    sameAs: "https://en.wikipedia.org/wiki/Esports",
+  },
+  upi: {
+    "@type": "Thing",
+    name: "Unified Payments Interface",
+    alternateName: ["UPI"],
+    sameAs: "https://en.wikipedia.org/wiki/Unified_Payments_Interface",
+  },
+  codm: {
+    "@type": "Thing",
+    name: "Call of Duty: Mobile",
+    alternateName: ["CODM", "Call of Duty Mobile"],
+    sameAs: "https://en.wikipedia.org/wiki/Call_of_Duty:_Mobile",
+  },
+} as const;
+
+export function buildEntityAboutList(keys?: Array<keyof typeof CORE_ENTITIES>) {
+  const selected = keys ?? ["freeFire", "bgmi", "esports", "upi"];
+  return selected.map((key) => CORE_ENTITIES[key]);
+}
+
+/**
+ * Per-route canonical and hreflang links so every inner page points to itself
+ * instead of inheriting homepage-only hreflang tags.
+ */
+export function buildRouteSeoLinks(path: string) {
+  const url = buildCanonicalUrl(path);
+  return [
+    { rel: "canonical", href: url },
+    { rel: "alternate", hrefLang: "en-IN", href: url },
+    { rel: "alternate", hrefLang: "en", href: url },
+    { rel: "alternate", hrefLang: "x-default", href: url },
+  ];
+}
+

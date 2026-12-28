@@ -5,6 +5,7 @@ import {
   SITE_LANGUAGE,
   SITE_URL,
   buildBreadcrumbJsonLd,
+  buildRouteSeoLinks,
   buildRouteSeoMeta,
 } from "@/lib/seo";
 
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/contact")({
       path: "/contact",
       keywords: ROUTE_KEYWORDS.contact,
     }),
-    links: [{ rel: "canonical", href: `${SITE_URL}/contact` }],
+    links: buildRouteSeoLinks("/contact"),
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(contactPageJsonLd) },
       {

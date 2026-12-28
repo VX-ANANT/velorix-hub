@@ -6,6 +6,8 @@ import {
   SITE_LANGUAGE,
   SITE_URL,
   buildBreadcrumbJsonLd,
+  buildEntityAboutList,
+  buildRouteSeoLinks,
   buildRouteSeoMeta,
 } from "@/lib/seo";
 
@@ -21,11 +23,24 @@ const blogJsonLd = {
   url: `${SITE_URL}/blog`,
   inLanguage: SITE_LANGUAGE,
   publisher: { "@id": `${SITE_URL}/#organization` },
+  about: buildEntityAboutList(["freeFire", "bgmi", "esports"]),
   blogPost: blogPosts.map((p) => ({
     "@type": "BlogPosting",
     headline: p.title,
     description: p.excerpt,
     datePublished: p.isoDate,
+    url: `${SITE_URL}/blog/${p.slug}`,
+  })),
+};
+
+const blogItemListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "VeloRix Free Fire & BGMI Esports Guides",
+  itemListElement: blogPosts.map((p, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    name: p.title,
     url: `${SITE_URL}/blog/${p.slug}`,
   })),
 };
@@ -43,9 +58,10 @@ export const Route = createFileRoute("/blog/")({
       path: "/blog",
       keywords: ROUTE_KEYWORDS.blog,
     }),
-    links: [{ rel: "canonical", href: `${SITE_URL}/blog` }],
+    links: buildRouteSeoLinks("/blog"),
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(blogJsonLd) },
+      { type: "application/ld+json", children: JSON.stringify(blogItemListJsonLd) },
       { type: "application/ld+json", children: JSON.stringify(breadcrumbJsonLd) },
     ],
   }),

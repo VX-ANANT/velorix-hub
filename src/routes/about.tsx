@@ -5,6 +5,8 @@ import {
   SITE_LANGUAGE,
   SITE_URL,
   buildBreadcrumbJsonLd,
+  buildEntityAboutList,
+  buildRouteSeoLinks,
   buildRouteSeoMeta,
 } from "@/lib/seo";
 
@@ -21,6 +23,7 @@ const aboutPageJsonLd = {
   inLanguage: SITE_LANGUAGE,
   isPartOf: { "@id": `${SITE_URL}/#website` },
   mainEntity: { "@id": `${SITE_URL}/#organization` },
+  about: buildEntityAboutList(["freeFire", "bgmi", "codm", "esports", "upi"]),
 };
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -36,7 +39,7 @@ export const Route = createFileRoute("/about")({
       path: "/about",
       keywords: ROUTE_KEYWORDS.about,
     }),
-    links: [{ rel: "canonical", href: `${SITE_URL}/about` }],
+    links: buildRouteSeoLinks("/about"),
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(aboutPageJsonLd) },
       { type: "application/ld+json", children: JSON.stringify(breadcrumbJsonLd) },

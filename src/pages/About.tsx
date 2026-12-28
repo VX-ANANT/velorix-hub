@@ -147,6 +147,18 @@ const About = () => {
             and never treat tournament entry as a source of income. If gaming is affecting your sleep, studies, work or
             finances, step away and talk to someone you trust.
           </p>
+          <p className="text-[14px] leading-[1.8] text-muted-foreground">
+            <strong className="font-semibold text-foreground">Accountability &amp; Grievance Officer:</strong>{" "}
+            Anant Singh (VeloRix Tournaments) handles tournament disputes, payout questions, and DPDP Act 2023 data
+            requests at{" "}
+            <a
+              href="mailto:service.veloxyra@gmail.com"
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              service.veloxyra@gmail.com
+            </a>{" "}
+            — acknowledged within 24 hours and resolved within 15 days.
+          </p>
         </section>
 
         <section className="mt-12 rounded-xl border border-border bg-card p-6">

@@ -18,8 +18,11 @@ const DownloadCTA = () => {
             <div className="vx-panel grid w-full items-center gap-10 p-8 sm:p-12 md:grid-cols-[1.2fr_1fr]">
               <div className="vx-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
               <div className="relative text-center md:text-left">
-                <span className="vx-eyebrow"><span className="vx-dot" /> Free · Android 7.0+</span>
-                <h2 className="mt-5 font-display text-4xl leading-tight text-foreground sm:text-6xl">
+                <p className="inline-flex items-center gap-3 text-[13px] font-medium tracking-[0.02em] text-muted-foreground">
+                  <span aria-hidden="true" className="h-px w-7 bg-primary/80" />
+                  <span>Free on Android 7.0+</span>
+                </p>
+                <h2 className="mt-4 font-display text-4xl leading-tight text-foreground sm:text-6xl">
                   Your next lobby <span className="text-gradient text-glow">starts tonight.</span>
                 </h2>
                 <p className="mt-4 max-w-md text-muted-foreground md:mx-0 mx-auto">

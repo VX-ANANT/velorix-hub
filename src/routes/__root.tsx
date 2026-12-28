@@ -147,10 +147,37 @@ const organizationJsonLd = {
   email: "service.veloxyra@gmail.com",
   publishingPrinciples: `${SITE_URL}/terms`,
   ethicsPolicy: `${SITE_URL}/privacy`,
+  correctionsPolicy: `${SITE_URL}/changelog`,
+  actionableFeedbackPolicy: `${SITE_URL}/contact`,
   disambiguatingDescription:
     "Skill-based esports tournament platform operating in India, not gambling or betting. Players must be 18+. Personal data is handled under India's Digital Personal Data Protection (DPDP) Act, 2023.",
   foundingDate: "2026",
   areaServed: { "@type": "Country", name: "India" },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "VeloRix Daily Mobile Esports Tournaments",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Free-Entry Daily Custom Room Scrims",
+          description: "Zero-entry-fee daily practice rooms for Free Fire, Free Fire MAX, and BGMI squads.",
+        },
+        price: "0",
+        priceCurrency: "INR",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Skill-Based Cash Prize Tournaments",
+          description: "Structured Solo, Duo, Squad Battle Royale and Clash Squad 4v4 competitions for 18+ players with UPI payouts.",
+        },
+        priceCurrency: "INR",
+      },
+    ],
+  },
   sameAs: [
     "https://www.instagram.com/velorix_tournaments",
     "https://x.com/Anant__sgh",
@@ -437,9 +464,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "/apple-touch-icon.png",
       },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "alternate", hrefLang: "en-IN", href: `${SITE_URL}/` },
-      { rel: "alternate", hrefLang: "en", href: `${SITE_URL}/` },
-      { rel: "alternate", hrefLang: "x-default", href: `${SITE_URL}/` },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",

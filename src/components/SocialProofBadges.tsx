@@ -181,12 +181,13 @@ const SocialProofBadges = () => {
             {widgetMounted ? (
               <div
                 ref={trustpilotWidgetRef}
-                className="trustpilot-widget"
+                className="trustpilot-widget [&_iframe]:invert [&_iframe]:hue-rotate-180"
                 data-locale="en-US"
                 data-template-id="56278e9abfbbba0bdcd568bc"
                 data-businessunit-id="69ab097b6d848fc9d60bf128"
                 data-style-height="52px"
                 data-style-width="100%"
+                data-theme="dark"
                 data-token="a7c54dba-c0d0-4d6f-8444-56d348f63941"
               />
             ) : (

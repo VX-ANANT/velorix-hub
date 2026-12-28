@@ -36,7 +36,7 @@ const HeroSection = () => {
   const p = (v: unknown) => (reduce ? undefined : (v as never));
 
   return (
-    <section ref={ref} id="home" className="relative z-10 overflow-hidden pt-24 pb-12 sm:pt-32">
+    <section ref={ref} id="home" className="relative z-10 overflow-hidden scroll-mt-24 pt-24 pb-12 sm:pt-32">
       <div className="absolute inset-0 bg-background" />
       <div className="absolute inset-0 opacity-50 pointer-events-none" aria-hidden="true">
         <Aurora colorStops={["#ff1288", "#de4a63", "#e92042"]} blend={1} amplitude={1} speed={1.5} />

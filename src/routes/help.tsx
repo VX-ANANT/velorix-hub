@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import HelpCenter from "@/pages/HelpCenter";
 import {
   ROUTE_KEYWORDS,
-  SITE_URL,
   buildBreadcrumbJsonLd,
+  buildRouteSeoLinks,
   buildRouteSeoMeta,
   buildSpeakableWebPageJsonLd,
 } from "@/lib/seo";
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/help")({
       path: "/help",
       keywords: ROUTE_KEYWORDS.help,
     }),
-    links: [{ rel: "canonical", href: `${SITE_URL}/help` }],
+    links: buildRouteSeoLinks("/help"),
     scripts: [
       {
         type: "application/ld+json",

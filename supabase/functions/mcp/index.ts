@@ -2,6 +2,9 @@
 // To take ownership, delete this banner line; the plugin then leaves the file alone.
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
+// <define:import.meta.env>
+var define_import_meta_env_default = { MODE: "production", BASE_URL: "/", DEV: false, PROD: true, SSR: false, VITE_SUPABASE_PROJECT_ID: "pvzoeafqfkwfgiiflaol" };
+
 // src/lib/mcp/index.ts
 import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.27.1";
 
@@ -9,8 +12,8 @@ import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.27.1";
 import { createClient } from "npm:@supabase/supabase-js@^2.105.3";
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.27.1";
 var env = globalThis.process?.env ?? {};
-var SUPABASE_URL = env.SUPABASE_URL ?? "https://pvzoeafqfkwfgiiflaol.supabase.co";
-var SUPABASE_PUBLISHABLE_KEY = env.SUPABASE_PUBLISHABLE_KEY ?? "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2em9lYWZxZmt3ZmdpaWZsYW9sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE5MzMxMzYsImV4cCI6MjA4NzUwOTEzNn0.fE4wau0tHvOlkiJw3qiLqz-TVAnVccrKLCS_3zZ5jGQ";
+var SUPABASE_URL = env.SUPABASE_URL ?? define_import_meta_env_default.VITE_SUPABASE_URL;
+var SUPABASE_PUBLISHABLE_KEY = env.SUPABASE_PUBLISHABLE_KEY ?? define_import_meta_env_default.VITE_SUPABASE_PUBLISHABLE_KEY;
 var supabase = () => createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: { persistSession: false, autoRefreshToken: false }
 });

@@ -5,8 +5,9 @@ import { faqs } from "@/data/faqs";
 import {
   ROUTE_KEYWORDS,
   SITE_LANGUAGE,
-  SITE_URL,
+  buildEntityAboutList,
   buildHowToJsonLd,
+  buildRouteSeoLinks,
   buildRouteSeoMeta,
   buildSpeakableWebPageJsonLd,
 } from "@/lib/seo";
@@ -15,13 +16,7 @@ const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   inLanguage: SITE_LANGUAGE,
-  about: [
-    "Free Fire tournaments",
-    "Free Fire India tournaments",
-    "Free Fire esports",
-    "Free Fire India esports",
-    "BGMI tournaments",
-  ],
+  about: buildEntityAboutList(["freeFire", "bgmi", "esports", "upi"]),
   mainEntity: faqs.map((f) => ({
     "@type": "Question",
     name: f.question,
@@ -76,7 +71,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       keywords: ROUTE_KEYWORDS.home,
     }),
-    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    links: buildRouteSeoLinks("/"),
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(faqJsonLd) },
       { type: "application/ld+json", children: JSON.stringify(webPageJsonLd) },

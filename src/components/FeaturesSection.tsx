@@ -13,7 +13,7 @@ const reveal = {
 
 /** Bento grid layout, inspired by 21st.dev bento feature components. */
 const FeaturesSection = () => (
-  <section id="features" className="relative py-24">
+  <section id="features" className="relative scroll-mt-24 py-24">
     <div className="container mx-auto px-4">
       <div className="mx-auto mb-14 max-w-3xl text-center">
         <span className="vx-eyebrow"><span className="vx-dot" /> Why VeloRix</span>

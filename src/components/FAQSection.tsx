@@ -21,7 +21,7 @@ const FAQSection = () => {
   };
 
   return (
-    <section id="faq" className="relative bg-secondary py-24 md:py-32">
+    <section id="faq" className="relative scroll-mt-24 bg-secondary py-24 md:py-32">
       <div className="container mx-auto px-4">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">

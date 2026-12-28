@@ -32,7 +32,7 @@ const HowItWorksSection = () => {
   const reduce = useReducedMotion();
 
   return (
-    <section id="how-it-works" className="relative overflow-hidden bg-background py-24 md:py-32">
+    <section id="how-it-works" className="relative overflow-hidden scroll-mt-24 bg-background py-24 md:py-32">
       <div className="container mx-auto px-4">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">

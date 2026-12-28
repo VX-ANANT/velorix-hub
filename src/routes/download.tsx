@@ -7,6 +7,8 @@ import {
   SITE_OG_IMAGE,
   SITE_URL,
   buildBreadcrumbJsonLd,
+  buildEntityAboutList,
+  buildRouteSeoLinks,
   buildRouteSeoMeta,
 } from "@/lib/seo";
 
@@ -32,6 +34,7 @@ const softwareJsonLd = {
     priceCurrency: "INR",
     availability: "https://schema.org/InStock",
   },
+  about: buildEntityAboutList(["freeFire", "bgmi", "esports", "upi"]),
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
@@ -85,7 +88,7 @@ export const Route = createFileRoute("/download")({
       path: "/download",
       keywords: ROUTE_KEYWORDS.download,
     }),
-    links: [{ rel: "canonical", href: `${SITE_URL}/download` }],
+    links: buildRouteSeoLinks("/download"),
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(softwareJsonLd) },
       { type: "application/ld+json", children: JSON.stringify(howToJsonLd) },
