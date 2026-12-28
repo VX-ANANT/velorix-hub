@@ -13,4 +13,4 @@
 - [x] Enable the user-triggered page sweep on touch devices without enabling other shared glass effects there.
 
 # Mobile navigation
-- [ ] Fix and verify every mobile menu destination, section scroll, and unobstructed taps.
+- [x] Fix and verify every mobile menu destination, section scroll, and unobstructed taps.

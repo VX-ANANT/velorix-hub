@@ -1,7 +1,8 @@
 import { Download, Menu, MoreHorizontal, X } from "@/lib/icons";
 import { AnimatedButton, buttonVariants } from "@/components/ui/animated-button";
 import { useState, useEffect, useRef } from "react";
-import { Link } from "@/lib/router-compat";
+import { Link, useLocation } from "@/lib/router-compat";
+import { sectionScrollTop } from "@/lib/section-scroll";
 import { motion, AnimatePresence } from "framer-motion";
 import { playDownloadSound } from "@/hooks/useSoundEffect";
 import velorixLogo from "@/assets/velorix-logo.png";
@@ -17,9 +18,42 @@ const navLinks = [
 ];
 
 const Navbar = () => {
+  const { pathname, hash } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const scrollFrameRef = useRef<number | null>(null);
+
+  const scrollToSection = () => {
+    if (pathname !== "/" || !hash || isOpen) return;
+    const target = document.getElementById(hash.replace(/^#/, ""));
+    if (!target) return;
+    window.scrollTo({
+      top: sectionScrollTop(target.getBoundingClientRect().top, window.scrollY, window.matchMedia("(min-width: 640px)").matches ? 120 : 96),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  };
+
+  useEffect(() => {
+    // Scroll sections after late-loading content above them changes the layout.
+    if (pathname !== "/" || !hash || isOpen) return;
+    let frame = window.requestAnimationFrame(scrollToSection);
+    const observer = new ResizeObserver(() => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(scrollToSection);
+    });
+    const main = document.getElementById("main-content");
+    if (main) observer.observe(main);
+    const stop = () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+    };
+    const events = ["pointerdown", "touchstart", "wheel", "keydown"] as const;
+    events.forEach((event) => window.addEventListener(event, stop, { once: true, passive: true }));
+    return () => {
+      stop();
+      events.forEach((event) => window.removeEventListener(event, stop));
+    };
+  }, [pathname, hash, isOpen]);
 
   useEffect(() => {
     const updateScrollState = () => {
@@ -132,7 +166,7 @@ const Navbar = () => {
           </motion.button>
         </div>
 
-        <AnimatePresence>
+        <AnimatePresence onExitComplete={scrollToSection}>
           {isOpen && (
             <motion.div
               id="mobile-nav-menu"
