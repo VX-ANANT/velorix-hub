@@ -14,3 +14,6 @@
 
 # Mobile navigation
 - [x] Fix and verify every mobile menu destination, section scroll, and unobstructed taps.
+
+# Preview runtime follow-up
+- [ ] Inspect and resolve the recurring `/maintenance` page-load failure after the authenticated preview is available; local route currently loads.
