@@ -1,23 +1,22 @@
 import { Download, Menu, MoreHorizontal, X } from "@/lib/icons";
-import { AnimatedButton } from "@/components/ui/animated-button";
+import { AnimatedButton, buttonVariants } from "@/components/ui/animated-button";
 import { useState, useEffect, useRef } from "react";
-import { Link, useNavigate } from "@/lib/router-compat";
+import { Link } from "@/lib/router-compat";
 import { motion, AnimatePresence } from "framer-motion";
 import { playDownloadSound } from "@/hooks/useSoundEffect";
 import velorixLogo from "@/assets/velorix-logo.png";
 import SnowCap from "@/components/reactbits/SnowCap";
 
 const navLinks = [
-  { name: "Home", href: "#home", isRoute: false },
-  { name: "Features", href: "#features", isRoute: false },
-  { name: "How It Works", href: "#how-it-works", isRoute: false },
-  { name: "Blog", href: "/blog", isRoute: true },
-  { name: "About", href: "/about", isRoute: true },
-  { name: "FAQ", href: "#faq", isRoute: false },
+  { name: "Home", href: "/#home" },
+  { name: "Features", href: "/#features" },
+  { name: "How It Works", href: "/#how-it-works" },
+  { name: "Blog", href: "/blog" },
+  { name: "About", href: "/about" },
+  { name: "FAQ", href: "/#faq" },
 ];
 
 const Navbar = () => {
-  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const scrollFrameRef = useRef<number | null>(null);
@@ -47,12 +46,11 @@ const Navbar = () => {
 
   const handleDownload = () => {
     playDownloadSound();
-    navigate("/download");
   };
 
   return (
     <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 ${isOpen ? "z-[10000]" : "z-50"} transition-all duration-500 ${
         isScrolled
           ? "bg-background/40 border-b border-primary/10 shadow-[0_8px_32px_-12px_hsl(350_85%_55%/0.25)] backdrop-blur-xl backdrop-saturate-150"
           : "bg-transparent border-b border-transparent"
@@ -85,34 +83,28 @@ const Navbar = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * index, duration: 0.3 }}
               >
-                {link.isRoute ? (
-                  <Link to={link.href} className="relative text-muted-foreground hover:text-primary transition-colors duration-300 text-sm font-medium group">
-                    {link.name}
-                    <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-primary rounded-full group-hover:w-full transition-all duration-300" />
-                  </Link>
-                ) : (
-                  <a href={link.href} className="relative text-muted-foreground hover:text-primary transition-colors duration-300 text-sm font-medium group">
-                    {link.name}
-                    <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-primary rounded-full group-hover:w-full transition-all duration-300" />
-                  </a>
-                )}
+                <Link to={link.href} className="relative text-muted-foreground hover:text-primary transition-colors duration-300 text-sm font-medium group">
+                  {link.name}
+                  <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-primary rounded-full group-hover:w-full transition-all duration-300" />
+                </Link>
               </motion.div>
             ))}
           </div>
 
           <div className="hidden md:flex items-center gap-3">
-            <button
-              type="button"
+            <Link
+              to="/crew"
               aria-label="Crew"
-              onClick={() => navigate("/crew")}
               className="grid h-10 w-10 place-items-center rounded-md border border-border/40 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
             >
               <MoreHorizontal className="h-5 w-5" />
-            </button>
+            </Link>
             <SnowCap depth={8} overhang={2.5} variation={3}>
-              <AnimatedButton variant="hero" size="default" className="pulse-glow" onClick={handleDownload}>
+              <AnimatedButton variant="hero" size="default" className="pulse-glow" asChild>
+                <Link to="/download" onClick={handleDownload}>
                 <Download className="w-4 h-4" />
                 Download
+                </Link>
               </AnimatedButton>
             </SnowCap>
           </div>
@@ -144,7 +136,7 @@ const Navbar = () => {
           {isOpen && (
             <motion.div
               id="mobile-nav-menu"
-              className="md:hidden mt-4 pb-4 pt-4 mobile-menu-glass rounded-2xl px-4 -mx-2"
+              className="md:hidden mt-4 pb-4 pt-4 mobile-menu-glass rounded-2xl px-4 -mx-2 max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain"
               initial={{ opacity: 0, height: 0, y: -10 }}
               animate={{ opacity: 1, height: "auto", y: 0 }}
               exit={{ opacity: 0, height: 0, y: -10 }}
@@ -158,28 +150,23 @@ const Navbar = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 * index }}
                   >
-                    {link.isRoute ? (
-                      <Link to={link.href} className="block text-muted-foreground hover:text-primary transition-all text-sm py-2 hover:translate-x-2 duration-200" onClick={() => setIsOpen(false)}>
-                        {link.name}
-                      </Link>
-                    ) : (
-                      <a href={link.href} className="block text-muted-foreground hover:text-primary transition-all text-sm py-2 hover:translate-x-2 duration-200" onClick={() => setIsOpen(false)}>
-                        {link.name}
-                      </a>
-                    )}
+                    <Link to={link.href} className="block text-muted-foreground hover:text-primary transition-all text-sm py-2 hover:translate-x-2 duration-200" onClick={() => setIsOpen(false)}>
+                      {link.name}
+                    </Link>
                   </motion.div>
                 ))}
-                <AnimatedButton variant="hero" size="default" className="w-full pulse-glow" onClick={() => { handleDownload(); setIsOpen(false); }}>
+                <Link to="/download" className={buttonVariants({ variant: "hero", size: "default", className: "w-full pulse-glow shrink-0" })} onClick={() => { handleDownload(); setIsOpen(false); }}>
                   <Download className="w-4 h-4" />
                   Download APK
-                </AnimatedButton>
-                <button
-                  type="button"
-                  onClick={() => { navigate("/crew"); setIsOpen(false); }}
+                </Link>
+                <Link
+                  to="/crew"
+                  aria-label="Crew"
+                  onClick={() => setIsOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-md border border-border/40 px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                 >
                   <MoreHorizontal className="h-4 w-4" />
-                </button>
+                </Link>
               </div>
             </motion.div>
           )}

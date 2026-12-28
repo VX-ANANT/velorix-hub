@@ -11,3 +11,6 @@
 - [x] Connect APK actions, contact email form, UID input, FAQ tiles, release tools and notifications.
 - [x] Verify mobile/desktop, keyboard navigation, downloads and crawler-visible FAQ content.
 - [x] Enable the user-triggered page sweep on touch devices without enabling other shared glass effects there.
+
+# Mobile navigation
+- [ ] Fix and verify every mobile menu destination, section scroll, and unobstructed taps.
