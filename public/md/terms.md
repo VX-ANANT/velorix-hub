@@ -6,7 +6,7 @@ By using the VeloRix website or the VeloRix Android app, you agree to these term
 
 ## Eligibility
 
-You must be at least 13 years old to create an account, and under-18 players should have a parent or guardian review these terms before entering paid tournaments. One person may hold one account. Multi-accounting, account sharing, account selling and playing on someone else's behalf are prohibited.
+You must be at least 18 years old to participate in tournaments with real rewards. Users under 18 may use the platform with parental consent for practice tournaments only. One person may hold one account. Multi-accounting, account sharing, account selling and playing on someone else's behalf are prohibited.
 
 ## Tournaments and prizes
 

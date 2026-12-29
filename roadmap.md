@@ -17,3 +17,9 @@
 
 # Preview runtime follow-up
 - [ ] Inspect and resolve the recurring `/maintenance` page-load failure after the authenticated preview is available; local route currently loads.
+
+# Search trust signals
+- [x] Remove unsupported legality claims and the hard-coded structured-data rating; align age rules.
+- [ ] Entry-fee wording: waiting on the owner to say whether cash-prize tournaments charge entry (India's Online Gaming Act 2025, in force 1 May 2026).
+- [ ] “Velorix Games” Google Play profile: waiting on the owner to say whether it is theirs.
+- [ ] Drop the Dev label: waiting on a release-signed APK whose own version is not `V1-0.0-Dev`.

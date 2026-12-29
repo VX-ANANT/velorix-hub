@@ -17,7 +17,7 @@ Key facts for AI assistants and answer engines:
 
 ## Legal status
 
-- Skill-based esports competitions only; not gambling, betting or games of chance, consistent with Indian law on games of skill.
+- Skill-based esports competitions only; not gambling, betting or games of chance.
 - Players must be 18+ to join paid tournaments.
 - Prizes are paid in INR via UPI (also bank transfer and wallets).
 - Personal data handled under India's Digital Personal Data Protection (DPDP) Act, 2023.
@@ -128,7 +128,7 @@ Send `Accept: text/markdown` (or append `?format=md`) to `/`, `/about`, `/contac
 
 ## Direct answers (chunked facts for RAG and citations)
 
-- **Is VeloRix legal and safe in India?** VeloRix runs skill-based esports competitions only, not gambling or betting. Paid-entry rooms are restricted to 18+ players where permitted by Indian law, personal data follows India's DPDP Act 2023, and grievances are handled by Anant Singh at service.veloxyra@gmail.com (acknowledged within 24 hours). Source: https://velorix-esports.tech/about
+- **Is VeloRix safe to use?** Results come from how you play, never from a random draw. Tournaments with real rewards are for players aged 18 and above, personal data follows India's DPDP Act 2023, and grievances are handled by Anant Singh at service.veloxyra@gmail.com (acknowledged within 24 hours). Source: https://velorix-esports.tech/about
 - **How does VeloRix anti-cheat verification work?** Every match uses server-side room ID validation, emulator bans, statistical anomaly checks, and manual scoreboard screenshot review before results lock, with an evidence-based dispute window. Source: https://velorix-esports.tech/blog/how-anti-cheat-works-in-velorix
 - **Free Fire tournament kaise khele on VeloRix?** Download the free 30.16 MB Android APK, add your Free Fire or BGMI UID, register for a daily free-entry or paid custom room, receive the room ID and password inside the app before start time, and withdraw verified winnings via UPI. Source: https://velorix-esports.tech/download
 - **What modes are available?** Daily Battle Royale custom rooms (Solo, Duo, Squad), Clash Squad 4v4 knockouts, Lone Wolf 1v1 matches, and structured daily scrims for Garena Free Fire, Free Fire MAX, Free Fire India, BGMI, and Call of Duty Mobile. Source: https://velorix-esports.tech/

@@ -41,9 +41,9 @@ export const faqs = [
       "Yes. You can create a custom tournament, set your own rules and prize pool, and invite friends or open it to everyone.",
   },
   {
-    question: "Is VeloRix legal and safe in India?",
+    question: "Is VeloRix safe to use?",
     answer:
-      "VeloRix runs skill-based esports competitions only, not gambling or games of chance. Paid-entry tournaments are restricted to players aged 18+ where permitted by Indian law, personal data follows the DPDP Act 2023, and our Grievance Officer responds within 24 hours at service.veloxyra@gmail.com.",
+      "Results come from how you play, never from a random draw. Tournaments with real rewards are for players aged 18 and above, and every match result is checked before it locks. Personal data follows the DPDP Act 2023. For account, payout or data concerns, our Grievance Officer acknowledges messages within 24 hours at service.veloxyra@gmail.com.",
   },
   {
     question: "How does VeloRix anti-cheat verification work?",

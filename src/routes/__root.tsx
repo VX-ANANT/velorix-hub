@@ -115,11 +115,6 @@ const mobileApplicationJsonLd = {
   softwareVersion: publicRelease.version,
   image: OG_IMAGE,
   screenshot: OG_IMAGE,
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.5",
-    ratingCount: "1000",
-  },
   author: { "@type": "Organization", name: "VeloRix", url: SITE_URL },
 };
 

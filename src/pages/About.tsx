@@ -138,9 +138,8 @@ const About = () => {
           <h2 className="mb-4 text-2xl font-bold text-foreground">Responsible competitive gaming</h2>
           <p className="mb-5 text-[15px] leading-[1.85] text-muted-foreground">
             VeloRix hosts skill-based esports competitions. Outcomes depend on player performance in the match — there is
-            no wagering, no game of chance and no random-outcome betting on the platform. Paid-entry tournaments are
-            intended for participants who are 18 or older, or who have verified guardian consent where local law requires
-            it, and we do not operate paid tournaments in jurisdictions where such contests are restricted.
+            no wagering, no game of chance and no random-outcome betting on the platform. Tournaments
+            with real rewards are for players aged 18 and above.
           </p>
           <p className="mb-5 text-[15px] leading-[1.85] text-muted-foreground">
             Competitive gaming should stay fun. Set a limit on what you spend on entry fees, take breaks between matches,

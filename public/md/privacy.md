@@ -25,7 +25,7 @@ Tournament and payout records are retained as long as needed for dispute resolut
 
 ## Children
 
-VeloRix is not intended for users under 13. Users under 18 should have a parent or guardian review these terms before joining paid tournaments.
+VeloRix is not intended for users under 13. Users under 18 may join practice tournaments only, with parental consent.
 
 ## Contact
 

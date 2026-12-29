@@ -120,9 +120,8 @@ const RefundPolicy = () => {
               </h2>
               <p>
                 VeloRix hosts skill-based esports tournaments only. There is no betting,
-                wagering or games of chance on the platform. Entry is restricted to
-                users aged 18 and above, and to states where skill-based contests are
-                permitted.
+                wagering or games of chance on the platform. Tournaments
+                with real rewards are for players aged 18 and above.
               </p>
             </section>
           </div>
