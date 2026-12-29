@@ -365,7 +365,6 @@ export const ROUTE_KEYWORDS = {
   ]),
   legal: dedupeJoin([
     "VeloRix Tournaments",
-    "Free Fire esports India legal",
     "skill-based esports India policy",
     "fair play Free Fire esports India",
     "DPDP Act 2023 esports India",

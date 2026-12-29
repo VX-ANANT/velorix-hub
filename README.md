@@ -76,7 +76,7 @@ DISCOVER  ──▶  REGISTER  ──▶  GET ROOM  ──▶  COMPETE  ──�
 |---|---|
 | Platform | Android |
 | Minimum version | Android 7.0+ |
-| Approximate size | ~25 MB |
+| APK size | 30.16 MB |
 | Region | India |
 | Languages | English and Hindi |
 | Price | Free to download; many tournaments are free-entry |

@@ -13,7 +13,7 @@ export const faqs = [
   {
     question: "What is VeloRix Tournaments?",
     answer:
-      "VeloRix Tournaments is a BGMI and Free Fire tournament app for India that runs daily skill-based custom-room matches with cash prizes paid via UPI. It's free on Android 7.0+ and made for players aged 18 and above.",
+      "VeloRix Tournaments is a BGMI and Free Fire tournament app for India that runs daily skill-based custom-room matches with cash prizes paid via UPI. It's free on Android 7.0+, and tournaments with real rewards are for players aged 18 and above.",
   },
   {
     question: "How do I join a tournament?",

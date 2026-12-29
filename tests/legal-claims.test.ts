@@ -11,6 +11,16 @@ const files = [
   "public/md/privacy.md",
 ];
 
+describe("ratings", () => {
+  it("shows no hard-coded score while the app has no store listing", () => {
+    for (const file of ["HeroSection", "StatsSection", "SocialProofBadges"]) {
+      const text = readFileSync(`src/components/${file}.tsx`, "utf8");
+      expect(text).not.toMatch(/label: "(App )?Rating"|label: "Google Play"|rating: "\d/);
+    }
+    expect(readFileSync("src/routes/__root.tsx", "utf8")).not.toContain("aggregateRating");
+  });
+});
+
 describe("legal claims", () => {
   it.each(files)("%s does not claim that Indian law permits paid skill contests", (file) => {
     const text = readFileSync(file, "utf8").replace(/\s+/g, " ");

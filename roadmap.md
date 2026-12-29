@@ -20,6 +20,12 @@
 
 # Search trust signals
 - [x] Remove unsupported legality claims and the hard-coded structured-data rating; align age rules.
-- [ ] Entry-fee wording: waiting on the owner to say whether cash-prize tournaments charge entry (India's Online Gaming Act 2025, in force 1 May 2026).
+- [x] Entry-fee wording: owner confirmed some cash-prize tournaments charge entry; wording kept.
+- [ ] Paid entry under the Online Gaming Act 2025: waiting on the owner's legal advice or a move to free entry.
+- [x] Remove the Google Play score and other typed-in ratings; align age and APK size details.
+- [ ] Homepage player and tournament numbers: waiting on the owner to confirm which are backed by data.
+- [ ] Support email mismatch (Contact page vs everywhere else): waiting on the owner.
+- [ ] “Registered in India” footer line: waiting on the owner.
+- [ ] Public API `/apk/active` says no release is published: waiting on the owner to publish the release in the control panel.
 - [ ] “Velorix Games” Google Play profile: waiting on the owner to say whether it is theirs.
 - [ ] Drop the Dev label: waiting on a release-signed APK whose own version is not `V1-0.0-Dev`.

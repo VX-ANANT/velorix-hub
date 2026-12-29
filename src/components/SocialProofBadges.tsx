@@ -1,7 +1,6 @@
 import type React from "react";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import googlePlayIcon from "@/assets/logos/google-play.png";
 import appStoreIcon from "@/assets/logos/app-store.png";
 
 const badges: Array<{
@@ -9,14 +8,11 @@ const badges: Array<{
   rating: string;
   icon?: React.ReactNode;
   iconImg?: string;
-  stars?: number;
-  starColor?: string;
   href?: string;
-  comingSoon?: boolean;
 }> = [
   {
     label: "Trustpilot",
-    rating: "4.5",
+    rating: "Read reviews",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
         <path
@@ -25,40 +21,14 @@ const badges: Array<{
         />
       </svg>
     ),
-    stars: 4.5,
-    starColor: "#00B67A",
     href: "https://www.trustpilot.com/review/velorix-esports.tech",
-  },
-  {
-    label: "Google Play",
-    rating: "4.6",
-    iconImg: googlePlayIcon,
-    stars: 4.6,
-    starColor: "#EA4335",
   },
   {
     label: "App Store",
     rating: "iOS Coming Soon",
     iconImg: appStoreIcon,
-    comingSoon: true,
   },
 ];
-
-const Stars = ({ count, color }: { count: number; color: string }) => (
-  <span className="flex gap-[2px] text-[12px] leading-none" aria-hidden="true">
-    {[1, 2, 3, 4, 5].map((i) => (
-      <span
-        key={i}
-        style={{
-          color: i <= Math.floor(count) ? color : "hsl(0 0% 25%)",
-          opacity: i <= count ? 1 : 0.3,
-        }}
-      >
-        ★
-      </span>
-    ))}
-  </span>
-);
 
 const SocialProofBadges = () => {
   const trustpilotWidgetRef = useRef<HTMLDivElement | null>(null);
@@ -133,18 +103,9 @@ const SocialProofBadges = () => {
                 <span className="text-[13px] font-medium text-foreground/70 group-hover:text-foreground transition-colors">
                   {b.label}
                 </span>
-                {b.comingSoon ? (
-                  <span className="rounded-full border border-border/60 px-2 py-0.5 text-[11px] font-semibold text-foreground/80">
+                <span className="rounded-full border border-border/60 px-2 py-0.5 text-[11px] font-semibold text-foreground/80">
                     {b.rating}
                   </span>
-                ) : (
-                  <>
-                    <Stars count={b.stars ?? 0} color={b.starColor ?? ""} />
-                    <span className="text-[13px] font-semibold text-foreground/90">
-                      {b.rating}
-                    </span>
-                  </>
-                )}
               </motion.div>
             );
 

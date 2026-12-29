@@ -10,7 +10,7 @@ import { publicRelease } from "@/data/releases";
 
 const stats = [
   { value: "4,24,000+", label: "Players" },
-  { value: "4.6", label: "Rating" },
+  { value: "Free", label: "Android app" },
   { value: "100+", label: "Daily rooms" },
   { value: "15–30 min", label: "UPI payouts" },
 ];
