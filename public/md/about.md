@@ -25,5 +25,6 @@ Most of our players are on budget and mid-range Android phones. The app targets 
 - Support email: service.veloxyra@gmail.com
 - Instagram: https://www.instagram.com/velorix_tournaments
 - Website: https://velorix-esports.tech
+- VeloRix Tournaments is not associated with the “Velorix Games” developer on Google Play. The VeloRix tournament APK is distributed from this website, not that developer profile.
 
 VeloRix is a skill-based competitive gaming platform. It is not a betting, gambling or wagering service.

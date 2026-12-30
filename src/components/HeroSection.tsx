@@ -9,9 +9,9 @@ import { appScreens } from "@/data/appScreens";
 import { publicRelease } from "@/data/releases";
 
 const stats = [
-  { value: "4,24,000+", label: "Players" },
+  { value: publicRelease.sizeLabel, label: "APK size" },
   { value: "Free", label: "Android app" },
-  { value: "100+", label: "Daily rooms" },
+  { value: "7.0+", label: "Android" },
   { value: "15–30 min", label: "UPI payouts" },
 ];
 
@@ -139,7 +139,7 @@ const HeroSection = () => {
           </motion.div>
         </div>
 
-        {/* Stats dock — static values so crawlers read real numbers */}
+        {/* App facts — shared release size, no unverified audience counts */}
         <SnowCap block depth={11} overhang={3} variation={4} className="mx-auto mt-8 max-w-4xl">
           <dl className="relative grid w-full grid-cols-2 overflow-hidden rounded-2xl border border-border bg-background/80 backdrop-blur-md sm:grid-cols-4">
             {stats.map((s, i) => (

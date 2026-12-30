@@ -23,9 +23,9 @@
 - [x] Entry-fee wording: owner confirmed some cash-prize tournaments charge entry; wording kept.
 - [ ] Paid entry under the Online Gaming Act 2025: waiting on the owner's legal advice or a move to free entry.
 - [x] Remove the Google Play score and other typed-in ratings; align age and APK size details.
-- [ ] Homepage player and tournament numbers: waiting on the owner to confirm which are backed by data.
-- [ ] Support email mismatch (Contact page vs everywhere else): waiting on the owner.
-- [ ] “Registered in India” footer line: waiting on the owner.
+- [x] Owner confirmed no numbers are backed by data: removed player and tournament counts everywhere.
+- [x] Owner confirmed service.veloxyra@gmail.com: Contact page and email form aligned.
+- [x] Owner confirmed VeloRix is not registered: footer now says “Based in India”.
 - [ ] Public API `/apk/active` says no release is published: waiting on the owner to publish the release in the control panel.
-- [ ] “Velorix Games” Google Play profile: waiting on the owner to say whether it is theirs.
+- [x] Owner confirmed “Velorix Games” is not theirs: About, AI facts and organization metadata distinguish them.
 - [ ] Drop the Dev label: waiting on a release-signed APK whose own version is not `V1-0.0-Dev`.

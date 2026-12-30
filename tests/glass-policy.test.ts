@@ -15,7 +15,7 @@ describe("glass performance fallbacks", () => {
 describe("contact email preparation", () => {
   it("addresses the official support inbox and encodes user text as content", () => {
     const url = supportEmailUrl("Bug report", "Anant", "player@example.com", "Help &bcc=attacker@example.com\nUID: 12345678");
-    expect(url.startsWith("mailto:service.velorix@gmail.com?")).toBe(true);
+    expect(url.startsWith("mailto:service.veloxyra@gmail.com?")).toBe(true);
     const params = new URLSearchParams(url.split("?")[1]);
     expect([...params.keys()]).toEqual(["subject", "body"]);
     expect(params.get("subject")).toBe("[VeloRix] Bug report");

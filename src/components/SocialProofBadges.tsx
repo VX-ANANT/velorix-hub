@@ -157,17 +157,6 @@ const SocialProofBadges = () => {
           </div>
         </motion.div>
 
-        <motion.p
-          className="text-center text-[13px] text-muted-foreground mt-4"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-        >
-          Trusted by{" "}
-          <span className="text-foreground font-semibold">4,24,000+</span>{" "}
-          players across India
-        </motion.p>
       </div>
     </section>
   );

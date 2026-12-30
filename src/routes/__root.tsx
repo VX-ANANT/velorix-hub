@@ -145,7 +145,7 @@ const organizationJsonLd = {
   correctionsPolicy: `${SITE_URL}/changelog`,
   actionableFeedbackPolicy: `${SITE_URL}/contact`,
   disambiguatingDescription:
-    "Skill-based esports tournament platform operating in India, not gambling or betting. Players must be 18+ for tournaments with real rewards. Personal data is handled under India's Digital Personal Data Protection (DPDP) Act, 2023.",
+    "India-focused esports tournament platform, not associated with the Velorix Games Google Play developer. Players must be 18+ for tournaments with real rewards. Personal data is handled under India's Digital Personal Data Protection (DPDP) Act, 2023.",
   foundingDate: "2026",
   areaServed: { "@type": "Country", name: "India" },
   hasOfferCatalog: {

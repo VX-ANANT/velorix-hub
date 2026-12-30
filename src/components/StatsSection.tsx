@@ -4,9 +4,9 @@ import CountUp from "@/components/reactbits/CountUp";
 import { useAnimeInView } from "@/hooks/useAnimeInView";
 
 const stats = [
-  { icon: Users, value: 424865, label: "Happy Gamers", suffix: "+", format: true },
+  { icon: Users, value: 0, label: "Free to download", suffix: "", format: false, displayAs: "Free" },
   { icon: Star, value: 7, label: "Android Version", suffix: "+", format: false, displayAs: "7.0" },
-  { icon: Trophy, value: 1000, label: "Daily Tournaments", suffix: "+", format: true },
+  { icon: Trophy, value: 0, label: "Games", suffix: "", format: false, displayAs: "Free Fire / BGMI" },
   { icon: Headphones, value: 24, label: "Support", suffix: "/7", format: false, displayAs: "24" },
 ];
 

@@ -178,7 +178,7 @@ const Footer = () => {
             <p className="font-semibold text-foreground text-sm">Fair Play</p>
             <p>Skill-based esports only — no betting or games of chance.</p>
             <p>18+ only for tournaments with real rewards.</p>
-            <p>Registered in India · payouts in INR</p>
+            <p>Based in India · payouts in INR</p>
           </div>
         </div>
 

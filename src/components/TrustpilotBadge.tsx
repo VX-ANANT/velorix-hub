@@ -1,4 +1,3 @@
-import { Star } from "@/lib/icons";
 import { motion } from "framer-motion";
 
 const TrustpilotBadge = () => {
@@ -22,28 +21,7 @@ const TrustpilotBadge = () => {
       {/* Divider */}
       <div className="w-px h-5 bg-border/50" />
 
-      {/* Stars */}
-      <div className="flex items-center gap-0.5">
-        {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="w-5 h-5 bg-[#00B67A] rounded-[2px] flex items-center justify-center">
-            <Star className="w-3.5 h-3.5 text-white fill-white" />
-          </div>
-        ))}
-        {/* Half star - last one */}
-        <div className="w-5 h-5 rounded-[2px] overflow-hidden flex relative">
-          <div className="absolute inset-0 bg-muted/50" />
-          <div className="absolute left-0 top-0 bottom-0 w-[60%] bg-[#00B67A]" />
-          <Star className="w-3.5 h-3.5 text-white fill-white relative z-10 m-auto" />
-        </div>
-      </div>
-
-      {/* Rating */}
-      <div className="flex items-baseline gap-1.5">
-        <span className="text-sm font-bold text-foreground">4.5</span>
-        <span className="text-xs text-muted-foreground group-hover:text-foreground/70 transition-colors">
-          1,000+ reviews
-        </span>
-      </div>
+      <span className="text-sm text-muted-foreground">Read reviews</span>
     </motion.a>
   );
 };

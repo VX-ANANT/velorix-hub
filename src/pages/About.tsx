@@ -136,6 +136,7 @@ const About = () => {
 
         <section className="mt-12">
           <h2 className="mb-4 text-2xl font-bold text-foreground">Responsible competitive gaming</h2>
+          <p className="mb-5 text-[15px] leading-[1.85] text-muted-foreground">VeloRix Tournaments is not associated with the “Velorix Games” developer on Google Play. Our tournament APK is available from this website.</p>
           <p className="mb-5 text-[15px] leading-[1.85] text-muted-foreground">
             VeloRix hosts skill-based esports competitions. Outcomes depend on player performance in the match — there is
             no wagering, no game of chance and no random-outcome betting on the platform. Tournaments

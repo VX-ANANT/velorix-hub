@@ -20,8 +20,8 @@ const Contact = () => {
       icon: Mail,
       title: "Email",
       description: "Send us an email anytime",
-      value: "service.velorix@gmail.com",
-      href: "mailto:service.velorix@gmail.com"
+      value: "service.veloxyra@gmail.com",
+      href: "mailto:service.veloxyra@gmail.com"
     },
     {
       icon: Instagram,

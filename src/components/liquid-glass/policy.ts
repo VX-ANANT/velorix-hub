@@ -4,5 +4,5 @@ export function allowGlassEffects({ touch, reducedMotion, saveData, userAgent, a
 }
 export const CRIMSON_SWEEP = ["#220206", "#800a18", "#e11d48", "#ff758f"];
 export function supportEmailUrl(category: string, name: string, email: string, message: string): string {
-  return `mailto:service.velorix@gmail.com?subject=${encodeURIComponent(`[VeloRix] ${category}`)}&body=${encodeURIComponent(`Name: ${name.trim()}\nReply to: ${email.trim()}\n\n${message.trim()}`)}`;
+  return `mailto:service.veloxyra@gmail.com?subject=${encodeURIComponent(`[VeloRix] ${category}`)}&body=${encodeURIComponent(`Name: ${name.trim()}\nReply to: ${email.trim()}\n\n${message.trim()}`)}`;
 }
