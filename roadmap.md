@@ -29,3 +29,8 @@
 - [ ] Public API `/apk/active` says no release is published: waiting on the owner to publish the release in the control panel.
 - [x] Owner confirmed “Velorix Games” is not theirs: About, AI facts and organization metadata distinguish them.
 - [ ] Drop the Dev label: waiting on a release-signed APK whose own version is not `V1-0.0-Dev`.
+
+# Isolated ink-world pages
+- [ ] Build Android-first swipe-driven /experience, original Lynx Onyx story and shader/audio engine.
+- [ ] Build /artifacts vault, /Artifacts redirect, shared APK controls and install guide.
+- [ ] Verify render, teardown, fallback, navigation, metadata and homepage isolation.

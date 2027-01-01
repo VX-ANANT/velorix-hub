@@ -10,12 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArtifactsRouteImport } from './routes/Artifacts'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ArtifactsRouteImport } from './routes/artifacts'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as CrewRouteImport } from './routes/crew'
 import { Route as DownloadRouteImport } from './routes/download'
+import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as MaintenanceRouteImport } from './routes/maintenance'
 import { Route as OfflineRouteImport } from './routes/offline'
@@ -42,9 +45,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArtifactsRoute = ArtifactsRouteImport.update({
+  id: '/Artifacts',
+  path: '/Artifacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtifactsRoute = ArtifactsRouteImport.update({
+  id: '/artifacts',
+  path: '/artifacts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChangelogRoute = ChangelogRouteImport.update({
@@ -70,6 +83,11 @@ const CrewRoute = CrewRouteImport.update({
 const DownloadRoute = DownloadRouteImport.update({
   id: '/download',
   path: '/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienceRoute = ExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HelpRoute = HelpRouteImport.update({
@@ -175,12 +193,15 @@ const PSlugRoute = PSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/Artifacts': typeof ArtifactsRoute
   '/about': typeof AboutRoute
+  '/artifacts': typeof ArtifactsRoute
   '/changelog': typeof ChangelogRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/crew': typeof CrewRoute
   '/download': typeof DownloadRoute
+  '/experience': typeof ExperienceRoute
   '/help': typeof HelpRoute
   '/maintenance': typeof MaintenanceRoute
   '/offline': typeof OfflineRoute
@@ -204,12 +225,15 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/Artifacts': typeof ArtifactsRoute
   '/about': typeof AboutRoute
+  '/artifacts': typeof ArtifactsRoute
   '/changelog': typeof ChangelogRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/crew': typeof CrewRoute
   '/download': typeof DownloadRoute
+  '/experience': typeof ExperienceRoute
   '/help': typeof HelpRoute
   '/maintenance': typeof MaintenanceRoute
   '/offline': typeof OfflineRoute
@@ -234,12 +258,15 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/Artifacts': typeof ArtifactsRoute
   '/about': typeof AboutRoute
+  '/artifacts': typeof ArtifactsRoute
   '/changelog': typeof ChangelogRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/crew': typeof CrewRoute
   '/download': typeof DownloadRoute
+  '/experience': typeof ExperienceRoute
   '/help': typeof HelpRoute
   '/maintenance': typeof MaintenanceRoute
   '/offline': typeof OfflineRoute
@@ -265,12 +292,15 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/Artifacts'
     | '/about'
+    | '/artifacts'
     | '/changelog'
     | '/contact'
     | '/cookies'
     | '/crew'
     | '/download'
+    | '/experience'
     | '/help'
     | '/maintenance'
     | '/offline'
@@ -294,12 +324,15 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/Artifacts'
     | '/about'
+    | '/artifacts'
     | '/changelog'
     | '/contact'
     | '/cookies'
     | '/crew'
     | '/download'
+    | '/experience'
     | '/help'
     | '/maintenance'
     | '/offline'
@@ -323,12 +356,15 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/Artifacts'
     | '/about'
+    | '/artifacts'
     | '/changelog'
     | '/contact'
     | '/cookies'
     | '/crew'
     | '/download'
+    | '/experience'
     | '/help'
     | '/maintenance'
     | '/offline'
@@ -353,12 +389,15 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArtifactsRoute: typeof ArtifactsRoute
   AboutRoute: typeof AboutRoute
+  ArtifactsRoute: typeof ArtifactsRoute
   ChangelogRoute: typeof ChangelogRoute
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
   CrewRoute: typeof CrewRoute
   DownloadRoute: typeof DownloadRoute
+  ExperienceRoute: typeof ExperienceRoute
   HelpRoute: typeof HelpRoute
   MaintenanceRoute: typeof MaintenanceRoute
   OfflineRoute: typeof OfflineRoute
@@ -390,11 +429,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/Artifacts': {
+      id: '/Artifacts'
+      path: '/Artifacts'
+      fullPath: '/Artifacts'
+      preLoaderRoute: typeof ArtifactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/artifacts': {
+      id: '/artifacts'
+      path: '/artifacts'
+      fullPath: '/artifacts'
+      preLoaderRoute: typeof ArtifactsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/changelog': {
@@ -430,6 +483,13 @@ declare module '@tanstack/react-router' {
       path: '/download'
       fullPath: '/download'
       preLoaderRoute: typeof DownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experience': {
+      id: '/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof ExperienceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/help': {
@@ -577,12 +637,15 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArtifactsRoute: ArtifactsRoute,
   AboutRoute: AboutRoute,
+  ArtifactsRoute: ArtifactsRoute,
   ChangelogRoute: ChangelogRoute,
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
   CrewRoute: CrewRoute,
   DownloadRoute: DownloadRoute,
+  ExperienceRoute: ExperienceRoute,
   HelpRoute: HelpRoute,
   MaintenanceRoute: MaintenanceRoute,
   OfflineRoute: OfflineRoute,

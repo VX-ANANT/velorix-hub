@@ -5,3 +5,5 @@
 - Keep liquid-glass vendor modules and VeloRix wrappers in `src/components/liquid-glass`; preserve MIT notices and exact UI SDK versions because the upstream API is in beta.
 - Gate the shared glass engine for touch, reduced-motion, data-saver and crawler visits; use CSS fallbacks and disable page-gather to preserve mobile performance.
 - Contact email preparation must not report successful delivery; only the user's email app sends the message.
+- Keep the ink-world graphics and Web Audio engine in `src/components/ink-world`, dynamically imported only from the experience/vault pages, so existing routes never load its renderer.
+- Use route-local styles and fonts for ink-world pages; preserve homepage source, global styles, release metadata and root metadata to avoid changing the established landing page.
